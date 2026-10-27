@@ -1,3 +1,18 @@
+---
+title: "How Might We — questions, concepts and families for grocery delivery"
+date: 2026-10-26
+activity: interview
+source: "notes/all-results/2026-10-25-user-stories-from-features.md; hand-made ideas by the researcher; concepts proposed by the agent"
+author: "Simona Correale"
+channel: video
+method: how-might-we questions, concept generation and clustering
+tags: [hmw, concepts, user-stories, grocery-delivery, basket-building, substitutions, order-receiving, delivery-windows, freshness]
+confidence: medium
+grade: secondary
+status: draft
+related: [index.md, notes/all-results/2026-10-25-user-stories-from-features.md, notes/all-results/2026-10-25-features-from-touchpoints.md, notes/all-results/valutazione-concetti.md]
+---
+
 # How Might We — domande e concetti
 
 ## Quadro d'insieme
@@ -137,3 +152,7 @@ Raggruppate per il modo in cui rispondono alla domanda. Nessun ordine di prefere
 - **Concetti in:** 19 (7 [me], 12 [agent], 0 [both]).
 - **Famiglie:** 9.
 - **Non classificati:** 1.
+
+## Valutazione dei concetti
+
+Spostata in [valutazione-concetti.md](valutazione-concetti.md).

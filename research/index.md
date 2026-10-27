@@ -22,3 +22,5 @@
 - 2026-10-25-features-from-touchpoints.md — interview · needs-review · secondary · medium
 - 2026-10-25-touchpoints-interview-desk.md — interview · needs-review · secondary · medium
 - 2026-10-25-user-stories-from-features.md — interview · needs-review · secondary · medium
+- hmw.md — interview · draft · secondary · medium
+- valutazione-concetti.md — interview · draft · secondary · medium
