@@ -10,7 +10,7 @@ tags: [touchpoints, grocery-delivery, basket-building, substitutions, order-rece
 confidence: medium
 grade: secondary
 status: needs-review
-related: [index.md, notes/2026-10-10-interview-note-federica-franco-p1.md, notes/2026-10-25-interview-note-luca-volpi-p2.md, notes/all-results/2026-10-10-interview-results-federica-franco-p1.md, notes/all-results/2026-10-25-interview-results-luca-volpi-p2.md, notes/all-results/2026-10-10-desk-research-results.md, notes/all-results/2026-10-10-desk-research-results-esselunga-a-casa.md, notes/all-results/2026-10-10-desk-research-results-coop-easycoop.md, notes/all-results/2026-10-10-desk-research-results-everli.md, notes/all-results/2026-10-10-desk-research-results-tesco-ocado.md]
+related: [index.md, notes/2026-10-10-interview-note-federica-franco-p1.md, notes/2026-10-25-interview-note-luca-volpi-p2.md, notes/all-results/2026-10-10-interview-results-federica-franco-p1.md, notes/all-results/2026-10-25-interview-results-luca-volpi-p2.md, notes/all-results/2026-10-10-desk-research-results.md, notes/all-results/2026-10-10-desk-research-results-esselunga-a-casa.md, notes/all-results/2026-10-10-desk-research-results-coop-easycoop.md, notes/all-results/2026-10-10-desk-research-results-everli.md, notes/all-results/2026-10-10-desk-research-results-tesco-ocado.md, notes/all-results/touchpoints/]
 ---
 
 # Touchpoints — grocery delivery

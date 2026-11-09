@@ -10,7 +10,7 @@ tags: [user-stories, features, grocery-delivery, basket-building, substitutions,
 confidence: medium
 grade: secondary
 status: needs-review
-related: [index.md, notes/all-results/2026-10-25-features-from-touchpoints.md, notes/all-results/2026-10-25-touchpoints-interview-desk.md, notes/2026-10-10-interview-note-federica-franco-p1.md, notes/2026-10-25-interview-note-luca-volpi-p2.md]
+related: [index.md, notes/all-results/2026-10-25-features-from-touchpoints.md, notes/all-results/2026-10-25-touchpoints-interview-desk.md, notes/2026-10-10-interview-note-federica-franco-p1.md, notes/2026-10-25-interview-note-luca-volpi-p2.md, notes/all-results/features/, notes/all-results/user-stories/]
 ---
 
 # User stories — from the feature proposals
