@@ -1,0 +1,81 @@
+/* <sc-topbar> — styleguide 4.1 / STR-01 / PRE-02, layout from reference 06:
+   notice strip · brand + search + actions · departments menu + nav + shortcuts. */
+sc-topbar { display: block; }
+.topbar {
+  --row-pad: max(var(--space-4), calc((100% - var(--container)) / 2 + var(--space-4))); /* align rows to the container */
+  background: var(--color-surface); border-bottom: 1px solid var(--color-border);
+}
+
+/* row 1: notice */
+.topbar__notice {
+  padding: var(--space-2) var(--row-pad); text-align: center;
+  font-size: var(--font-size-sm); color: var(--color-primary-text); background: var(--color-primary);
+}
+
+/* row 2: brand, search, actions */
+.topbar__main { display: flex; align-items: center; gap: var(--space-5); padding: var(--space-3) var(--row-pad); }
+.brand { font-family: var(--font-display); font-size: var(--font-size-xl); line-height: 1; color: var(--color-text); text-decoration: none; white-space: nowrap; }
+.brand:hover { text-decoration: underline; text-underline-offset: 4px; }
+.topbar__search { position: relative; flex: 1; min-width: 0; }
+.topbar__search input { width: 100%; border-radius: var(--radius-pill); padding-left: 2.5rem; background: var(--color-bg); border-color: var(--color-border-strong); }
+.topbar__search-icon { position: absolute; left: var(--space-4); top: 50%; transform: translateY(-50%); font-size: var(--font-size-lg); color: var(--color-text-muted); pointer-events: none; }
+.topbar__actions { display: flex; align-items: center; gap: var(--space-2); }
+.topbar__cart { white-space: nowrap; }
+
+/* row 3: departments menu, main nav, shortcuts */
+.topbar__nav {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5);
+  padding: var(--space-1) var(--row-pad); border-top: 1px solid var(--color-border);
+}
+.topbar__nav-main { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+
+.topbar__menu { position: relative; }
+.topbar__menu summary {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-size); padding: 0 var(--space-3);
+  font-weight: 600; cursor: pointer; list-style: none; border-radius: var(--radius-pill);
+}
+.topbar__menu summary::-webkit-details-marker { display: none; }
+.topbar__menu summary::after { content: "▾"; font-size: var(--font-size-sm); }
+.topbar__menu summary:hover { background: var(--color-bg); }
+.topbar__menu-list {
+  position: absolute; top: 100%; left: 0; z-index: 10; min-width: 14rem; padding: var(--space-2);
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: var(--shadow);
+}
+.topbar__menu-list a { display: flex; align-items: center; min-height: var(--tap-size); padding: 0 var(--space-3); border-radius: var(--radius-sm); color: var(--color-text); text-decoration: none; }
+.topbar__menu-list a:hover { background: var(--color-bg); }
+
+.nav { display: flex; gap: var(--space-1); }
+.nav a {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: var(--tap-size); padding: 0 var(--space-3);
+  border-radius: var(--radius-pill); color: var(--color-text); text-decoration: none; font-weight: 500;
+  transition: background-color var(--duration-fast);
+}
+.nav a:hover { background: var(--color-bg); }
+/* PRE-02: current item marked by weight + underline, not colour alone */
+.nav a[aria-current="page"] { background: var(--color-ok-bg); color: var(--color-ok-text); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.topbar__cart[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+
+/* cart count — 2.2 accent, small elements only */
+.badge {
+  display: inline-grid; place-items: center; min-width: 1.5rem; height: 1.5rem; padding: 0 var(--space-1);
+  border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-text);
+  font-size: var(--font-size-sm); font-weight: 700;
+}
+
+.topbar__infos { display: flex; gap: var(--space-5); }
+.topbar__info { display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap-size); color: var(--color-text); text-decoration: none; }
+.topbar__info:hover .topbar__info-value { text-decoration: underline; }
+.topbar__info-image { font-size: var(--font-size-lg); }
+.topbar__info-text { display: grid; line-height: 1.2; }
+.topbar__info-label { font-size: 0.75rem; color: var(--color-text-muted); }
+.topbar__info-value { font-size: var(--font-size-sm); font-weight: 600; }
+
+/* 4.3 phones: search on its own line, shortcuts hidden (they repeat the nav) */
+@media (max-width: 37.5rem) {
+  .topbar__main { flex-wrap: wrap; gap: var(--space-3); }
+  .topbar__search { order: 3; flex-basis: 100%; }
+  .topbar__actions { margin-left: auto; }
+  .topbar__actions > .btn:not(.topbar__cart) { display: none; }
+  .topbar__infos { display: none; }
+}

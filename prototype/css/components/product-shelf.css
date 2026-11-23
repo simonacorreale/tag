@@ -1,0 +1,17 @@
+/* <sc-product-shelf> — styleguide 3.12, reference 06: heading + link, scrolling row of 4 cards per page, pager below. */
+.shelf { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
+.shelf__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
+.shelf__link { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text); text-underline-offset: 3px; }
+.shelf__link:hover { color: var(--color-primary); }
+.shelf__track {
+  --per-page: 4;
+  display: grid; grid-auto-flow: column; gap: var(--space-4);
+  grid-auto-columns: calc((100% - (var(--per-page) - 1) * var(--space-4)) / var(--per-page));
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding-block: var(--space-1) var(--space-2); /* room for card shadows */
+}
+.shelf__track::-webkit-scrollbar { display: none; }
+.shelf__track > * { scroll-snap-align: start; min-width: 0; }
+
+@media (max-width: 64rem) { .shelf__track { --per-page: 3; } }
+@media (max-width: 37.5rem) { .shelf__track { --per-page: 2; gap: var(--space-3); } }

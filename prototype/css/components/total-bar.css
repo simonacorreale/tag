@@ -1,0 +1,16 @@
+/* <sc-total-bar> — styleguide 3.7 / PRE-09 / PRE-11: total fixed at the bottom, always visible. */
+.totalbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 4;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3);
+  padding: var(--space-3) max(var(--space-4), calc((100vw - var(--container)) / 2 + var(--space-4)));
+  background: var(--color-surface); border-top: 1px solid var(--color-border); box-shadow: 0 -4px 12px rgb(31 42 31 / 0.08);
+}
+.totalbar__total { display: flex; gap: var(--space-3); align-items: baseline; font-size: var(--font-size-lg); }
+.totalbar__action { display: grid; gap: var(--space-1); justify-items: end; }
+.totalbar .btn--primary { min-height: var(--cta-height); padding-inline: var(--space-6); }
+
+/* 4.3 phones: rounded sheet, full-width CTA */
+@media (max-width: 37.5rem) {
+  .totalbar { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .totalbar__action, .totalbar .btn--primary { width: 100%; justify-items: stretch; }
+}

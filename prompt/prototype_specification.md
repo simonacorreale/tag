@@ -1,171 +1,174 @@
-# Specifiche del prototipo — Costruire il carrello della spesa online
+# Prototype specification — Building the online grocery basket
 
-**Data:** 2026-11-02
-**Fonti:** `../tag/research/brief.md` · `../tag/research/notes/all-results/2026-10-25-user-stories-from-features.md` · `../tag/research/notes/all-results/hmw.md` · `../tag/research/notes/all-results/valutazione-concetti.md` · `../tag/research/notes/2026-10-10-interview-note-federica-franco-p1.md` · `../tag/research/notes/2026-10-25-interview-note-luca-volpi-p2.md`
+**Date:** 2026-11-02
+**Sources:** `../tag/research/brief.md` · `../tag/research/notes/all-results/2026-10-25-user-stories-from-features.md` · `../tag/research/notes/all-results/hmw.md` · `../tag/research/notes/all-results/valutazione-concetti.md` · `../tag/research/notes/2026-10-10-interview-note-federica-franco-p1.md` · `../tag/research/notes/2026-10-25-interview-note-luca-volpi-p2.md`
 
-Le specifiche sono agnostiche rispetto alla tecnologia. Struttura (§5), presentazione (§6) e comportamento (§7) si realizzano separatamente.
+The specification is technology-agnostic. Structure (§5), presentation (§6) and behaviour (§7) are built separately.
+
+UI labels are quoted in Italian, the language of the prototype, followed by an English gloss. Concept names keep their original Italian name in brackets so they can be traced back to the sources.
 
 ```
-User story (US) → Requisito (RQ) → Struttura (STR) → Presentazione (PRE) → Comportamento (COM) → Verifica (CA)
+User story (US) → Requirement (RQ) → Structure (STR) → Presentation (PRE) → Behaviour (COM) → Verification (CA)
 ```
 
-## 1. Persone
+## 1. Personas
 
-| ID | Persona | Fonte |
-|----|---------|-------|
-| P1 | Turnista senza auto, 30 anni: fa la spesa per sé e il partner con grandi ordini di scorta di prodotti pesanti; lavora con il turno di mattina. | `../tag/research/notes/2026-10-10-interview-note-federica-franco-p1.md` |
-| P2 | Padre di due figli con giorni di smart working che cambiano ogni settimana: fa la spesa per quattro, ordina tutta la spesa circa una volta al mese. | `../tag/research/notes/2026-10-25-interview-note-luca-volpi-p2.md` |
+| ID | Persona | Source |
+|----|---------|--------|
+| P1 | Shift worker without a car, 30 years old: shops for herself and her partner with large stock-up orders of heavy products; works the morning shift. | `../tag/research/notes/2026-10-10-interview-note-federica-franco-p1.md` |
+| P2 | Father of two whose remote-working days change every week: shops for four and orders all the groceries about once a month. | `../tag/research/notes/2026-10-25-interview-note-luca-volpi-p2.md` |
 
-## 2. Storie scelte
+## 2. Selected stories
 
-**Cluster**
+**Clusters**
 
-| K | Cluster | Momento | HMW | Storie |
-|---|---------|---------|-----|--------|
-| K-01 | Trovare il prodotto giusto | B | HMW1, HMW2, HMW3 | US-01, US-02, US-03, US-04 |
-| K-02 | Capire cosa si sta ordinando | B | HMW4 | US-05, US-06 |
-| K-03 | Tenere sotto controllo costo e contenuto del carrello | B | HMW5 | US-07, US-08 |
-| K-04 | Prodotti mancanti: disponibilità, sostituzioni, addebito | B/S/R | HMW3 | US-10, US-14, US-15 |
-| K-05 | Pagare | S | — | US-09 |
-| K-06 | Fascia e luogo di consegna | S/R | HMW6 | US-11, US-12, US-13 |
+| K | Cluster | Moment | HMW | Stories |
+|---|---------|--------|-----|---------|
+| K-01 | Finding the right product | B | HMW1, HMW2, HMW3 | US-01, US-02, US-03, US-04 |
+| K-02 | Understanding what is being ordered | B | HMW4 | US-05, US-06 |
+| K-03 | Keeping basket cost and contents under control | B | HMW5 | US-07, US-08 |
+| K-04 | Missing products: availability, substitutions, charges | B/S/R | HMW3 | US-10, US-14, US-15 |
+| K-05 | Paying | S | — | US-09 |
+| K-06 | Delivery window and place | S/R | HMW6 | US-11, US-12, US-13 |
 
-Momenti del brief: **B** = costruire il carrello · **S** = gestire le sostituzioni, pagamento e conferma · **R** = ricevere la spesa.
+Brief moments: **B** = building the basket · **S** = handling substitutions, payment and confirmation · **R** = receiving the order.
 
-Il brief chiede di scegliere **un solo momento**. I quattro concetti [strong] su tutti e tre gli assi (8 La mia dispensa, 9 La lista che si traduce, 14 In pezzi non in grammi, 15 Il peso tradotto) cadono tutti in **B**: il prototipo copre quindi il momento B. Secondo la valutazione, una volta scelto il momento i concetti fuori da quel momento diventano [out].
+The brief asks to choose **a single moment**. The four concepts rated [strong] on all three axes (8 My pantry, 9 The list that translates, 14 In pieces not grams, 15 Weight translated) all fall in **B**, so the prototype covers moment B. According to the evaluation, once the moment is chosen, concepts outside that moment become [out].
 
-| US | Cluster | Persona | Momento | Voglio… | …così che | Forza | Scelta | Motivo |
-|----|---------|---------|---------|---------|-----------|-------|--------|--------|
-| US-01 | K-01 | P2 | B | vedere il prodotto cercato prima dei prodotti che contengono solo la parola | trovo il prodotto senza raffinare la ricerca | strong | sì | Criterio 1: legata ai concetti 8 e 9, [strong] su tutti gli assi. |
-| US-02 | K-01 | P2 | B | restringere i risultati ai pochi adatti a ciò che mi serve | scelgo senza scorrere pagine | strong | sì | Criteri 2 e 3: storia [strong]; concetti 2 e 10 [strong] su valuable e feasible, [weak] solo su relevant; sta nella stessa schermata di ricerca di US-01. |
-| US-03 | K-01 | P2 | B | sapere se il prodotto non è venduto o se la parola non corrisponde | capisco se ho sbagliato io o se il prodotto non c'è | weak | no | Criterio 2: storia [weak]; concetto 12 [weak] su relevant (ricerca generica). |
-| US-04 | K-01 | P1 | B | essere avvisata quando un prodotto nuovo arriva online | lo prendo mentre lo voglio ancora | weak | no | Criteri 1 e 2: storia [weak], nessun concetto valutato. |
-| US-05 | K-02 | P1 | B | indicare la quantità di frutta e verdura sfusa in termini che capisco | capisco cosa sto ordinando | strong | sì | Criterio 1: legata ai concetti 14 e 15, [strong] su tutti gli assi. Il concetto 5 è [out] e non si usa. |
-| US-06 | K-02 | P1 | B | riconoscere ogni prodotto a colpo d'occhio nel catalogo | fare la spesa dall'app non è più scomodo | strong | sì | Criteri 2 e 3: storia [strong]; il catalogo serve comunque al flusso. Nessun concetto valutato. |
-| US-07 | K-03 | P1 | B | vedere quali offerte valgono per il mio carrello, comprese quelle che tolgono il costo di consegna | ottengo la consegna gratuita sull'ordine grande | weak | no | Criteri 1 e 2: storia [weak]; concetti 16 e 17 [weak] su relevant (le offerte non sono un tema del brief). |
-| US-08 | K-03 | P2 | B | controllare tutto il carrello velocemente prima di confermare | tolgo ciò che ho aggiunto per entusiasmo, senza perdere tempo | weak | sì | Criterio 3: storia [weak] ma serve a chiudere il flusso (controllo il carrello → confermo). |
-| US-09 | K-05 | P1 | S | pagare con i buoni pasto | li uso senza passare a un altro servizio | weak | no | Criterio 1: fuori dal momento B. |
-| US-10 | K-04 | P1 | S | segnare i prodotti da non sostituire mai, accettando le sostituzioni per il resto | i prodotti costosi o a cui tengo vengono esclusi, non sostituiti | strong | no | Criterio 1: fuori dal momento B. |
-| US-11 | K-06 | P1 | S | tenere una fascia di consegna senza aver ancora completato il carrello | ottengo la fascia che voglio | weak | no | Criterio 1: fuori dal momento B. |
-| US-12 | K-06 | P2 | R | ricevere l'ordine, refrigerato, quando non c'è nessuno in casa | non devo essere sicuro di restare a casa ad aspettare | strong | no | Criterio 1: fuori dal momento B; inoltre il concetto 7 è [weak] su feasible (hardware). |
-| US-13 | K-06 | P2 | R | spostare la fascia di consegna dopo aver ordinato | la consegna arriva quando sono davvero a casa | weak | no | Criterio 1: fuori dal momento B. |
-| US-14 | K-04 | P1 | B | non poter ordinare un prodotto già esaurito nel negozio che prepara l'ordine | non devo accettare il prodotto base come sostituto | strong | sì | Criteri 2 e 4: storia [strong]; concetto 3 [strong] su valuable e relevant (B), [weak] su feasible → **simulazione dichiarata**. |
-| US-15 | K-04 | P1 | R | pagare solo ciò che viene consegnato | non devo aspettare il rimborso dopo aver pagato | strong | no | Criterio 1: fuori dal momento B. |
+| US | Cluster | Persona | Moment | I want… | …so that | Strength | Selected | Reason |
+|----|---------|---------|--------|---------|----------|----------|----------|--------|
+| US-01 | K-01 | P2 | B | to see the product I searched for before products that merely contain the word | I find the product without refining the search | strong | yes | Criterion 1: linked to concepts 8 and 9, [strong] on all axes. |
+| US-02 | K-01 | P2 | B | to narrow the results to the few that fit what I need | I choose without scrolling through pages | strong | yes | Criteria 2 and 3: [strong] story; concepts 2 and 10 [strong] on valuable and feasible, [weak] only on relevant; sits on the same search screen as US-01. |
+| US-03 | K-01 | P2 | B | to know whether the product is not sold or the word doesn't match | I understand whether I made a mistake or the product isn't there | weak | no | Criterion 2: [weak] story; concept 12 [weak] on relevant (generic search). |
+| US-04 | K-01 | P1 | B | to be notified when a new product arrives online | I get it while I still want it | weak | no | Criteria 1 and 2: [weak] story, no evaluated concept. |
+| US-05 | K-02 | P1 | B | to enter the quantity of loose fruit and vegetables in terms I understand | I understand what I am ordering | strong | yes | Criterion 1: linked to concepts 14 and 15, [strong] on all axes. Concept 5 is [out] and is not used. |
+| US-06 | K-02 | P1 | B | to recognise every product at a glance in the catalogue | shopping in the app is no longer awkward | strong | yes | Criteria 2 and 3: [strong] story; the catalogue is needed by the flow anyway. No evaluated concept. |
+| US-07 | K-03 | P1 | B | to see which offers apply to my basket, including those that remove the delivery fee | I get free delivery on the big order | weak | no | Criteria 1 and 2: [weak] story; concepts 16 and 17 [weak] on relevant (offers are not a theme of the brief). |
+| US-08 | K-03 | P2 | B | to check the whole basket quickly before confirming | I remove what I added on impulse, without wasting time | weak | yes | Criterion 3: [weak] story but it closes the flow (I check the basket → I confirm). |
+| US-09 | K-05 | P1 | S | to pay with meal vouchers | I use them without switching to another service | weak | no | Criterion 1: outside moment B. |
+| US-10 | K-04 | P1 | S | to mark the products that must never be substituted, while accepting substitutions for the rest | expensive products or ones I care about are left out, not substituted | strong | no | Criterion 1: outside moment B. |
+| US-11 | K-06 | P1 | S | to hold a delivery window before completing the basket | I get the window I want | weak | no | Criterion 1: outside moment B. |
+| US-12 | K-06 | P2 | R | to receive the order, refrigerated, when nobody is at home | I don't have to be sure I'll stay home waiting | strong | no | Criterion 1: outside moment B; concept 7 is also [weak] on feasible (hardware). |
+| US-13 | K-06 | P2 | R | to move the delivery window after ordering | delivery arrives when I'm actually home | weak | no | Criterion 1: outside moment B. |
+| US-14 | K-04 | P1 | B | not to be able to order a product already sold out at the store preparing the order | I don't have to accept the basic product as a substitute | strong | yes | Criteria 2 and 4: [strong] story; concept 3 [strong] on valuable and relevant (B), [weak] on feasible → **declared simulation**. |
+| US-15 | K-04 | P1 | R | to pay only for what is delivered | I don't have to wait for the refund after paying | strong | no | Criterion 1: outside moment B. |
 
-**Limiti e contraddizioni**
-- US-14: P1 dice che l'ordine viene preparato nel negozio più vicino (Q21); la desk research dice che Esselunga gestisce i freschi da un magazzino centrale. Il prototipo parla di "punto di preparazione" senza decidere quale dei due sia.
-## 3. Requisiti funzionali
+**Limits and contradictions**
+- US-14: P1 says the order is prepared at the nearest store (Q21); desk research says Esselunga handles fresh products from a central warehouse. The prototype speaks of a "preparation point" without deciding which of the two it is.
 
-| RQ | Da US | Concetto collegato | Requisito | Criteri di accettazione |
-|----|-------|--------------------|-----------|-------------------------|
-| RQ-01 | US-01 | 8 La mia dispensa · 9 La lista che si traduce | La ricerca mostra i risultati in tre gruppi, in quest'ordine: **Già comprati** (prodotti dello storico della famiglia), **Il prodotto** (prodotti del tipo cercato), **Contiene la parola** (gli altri). La spesa può anche partire da una **lista**: ogni voce diventa il prodotto comprato l'ultima volta. | CA1: cercando "arancia", le arance già comprate compaiono per prime, poi le altre arance, poi succo e cioccolato all'arancia. CA2: ogni gruppo ha il suo titolo; un gruppo vuoto non compare. CA3: inserendo una lista di voci, le voci presenti nello storico finiscono nel carrello con il prodotto comprato l'ultima volta. CA4: le voci senza storico restano "da scegliere" e portano alla ricerca di quella voce. |
-| RQ-02 | US-02 | 10 Scegli per criterio · 2 Filtri sulla ricerca | La persona indica cosa conta (marca, formato, prezzo al kg/l) e i risultati si riducono a quelli che lo rispettano; si possono ordinare per prezzo al kg/l. | CA1: ogni criterio attivo riduce la lista e compare come etichetta rimovibile. CA2: il numero dei risultati si aggiorna subito. CA3: togliendo un criterio i risultati tornano come prima. |
-| RQ-05 | US-05 | 14 In pezzi, non in grammi · 15 Il peso tradotto | La frutta e verdura sfusa si ordina **a pezzi**; accanto alla quantità compaiono il peso stimato, il prezzo stimato e una frase leggibile ("circa 3 mele, 540 g"). | CA1: cambiando i pezzi, la stima di peso e prezzo si aggiorna subito. CA2: nel carrello la riga mostra pezzi, peso stimato e la nota "il prezzo finale segue il peso reale". |
-| RQ-06 | US-06 | — | Ogni prodotto si presenta con una scheda sempre uguale: immagine grande, nome, marca, formato, prezzo, prezzo al kg/l. | CA1: tutte le schede hanno gli stessi elementi nello stesso ordine. CA2: la scheda resta leggibile su uno schermo di telefono. |
-| RQ-08 | US-08 | — | Prima della conferma c'è una **revisione rapida** del carrello: una riga per prodotto, raggruppata per reparto, con quantità e rimozione a un solo gesto e il totale sempre visibile. | CA1: rimuovere un prodotto non chiede conferma e si può annullare dal messaggio che compare. CA2: il totale si aggiorna subito a ogni modifica. CA3: da qui si conferma l'ordine e compare un riepilogo. |
-| RQ-14 | US-14 | 3 Tag sui prodotti esauriti | I prodotti esauriti nel punto di preparazione hanno l'etichetta **Esaurito** e non si possono aggiungere al carrello. **Simulazione dichiarata:** la disponibilità viene dai dati di prova, non da uno stock reale. | CA1: l'azione Aggiungi è disattivata e il motivo è scritto. CA2: se un prodotto già nel carrello si esaurisce (comando di prova), la revisione rapida lo segnala e lo esclude dal totale. |
+## 3. Functional requirements
 
-## 4. Requisiti non funzionali
+| RQ | From US | Linked concept | Requirement | Acceptance criteria |
+|----|---------|----------------|-------------|---------------------|
+| RQ-01 | US-01 | 8 My pantry (La mia dispensa) · 9 The list that translates (La lista che si traduce) | Search shows results in three groups, in this order: **Già comprati** (Already bought: products from the household's history), **Il prodotto** (The product: products of the searched type), **Contiene la parola** (Contains the word: everything else). Shopping can also start from a **list**: each item becomes the product bought last time. | CA1: searching "arancia" (orange), the oranges already bought appear first, then the other oranges, then orange juice and orange chocolate. CA2: each group has its own heading; an empty group is not shown. CA3: when a list of items is entered, items present in the history go into the basket as the product bought last time. CA4: items without history stay "da scegliere" (to choose) and link to a search for that item. |
+| RQ-02 | US-02 | 10 Choose by criterion (Scegli per criterio) · 2 Search filters (Filtri sulla ricerca) | The person states what matters (brand, format, price per kg/l) and the results shrink to those that match; results can be sorted by price per kg/l. | CA1: each active criterion narrows the list and appears as a removable label. CA2: the number of results updates immediately. CA3: removing a criterion restores the previous results. |
+| RQ-05 | US-05 | 14 In pieces, not grams (In pezzi, non in grammi) · 15 Weight translated (Il peso tradotto) | Loose fruit and vegetables are ordered **by the piece**; next to the quantity, the estimated weight, the estimated price and a readable phrase appear ("circa 3 mele, 540 g" — about 3 apples, 540 g). | CA1: changing the pieces immediately updates the weight and price estimate. CA2: in the basket the line shows pieces, estimated weight and the note "il prezzo finale segue il peso reale" (the final price follows the actual weight). |
+| RQ-06 | US-06 | — | Every product is presented with an identical card: large image, name, brand, format, price, price per kg/l. | CA1: all cards have the same elements in the same order. CA2: the card stays readable on a phone screen. |
+| RQ-08 | US-08 | — | Before confirming there is a **quick review** of the basket: one line per product, grouped by department, with single-gesture quantity change and removal, and the total always visible. | CA1: removing a product asks for no confirmation and can be undone from the message that appears. CA2: the total updates immediately on every change. CA3: the order is confirmed from here and a summary appears. |
+| RQ-14 | US-14 | 3 Sold-out tags (Tag sui prodotti esauriti) | Products sold out at the preparation point carry the **Esaurito** (Sold out) label and cannot be added to the basket. **Declared simulation:** availability comes from test data, not from real stock. | CA1: the Add action is disabled and the reason is written. CA2: if a product already in the basket sells out (test command), the quick review flags it and excludes it from the total. |
 
-| RNF | Requisito | Criterio di accettazione |
-|-----|-----------|--------------------------|
-| RNF-01 | Agnostico alla tecnologia: le specifiche non nominano linguaggi, framework, librerie, piattaforme, formati di file né API. | Una lettura delle specifiche non trova nomi di tecnologie. |
-| RNF-02 | Il prototipo è navigabile e funzionante, con elementi interattivi. | Ogni schermata si raggiunge dalla navigazione; ogni interazione del §7 dà un risultato visibile. |
-| RNF-03 | Tre parti separate: struttura, presentazione, comportamento, realizzate separatamente. | Ogni parte del prototipo corrisponde a una sola sezione (§5, §6, §7) e riporta i codici degli elementi che realizza. |
-| RNF-04 | Il prototipo funziona da solo, con dati di prova. | Funziona senza connessione e senza servizi esterni. |
-| RNF-05 | Accessibilità di base. | Tutto il flusso si completa senza mouse; l'elemento attivo è sempre visibile; ogni campo ha un'etichetta; i messaggi che cambiano vengono annunciati alle tecnologie assistive; gli stati non si distinguono solo dal colore. |
-| RNF-06 | Adattabile a schermi piccoli e grandi. | Da telefono a desktop nessun contenuto o funzione si perde e non serve scorrere in orizzontale. |
+## 4. Non-functional requirements
 
-## 5. Struttura
+| RNF | Requirement | Acceptance criterion |
+|-----|-------------|----------------------|
+| RNF-01 | Technology-agnostic: the specification names no languages, frameworks, libraries, platforms, file formats or APIs. | Reading the specification finds no technology names. |
+| RNF-02 | The prototype is navigable and working, with interactive elements. | Every screen is reachable from navigation; every interaction in §7 gives a visible result. |
+| RNF-03 | Three separate parts: structure, presentation, behaviour, built separately. | Each part of the prototype maps to a single section (§5, §6, §7) and carries the codes of the elements it implements. |
+| RNF-04 | The prototype works on its own, with test data. | It works without a connection and without external services. |
+| RNF-05 | Basic accessibility. | The whole flow can be completed without a mouse; the active element is always visible; every field has a label; changing messages are announced to assistive technologies; states are not distinguished by colour alone. |
+| RNF-06 | Adapts to small and large screens. | From phone to desktop no content or function is lost and no horizontal scrolling is needed. |
 
-| ID | Schermata / componente | Contenuto | Soddisfa |
-|----|------------------------|-----------|----------|
-| STR-01 | Navigazione principale | Voci Lista, Catalogo, Carrello; numero di prodotti nel carrello | RNF-02 |
-| STR-02 | Schermata Lista | Campo con etichetta per scrivere le voci, una per riga; azione "Trasforma in carrello"; esito per voce: "aggiunto: <prodotto>" oppure "da scegliere" con collegamento alla ricerca | RQ-01 |
-| STR-03 | Schermata Catalogo | Campo di ricerca con etichetta; risultati nei gruppi Già comprati / Il prodotto / Contiene la parola, ognuno con titolo | RQ-01 |
-| STR-04 | Pannello criteri (dentro STR-03) | Scelta di marca, formato e ordinamento per prezzo al kg/l; criteri attivi come etichette rimovibili; numero dei risultati | RQ-02 |
-| STR-05 | Scheda prodotto | Immagine, nome, marca, formato, prezzo, prezzo al kg/l; etichette di stato (Già comprato, Esaurito); azione Aggiungi con eventuale motivo se disattivata | RQ-01, RQ-06, RQ-14 |
-| STR-06 | Selettore quantità sfusi (dentro STR-05 e STR-07) | Azioni − e + in pezzi; stima di peso e prezzo; frase "circa N <prodotto>, X g" | RQ-05 |
-| STR-07 | Schermata Carrello — revisione rapida | Righe raggruppate per reparto: nome, quantità, prezzo, rimuovi; avviso sui prodotti esauriti; totale sempre visibile; azione Conferma | RQ-05, RQ-08, RQ-14 |
-| STR-08 | Schermata Riepilogo | Prodotti confermati, totale, nota sui prezzi stimati dei prodotti sfusi; azione "Nuova spesa" | RQ-08 |
-| STR-09 | Area messaggi | Messaggi temporanei (prodotto rimosso con azione Annulla, conferme), annunciati alle tecnologie assistive | RQ-08, RNF-05 |
-| STR-10 | Comando di prova | Azione "Simula esaurimento" che esaurisce un prodotto del carrello; segnata come strumento di prova | RQ-14 |
+## 5. Structure
 
-**Navigazione**
+| ID | Screen / component | Content | Satisfies |
+|----|--------------------|---------|-----------|
+| STR-01 | Main navigation | Items Lista (List), Catalogo (Catalogue), Carrello (Basket); number of products in the basket | RNF-02 |
+| STR-02 | List screen | Labelled field to write items, one per line; action "Trasforma in carrello" (Turn into basket); outcome per item: "aggiunto: <product>" (added) or "da scegliere" (to choose) with a link to the search | RQ-01 |
+| STR-03 | Catalogue screen | Labelled search field; results in the groups Già comprati / Il prodotto / Contiene la parola, each with a heading | RQ-01 |
+| STR-04 | Criteria panel (inside STR-03) | Choice of brand, format and sorting by price per kg/l; active criteria as removable labels; number of results | RQ-02 |
+| STR-05 | Product card | Image, name, brand, format, price, price per kg/l; status labels (Già comprato, Esaurito); Add action with its reason when disabled | RQ-01, RQ-06, RQ-14 |
+| STR-06 | Loose quantity selector (inside STR-05 and STR-07) | − and + actions in pieces; weight and price estimate; phrase "circa N <product>, X g" | RQ-05 |
+| STR-07 | Basket screen — quick review | Lines grouped by department: name, quantity, price, remove; warning about sold-out products; total always visible; Confirm action | RQ-05, RQ-08, RQ-14 |
+| STR-08 | Summary screen | Confirmed products, total, note on the estimated prices of loose products; action "Nuova spesa" (New order) | RQ-08 |
+| STR-09 | Message area | Temporary messages (product removed with an Undo action, confirmations), announced to assistive technologies | RQ-08, RNF-05 |
+| STR-10 | Test command | Action "Simula esaurimento" (Simulate sell-out) that sells out a product in the basket; marked as a test tool | RQ-14 |
+
+**Navigation**
 ```
-Lista → (voce da scegliere) → Catalogo → Carrello → Riepilogo → Lista
-Lista ↔ Catalogo ↔ Carrello   (sempre raggiungibili da STR-01)
+List → (item to choose) → Catalogue → Basket → Summary → List
+List ↔ Catalogue ↔ Basket   (always reachable from STR-01)
 ```
 
-## 6. Presentazione
+## 6. Presentation
 
-| ID | Regola | Applica a | Soddisfa |
-|----|--------|-----------|----------|
-| PRE-01 | Un solo sistema visivo per tutto il prototipo: stessi colori, caratteri e spaziature. | Tutte le STR | RQ-06 |
-| PRE-02 | La voce di navigazione corrente è evidenziata; il numero di prodotti nel carrello è sempre visibile. | STR-01 | RNF-02 |
-| PRE-03 | I gruppi di risultati sono separati da un titolo e da uno spazio chiaro, sempre nello stesso ordine. | STR-03 | RQ-01 |
-| PRE-04 | Scheda prodotto con struttura identica per tutti; l'immagine domina; gerarchia: nome, poi prezzo, poi dettagli. | STR-05 | RQ-06 |
-| PRE-05 | Etichette di stato distinguibili per testo e simbolo, non solo per colore. | STR-05, STR-07 | RQ-01, RQ-14, RNF-05 |
-| PRE-06 | Azione disattivata riconoscibile, con il motivo scritto accanto. | STR-05 | RQ-14 |
-| PRE-07 | Criteri attivi mostrati come etichette con il segno per toglierli; numero dei risultati in evidenza. | STR-04 | RQ-02 |
-| PRE-08 | La stima di peso e prezzo sta sulla stessa riga del selettore, con la parola "circa". | STR-06 | RQ-05 |
-| PRE-09 | Revisione compatta: una riga per prodotto, reparti come intestazioni, totale fisso e sempre visibile. | STR-07 | RQ-08 |
-| PRE-10 | Stati interattivi visibili: elemento attivo (focus), passaggio sopra, premuto, disattivato. | Tutti gli elementi interattivi | RNF-02, RNF-05 |
-| PRE-11 | Su schermi piccoli: una colonna, schede impilate, pannello criteri apribile, totale fisso in basso. | STR-03, STR-04, STR-07 | RNF-06 |
-| PRE-12 | Il comando di prova è graficamente separato dal resto e indicato come "prova". | STR-10 | RQ-14 |
+| ID | Rule | Applies to | Satisfies |
+|----|------|------------|-----------|
+| PRE-01 | A single visual system for the whole prototype: same colours, typefaces and spacing. | All STR | RQ-06 |
+| PRE-02 | The current navigation item is highlighted; the number of products in the basket is always visible. | STR-01 | RNF-02 |
+| PRE-03 | Result groups are separated by a heading and clear space, always in the same order. | STR-03 | RQ-01 |
+| PRE-04 | Product card with identical structure for all; the image dominates; hierarchy: name, then price, then details. | STR-05 | RQ-06 |
+| PRE-05 | Status labels distinguishable by text and symbol, not by colour alone. | STR-05, STR-07 | RQ-01, RQ-14, RNF-05 |
+| PRE-06 | Disabled action recognisable, with the reason written next to it. | STR-05 | RQ-14 |
+| PRE-07 | Active criteria shown as labels with a mark to remove them; number of results prominent. | STR-04 | RQ-02 |
+| PRE-08 | The weight and price estimate sits on the same line as the selector, with the word "circa" (about). | STR-06 | RQ-05 |
+| PRE-09 | Compact review: one line per product, departments as headings, total fixed and always visible. | STR-07 | RQ-08 |
+| PRE-10 | Visible interactive states: active element (focus), hover, pressed, disabled. | All interactive elements | RNF-02, RNF-05 |
+| PRE-11 | On small screens: one column, stacked cards, collapsible criteria panel, total fixed at the bottom. | STR-03, STR-04, STR-07 | RNF-06 |
+| PRE-12 | The test command is visually separated from the rest and labelled "prova" (test). | STR-10 | RQ-14 |
 
-## 7. Comportamento
+## 7. Behaviour
 
-| ID | Comportamento | Quando succede | Risultato | Agisce su | Soddisfa |
-|----|---------------|----------------|-----------|-----------|----------|
-| COM-01 | Navigare | La persona sceglie una voce di navigazione o un collegamento | Compare la schermata scelta; la voce corrente si aggiorna | STR-01, PRE-02 | RNF-02 |
-| COM-02 | Trasformare la lista | La persona sceglie "Trasforma in carrello" | Ogni voce viene confrontata con lo storico: se c'è, il prodotto comprato l'ultima volta va nel carrello; se no, la voce resta "da scegliere" | STR-02, STR-09 | RQ-01 |
-| COM-03 | Cercare | La persona scrive un termine e avvia la ricerca, o arriva da una voce "da scegliere" | I risultati vengono divisi nei tre gruppi, in ordine | STR-03, PRE-03 | RQ-01 |
-| COM-04 | Applicare un criterio | La persona sceglie marca, formato o ordinamento | I risultati si riducono o si riordinano; il numero si aggiorna; compare l'etichetta del criterio | STR-04, PRE-07 | RQ-02 |
-| COM-05 | Togliere un criterio | La persona toglie un'etichetta | I risultati tornano come senza quel criterio | STR-04, PRE-07 | RQ-02 |
-| COM-06 | Aggiungere al carrello | La persona sceglie Aggiungi | Il prodotto va nel carrello e il numero in navigazione cresce; se il prodotto è esaurito l'azione non fa nulla | STR-01, STR-05, PRE-06 | RQ-08, RQ-14 |
-| COM-07 | Stimare la quantità sfusa | La persona cambia i pezzi di un prodotto sfuso | Peso stimato = pezzi × peso medio; prezzo stimato = peso × prezzo al kg; si aggiorna la frase "circa N …" | STR-06, PRE-08 | RQ-05 |
-| COM-08 | Modificare il carrello | La persona cambia una quantità o rimuove una riga | La riga cambia o sparisce; compare un messaggio con Annulla che ripristina la riga | STR-07, STR-09, PRE-09 | RQ-08 |
-| COM-09 | Calcolare il totale | A ogni modifica del carrello | Totale = somma delle righe disponibili; i prodotti sfusi entrano con il prezzo stimato, quelli esauriti sono esclusi | STR-07, PRE-09 | RQ-05, RQ-08, RQ-14 |
-| COM-10 | Simulare un esaurimento | La persona usa "Simula esaurimento" | Un prodotto del carrello diventa Esaurito: la riga viene segnalata ed esclusa dal totale | STR-07, STR-10, PRE-05, PRE-12 | RQ-14 |
-| COM-11 | Confermare | La persona sceglie Conferma con almeno un prodotto disponibile | Compare il riepilogo; "Nuova spesa" svuota il carrello e torna alla Lista | STR-07, STR-08 | RQ-08 |
-| COM-12 | Annunciare i messaggi | Ogni volta che compare un messaggio o cambia un risultato | Il messaggio viene annunciato alle tecnologie assistive senza spostare il punto in cui si trova la persona | STR-09 | RNF-05 |
+| ID | Behaviour | When it happens | Result | Acts on | Satisfies |
+|----|-----------|-----------------|--------|---------|-----------|
+| COM-01 | Navigate | The person chooses a navigation item or a link | The chosen screen appears; the current item updates | STR-01, PRE-02 | RNF-02 |
+| COM-02 | Turn the list into a basket | The person chooses "Trasforma in carrello" | Each item is matched against the history: if present, the product bought last time goes into the basket; if not, the item stays "da scegliere" | STR-02, STR-09 | RQ-01 |
+| COM-03 | Search | The person types a term and starts the search, or arrives from a "da scegliere" item | Results are split into the three groups, in order | STR-03, PRE-03 | RQ-01 |
+| COM-04 | Apply a criterion | The person chooses brand, format or sorting | Results narrow or are reordered; the number updates; the criterion's label appears | STR-04, PRE-07 | RQ-02 |
+| COM-05 | Remove a criterion | The person removes a label | Results return to what they were without that criterion | STR-04, PRE-07 | RQ-02 |
+| COM-06 | Add to basket | The person chooses Add | The product goes into the basket and the number in the navigation grows; if the product is sold out the action does nothing | STR-01, STR-05, PRE-06 | RQ-08, RQ-14 |
+| COM-07 | Estimate a loose quantity | The person changes the pieces of a loose product | Estimated weight = pieces × average weight; estimated price = weight × price per kg; the phrase "circa N …" updates | STR-06, PRE-08 | RQ-05 |
+| COM-08 | Edit the basket | The person changes a quantity or removes a line | The line changes or disappears; a message appears with Undo, which restores the line | STR-07, STR-09, PRE-09 | RQ-08 |
+| COM-09 | Calculate the total | On every basket change | Total = sum of available lines; loose products count at their estimated price, sold-out ones are excluded | STR-07, PRE-09 | RQ-05, RQ-08, RQ-14 |
+| COM-10 | Simulate a sell-out | The person uses "Simula esaurimento" | A product in the basket becomes Sold out: the line is flagged and excluded from the total | STR-07, STR-10, PRE-05, PRE-12 | RQ-14 |
+| COM-11 | Confirm | The person chooses Confirm with at least one available product | The summary appears; "Nuova spesa" empties the basket and returns to the List | STR-07, STR-08 | RQ-08 |
+| COM-12 | Announce messages | Whenever a message appears or a result changes | The message is announced to assistive technologies without moving the person's position | STR-09 | RNF-05 |
 
-**Dati di prova** — non vengono dalla ricerca.
+**Test data** — not taken from the research.
 
-| Dato | Valori di prova |
-|------|-----------------|
-| Catalogo | ~30 prodotti in 5 reparti (frutta e verdura, latticini, dispensa, bevande, casa). Per ognuno: nome, tipo, reparto, marca, formato, prezzo, prezzo al kg/l, sfuso sì/no, peso medio di un pezzo (solo sfusi), esaurito sì/no. Devono esserci: arance sfuse e confezionate, succo d'arancia, cioccolato all'arancia, mele sfuse, almeno 6 detersivi di marche e formati diversi, almeno 1 prodotto esaurito. |
-| Storico della famiglia | ~10 prodotti comprati in passato, con la voce di lista a cui corrispondono (es. "latte" → Latte intero 1 l, marca A). Tra questi: un tipo di arance. |
-| Lista di esempio | "latte", "pane", "mele", "limoni" (una voce senza storico). |
-| Punto di preparazione | Un solo punto, senza nome di negozio o magazzino reale. |
+| Data | Test values |
+|------|-------------|
+| Catalogue | ~30 products in 5 departments (fruit and vegetables, dairy, pantry, drinks, household). For each: name, type, department, brand, format, price, price per kg/l, loose yes/no, average weight of one piece (loose only), sold out yes/no. Must include: loose and packaged oranges, orange juice, orange chocolate, loose apples, at least 6 detergents of different brands and formats, at least 1 sold-out product. |
+| Household history | ~10 products bought in the past, with the list item they correspond to (e.g. "latte" → Whole milk 1 l, brand A). Among them: one kind of orange. |
+| Sample list | "latte", "pane", "mele", "limoni" (milk, bread, apples, lemons — the last one has no history). |
+| Preparation point | A single point, with no real store or warehouse name. |
 
-**Esempi di verifica della logica**
+**Logic verification examples**
 
-| COM | Ingresso | Uscita attesa |
-|-----|----------|---------------|
-| COM-02 | Lista "latte, pane, limoni"; storico con latte e pane | Latte e pane nel carrello con il prodotto dello storico; "limoni" da scegliere |
-| COM-03 | Termine "arancia"; storico con Arance Tarocco | Già comprati: Arance Tarocco · Il prodotto: le altre arance · Contiene la parola: succo d'arancia, cioccolato all'arancia |
-| COM-04 | Termine "detersivo" (6 risultati) + formato "1,5 l" + ordinamento per prezzo al litro | Solo i detersivi da 1,5 l, dal prezzo al litro più basso al più alto; numero aggiornato |
-| COM-07 | Mele, 3 pezzi, peso medio 180 g, 2,50 €/kg | "circa 3 mele, 540 g" · ≈ 1,35 € |
-| COM-09 | Carrello: latte 1,20 € × 2, mele ≈ 1,35 €, prodotto esaurito 3,00 € | Totale 3,75 €, con nota "prezzo stimato" sulle mele |
+| COM | Input | Expected output |
+|-----|-------|-----------------|
+| COM-02 | List "latte, pane, limoni"; history with milk and bread | Milk and bread in the basket as the history product; "limoni" to choose |
+| COM-03 | Term "arancia"; history with Tarocco oranges | Già comprati: Tarocco oranges · Il prodotto: the other oranges · Contiene la parola: orange juice, orange chocolate |
+| COM-04 | Term "detersivo" (6 results) + format "1,5 l" + sort by price per litre | Only the 1.5 l detergents, from lowest to highest price per litre; number updated |
+| COM-07 | Apples, 3 pieces, average weight 180 g, €2.50/kg | "circa 3 mele, 540 g" · ≈ €1.35 |
+| COM-09 | Basket: milk €1.20 × 2, apples ≈ €1.35, sold-out product €3.00 | Total €3.75, with the note "prezzo stimato" (estimated price) on the apples |
 
-**Simulazioni dichiarate**
-- Disponibilità dei prodotti (RQ-14): nel servizio reale richiede lo stock del punto di preparazione in tempo reale; qui viene dai dati di prova e dal comando "Simula esaurimento".
-- Storico della famiglia (RQ-01): nel servizio reale viene dagli ordini passati; qui è un elenco di prova.
-- Pesi medi dei prodotti sfusi (RQ-05): valori di prova, non misurati.
+**Declared simulations**
+- Product availability (RQ-14): in the real service it requires real-time stock at the preparation point; here it comes from test data and the "Simula esaurimento" command.
+- Household history (RQ-01): in the real service it comes from past orders; here it is a test list.
+- Average weights of loose products (RQ-05): test values, not measured.
 
-## 8. Matrice di tracciabilità
+## 8. Traceability matrix
 
-| US | RQ | STR | PRE | COM | Verifica |
-|----|----|-----|-----|-----|----------|
+| US | RQ | STR | PRE | COM | Verification |
+|----|----|-----|-----|-----|--------------|
 | US-01 | RQ-01 | STR-02, STR-03, STR-05 | PRE-03, PRE-05 | COM-02, COM-03 | RQ-01 CA1–CA4 |
 | US-02 | RQ-02 | STR-04 | PRE-07, PRE-11 | COM-04, COM-05 | RQ-02 CA1–CA3 |
 | US-05 | RQ-05 | STR-06, STR-07 | PRE-08 | COM-07, COM-09 | RQ-05 CA1–CA2 |
-| US-06 | RQ-06 | STR-05 | PRE-01, PRE-04 | — (solo presentazione: la scheda non ha un comportamento suo) | RQ-06 CA1–CA2 |
+| US-06 | RQ-06 | STR-05 | PRE-01, PRE-04 | — (presentation only: the card has no behaviour of its own) | RQ-06 CA1–CA2 |
 | US-08 | RQ-08 | STR-07, STR-08, STR-09 | PRE-09 | COM-06, COM-08, COM-09, COM-11 | RQ-08 CA1–CA3 |
 | US-14 | RQ-14 | STR-05, STR-07, STR-10 | PRE-05, PRE-06, PRE-12 | COM-06, COM-09, COM-10 | RQ-14 CA1–CA2 |
 | — | RNF-01…RNF-06 | STR-01, STR-09 | PRE-02, PRE-10, PRE-11 | COM-01, COM-12 | §4 |
 
-**Conteggio:** 15 storie candidate · 6 scelte · 9 escluse · 6 cluster.
+**Count:** 15 candidate stories · 6 selected · 9 excluded · 6 clusters.
 
-**Manutenzione:** se si aggiunge, toglie o rinomina un elemento, aggiornare la tabella della sua parte e la matrice.
+**Maintenance:** if an element is added, removed or renamed, update the table of its part and the matrix.

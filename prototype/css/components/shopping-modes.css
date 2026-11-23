@@ -1,0 +1,17 @@
+/* <sc-shopping-modes> — styleguide 3.13: the "Shop by Lifestyle" circles of reference 06. */
+sc-shopping-modes { display: block; }
+.modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--space-5); }
+.mode { display: grid; justify-items: center; gap: var(--space-1); text-align: center; color: var(--color-text); text-decoration: none; }
+.mode__image {
+  display: grid; place-items: center; width: 6rem; height: 6rem; margin-bottom: var(--space-2);
+  font-size: 2.5rem; border-radius: var(--radius-pill); transition: transform var(--duration-fast);
+}
+.mode:hover .mode__image { transform: scale(1.05); }
+.mode:hover .mode__title { text-decoration: underline; text-underline-offset: 3px; }
+.mode__image--ok { background: var(--color-ok-bg); }
+.mode__image--bought { background: var(--color-bought-bg); }
+.mode__image--todo { background: var(--color-todo-bg); }
+.mode__image--soldout { background: var(--color-soldout-bg); }
+.mode__image--neutral { background: var(--color-surface); }
+.mode__title { font-weight: 600; }
+.mode__text { max-width: 12rem; font-size: var(--font-size-sm); color: var(--color-text-muted); }

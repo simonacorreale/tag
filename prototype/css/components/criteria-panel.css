@@ -1,0 +1,5 @@
+/* <sc-criteria-panel> — styleguide 3.5 / STR-04 / PRE-11: collapsible criteria. */
+sc-criteria-panel { display: block; }
+.criteria { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.criteria summary { display: flex; align-items: center; padding: var(--space-3) var(--space-4); font-weight: 700; cursor: pointer; min-height: var(--tap-size); }
+.criteria__fields { display: grid; gap: var(--space-3); padding: 0 var(--space-4) var(--space-4); grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }

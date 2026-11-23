@@ -1,0 +1,7 @@
+/* <sc-search-bar> — styleguide 4.2 / STR-03: large pill search. */
+sc-search-bar { display: block; }
+.search { display: grid; gap: var(--space-2); max-width: 40rem; }
+.search label { font-weight: 600; }
+.search__row { display: flex; gap: var(--space-2); }
+.search__row input { flex: 1; min-width: 0; border-radius: var(--radius-pill); padding-inline: var(--space-5); min-height: var(--cta-height); }
+.search__row .btn { min-height: var(--cta-height); }

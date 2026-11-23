@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test logica</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 2rem;
+      background: #fff;
+      color: #1d1f1c;
+    }
+
+    li {
+      margin: 0.25rem 0;
+    }
+
+    .ok::before {
+      content: "✓ ";
+      color: #1b5e31;
+    }
+
+    .ko::before {
+      content: "✗ ";
+      color: #9b2318;
+    }
+
+    .ko {
+      color: #9b2318;
+      font-weight: 600;
+    }
+  </style>
+  <script src="../data/catalog.js"></script>
+  <script src="../data/users.js"></script>
+  <script src="../js/services/search.js"></script>
+  <script src="../js/services/cart.js"></script>
+  <script src="logic.test.js" defer></script>
+</head>
+
+<body>
+  <h1>Test della logica</h1>
+  <p>"Logic verification examples" di <code>prompt/prototype_specification.md</code> §7, sui dati reali.</p>
+  <p id="summary" role="status"></p>
+  <ul id="results"></ul>
+</body>
+
+</html>

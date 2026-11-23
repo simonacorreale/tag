@@ -1,0 +1,16 @@
+/* Pager — prev/next arrows and dots under <sc-hero> and <sc-product-shelf> (reference 06). */
+.pager { display: flex; align-items: center; justify-content: center; gap: var(--space-1); padding-top: var(--space-3); }
+.pager[hidden] { display: none; }
+.pager__arrow {
+  display: grid; place-items: center; width: var(--tap-size); height: var(--tap-size);
+  font: inherit; font-size: var(--font-size-xl); line-height: 1; color: var(--color-text);
+  background: none; border: none; border-radius: var(--radius-pill); cursor: pointer;
+}
+.pager__arrow:hover { background: var(--color-surface-alt); }
+/* 24px hit area, small visual dot */
+.pager__dot { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; padding: 0; background: none; border: none; cursor: pointer; }
+.pager__dot::before {
+  content: ""; width: 0.5rem; height: 0.5rem; border-radius: var(--radius-pill);
+  background: var(--color-border-strong); transition: width var(--duration-fast);
+}
+.pager__dot[aria-current="true"]::before { width: 1.5rem; background: var(--color-text); }

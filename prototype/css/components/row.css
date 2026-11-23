@@ -1,0 +1,21 @@
+/* <sc-list-row> and <sc-cart-row> — styleguide 3.6 / PRE-09: one line per item. */
+.rows { display: grid; gap: var(--space-2); }
+.row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3);
+  padding: var(--space-3); background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+}
+.row__thumb {
+  display: grid; place-items: center; width: 3rem; height: 3rem; flex: none;
+  font-size: 1.75rem; background: var(--color-surface-alt); border-radius: var(--radius-sm);
+}
+.row__main { display: grid; gap: var(--space-1); flex: 1 1 12rem; }
+.row__name { font-weight: 600; }
+.row__meta, .row__note, .row__estimated { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.row__note { font-style: italic; }
+.row__price { display: grid; justify-items: end; font-weight: 700; min-width: 5.5rem; margin-left: auto; }
+.row__estimated { font-weight: 400; }
+.row__todo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.row--soldout { background: var(--color-soldout-bg); border-style: dashed; border-color: var(--color-soldout-text); }
+.row--soldout .row__price { text-decoration: line-through; }
+.btn--remove:hover { background: var(--color-soldout-bg); color: var(--color-soldout-text); }

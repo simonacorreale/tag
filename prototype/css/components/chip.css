@@ -1,0 +1,17 @@
+/* <sc-chip> — styleguide 3.5 / PRE-07: active criterion with a remove mark. */
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); min-width: 0; }
+.chip {
+  display: inline-flex; align-items: center; gap: var(--space-2); flex: none;
+  min-height: var(--tap-size); padding: 0 var(--space-2) 0 var(--space-4);
+  font: inherit; font-size: var(--font-size-sm); font-weight: 600;
+  color: var(--color-primary); background: var(--color-ok-bg);
+  border: 1px solid currentColor; border-radius: var(--radius-pill); cursor: pointer;
+  transition: background-color var(--duration-fast);
+}
+.chip:hover { background: var(--color-surface); }
+.chip__x { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; font-size: var(--font-size-lg); line-height: 1; }
+
+/* 4.3 phones: one scrollable line */
+@media (max-width: 37.5rem) {
+  .chips { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: var(--space-1); }
+}

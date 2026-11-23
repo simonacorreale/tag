@@ -1,0 +1,31 @@
+/* <sc-hero> — styleguide 3.10, layout from reference 06: full-width flat-lay, centred message, pager below. */
+sc-hero { display: block; }
+.hero__stage {
+  position: relative; display: grid; place-items: center;
+  min-height: 26rem; padding: var(--space-6) var(--space-4);
+  background: var(--color-surface-alt); overflow: hidden;
+}
+.hero__art {
+  position: absolute; inset: 0;
+  display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(3, 1fr); place-items: center;
+  font-size: 4rem;
+}
+/* scattered like objects on a table (reference 01 note: "organic"): soft shadow, slight rotations */
+.hero__item { filter: drop-shadow(0 8px 6px rgb(31 42 31 / 0.2)); transform: rotate(8deg); }
+.hero__item:nth-child(3n) { transform: rotate(-14deg) scale(1.15); }
+.hero__item:nth-child(4n) { transform: rotate(20deg) scale(0.9); }
+/* keep the middle of the second row clear for the message */
+.hero__item:nth-child(n+9):nth-child(-n+13) { visibility: hidden; }
+
+.hero__content { position: relative; display: grid; gap: var(--space-3); justify-items: center; max-width: 36rem; text-align: center; }
+.hero__eyebrow { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-muted); }
+.hero h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); }
+.hero__action { margin-top: var(--space-2); min-height: var(--cta-height); padding-inline: var(--space-6); text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* 4.3 phones: products as a frame, message on a panel */
+@media (max-width: 37.5rem) {
+  .hero__stage { min-height: 28rem; }
+  .hero__art { grid-template-columns: repeat(4, 1fr); grid-template-rows: none; grid-auto-rows: 1fr; font-size: 2.75rem; }
+  .hero__item:nth-child(n+9):nth-child(-n+13) { visibility: visible; }
+  .hero__content { padding: var(--space-5) var(--space-4); background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+}

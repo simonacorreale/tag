@@ -1,0 +1,86 @@
+'use strict';
+// Client-side app state. Lives only in memory: a reload starts a new session.
+window.App = window.App || {};
+{
+  const listeners = new Set();
+
+  const state = {
+    data: null,                  // { content, catalog, users } from data/*.js
+    cart: new Map(),             // productId -> qty, in insertion order
+    simulatedSoldOut: new Set(), // STR-10 / COM-10
+    lastOrder: null,             // snapshot of lines shown in the summary
+  };
+
+  const notify = () => listeners.forEach((fn) => fn());
+  const getProduct = (id) => state.data.catalog.products.find((p) => p.id === id);
+  const isSoldOut = (p) => p.soldOut || state.simulatedSoldOut.has(p.id);
+
+  function cartLines() {
+    return [...state.cart].map(([id, qty]) => {
+      const product = getProduct(id);
+      return { product, qty, soldOut: isSoldOut(product) };
+    });
+  }
+
+  App.store = {
+    state,
+    notify,
+    getProduct,
+    isSoldOut,
+    cartLines,
+    subscribe: (fn) => listeners.add(fn),
+    boughtIds: () => new Set(state.data.users.household.history.map((h) => h.productId)),
+    cartCount: () => state.cart.size,
+
+    /** Data files register themselves in window.APP_DATA; a missing one is a load error. */
+    loadData() {
+      const data = window.APP_DATA || {};
+      const missing = ['content', 'catalog', 'users'].filter((k) => !data[k]);
+      if (missing.length) throw new Error(`Dati mancanti: ${missing.join(', ')}`);
+      state.data = data;
+    },
+
+    addToCart(id, qty = 1) {
+      if (isSoldOut(getProduct(id))) return false; // COM-06
+      state.cart.set(id, (state.cart.get(id) || 0) + qty);
+      notify();
+      return true;
+    },
+
+    setQty(id, qty) {
+      if (qty < 1) return;
+      state.cart.set(id, qty);
+      notify();
+    },
+
+    /** Returns a restore function for the undo action (COM-08). */
+    removeFromCart(id) {
+      const entries = [...state.cart];
+      state.cart.delete(id);
+      notify();
+      return () => {
+        state.cart = new Map(entries); // keeps the original row position
+        notify();
+      };
+    },
+
+    simulateSoldOut() {
+      const line = cartLines().find((l) => !l.soldOut);
+      if (!line) return null;
+      state.simulatedSoldOut.add(line.product.id);
+      notify();
+      return line.product;
+    },
+
+    confirmOrder() {
+      state.lastOrder = cartLines().filter((l) => !l.soldOut);
+    },
+
+    resetSession() {
+      state.cart.clear();
+      state.simulatedSoldOut.clear();
+      state.lastOrder = null;
+      notify();
+    },
+  };
+}

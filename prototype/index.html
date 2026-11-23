@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spesa a casa</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- one stylesheet per UI component (css/components/) -->
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/components/form-field.css">
+  <link rel="stylesheet" href="css/components/header.css">
+  <link rel="stylesheet" href="css/components/hero.css">
+  <link rel="stylesheet" href="css/components/category-nav.css">
+  <link rel="stylesheet" href="css/components/pager.css">
+  <link rel="stylesheet" href="css/components/shopping-modes.css">
+  <link rel="stylesheet" href="css/components/product-shelf.css">
+  <link rel="stylesheet" href="css/components/search-bar.css">
+  <link rel="stylesheet" href="css/components/criteria-panel.css">
+  <link rel="stylesheet" href="css/components/chip.css">
+  <link rel="stylesheet" href="css/components/status-tag.css">
+  <link rel="stylesheet" href="css/components/product-card.css">
+  <link rel="stylesheet" href="css/components/qty-stepper.css">
+  <link rel="stylesheet" href="css/components/row.css">
+  <link rel="stylesheet" href="css/components/total-bar.css">
+  <link rel="stylesheet" href="css/components/notice.css">
+  <link rel="stylesheet" href="css/components/empty-state.css">
+  <link rel="stylesheet" href="css/components/toast.css">
+  <link rel="stylesheet" href="css/components/test-tool.css">
+</head>
+<body>
+  <a class="skip-link" href="#view" data-text="app.skipLink"></a>
+
+  <!-- STR-01: web component, filled by main.js once the data is loaded -->
+  <sc-topbar></sc-topbar>
+
+  <!-- The error text lives here because the content data itself may be what failed to load. -->
+  <main id="view" class="container" tabindex="-1"
+        data-error="Impossibile caricare i dati del prototipo: controlla i file in data/."></main>
+
+  <!-- STR-09: visible messages + screen-reader-only status -->
+  <div id="toast" class="toast-region" role="status" aria-live="polite"></div>
+  <div id="sr-status" class="visually-hidden" role="status" aria-live="polite"></div>
+
+  <!-- Classic scripts, in dependency order, so the page opens straight from disk (file://). -->
+  <script src="data/content.js"></script>
+  <script src="data/catalog.js"></script>
+  <script src="data/users.js"></script>
+  <script src="js/services/store.js"></script>
+  <script src="js/services/search.js"></script>
+  <script src="js/services/cart.js"></script>
+  <script src="js/utils/dom.js"></script>
+  <script src="js/components/statusTag.js"></script>
+  <script src="js/components/notice.js"></script>
+  <script src="js/components/toast.js"></script>
+  <script src="js/components/announcer.js"></script>
+  <script src="js/components/qtyStepper.js"></script>
+  <script src="js/components/productCard.js"></script>
+  <script src="js/components/chip.js"></script>
+  <script src="js/components/searchBar.js"></script>
+  <script src="js/components/criteriaPanel.js"></script>
+  <script src="js/components/listRow.js"></script>
+  <script src="js/components/cartRow.js"></script>
+  <script src="js/components/totalBar.js"></script>
+  <script src="js/components/testTool.js"></script>
+  <script src="js/components/topbar.js"></script>
+  <script src="js/components/hero.js"></script>
+  <script src="js/components/categoryNav.js"></script>
+  <script src="js/components/shoppingModes.js"></script>
+  <script src="js/components/productShelf.js"></script>
+  <script src="js/components/homeScreen.js"></script>
+  <script src="js/components/listScreen.js"></script>
+  <script src="js/components/catalogScreen.js"></script>
+  <script src="js/components/cartScreen.js"></script>
+  <script src="js/components/summaryScreen.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

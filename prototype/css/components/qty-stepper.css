@@ -1,0 +1,16 @@
+/* <sc-qty-stepper> — styleguide 3.3 / STR-06 / PRE-08: the estimate sits with the selector. */
+.stepper { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.stepper__controls {
+  display: inline-flex; align-items: center;
+  background: var(--color-surface-alt); border-radius: var(--radius-pill);
+}
+.stepper__controls .btn--icon { background: transparent; }
+.stepper__controls .btn--icon:hover { background: var(--color-border); }
+.stepper__controls .btn--icon:disabled { background: transparent; border-color: transparent; color: var(--color-disabled-text); opacity: 0.6; }
+.stepper__value { min-width: 2.5rem; text-align: center; font-weight: 700; white-space: nowrap; }
+.stepper__unit { font-weight: 400; font-size: var(--font-size-sm); }
+.stepper__estimate {
+  padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm); font-weight: 600;
+  background: var(--color-highlight); color: var(--color-highlight-text);
+}

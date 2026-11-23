@@ -1,0 +1,6 @@
+/* <sc-empty-state> — styleguide 3.8: one sentence, optionally one action. */
+.empty {
+  display: grid; gap: var(--space-4); justify-items: center;
+  padding: var(--space-6) var(--space-5); text-align: center;
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md);
+}

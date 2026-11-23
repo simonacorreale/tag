@@ -1,0 +1,4 @@
+/* <sc-notice> — styleguide 3.8: warnings and information. */
+sc-notice { display: block; }
+.notice { padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); background: var(--color-bought-bg); color: var(--color-bought-text); }
+.notice--warning { background: var(--color-soldout-bg); color: var(--color-soldout-text); font-weight: 600; }

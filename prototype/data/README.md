@@ -1,0 +1,50 @@
+# Dati
+
+Ogni testo e contenuto del prototipo viene da questi file. Modifica un file, ricarica la pagina e l'interfaccia si aggiorna ovunque quel dato è usato. Sono tutti **dati di prova**: non vengono dalla ricerca (vedi `prompt/prototype_specification.md` §7, "Test data").
+
+## Formato
+
+Ogni file è un oggetto JSON preceduto da una riga che lo registra in `window.APP_DATA`:
+
+```js
+// Dati del prototipo: modifica solo i valori. La riga seguente registra il file in APP_DATA.
+(window.APP_DATA = window.APP_DATA || {}).users = {
+  "household": { ... }
+};
+```
+
+Sono `.js` e non `.json` perché il browser non permette di leggere file JSON aprendo la pagina da disco (`file://`). Il contenuto dopo il `=` resta JSON valido: virgolette doppie, niente commenti, niente virgole finali.
+
+| File | Contiene | Usato da |
+|------|----------|----------|
+| `content.js` | Tutte le etichette, i messaggi e i titoli. I segnaposto `{name}` si riempiono a runtime. | `t('percorso.chiave')` in JS, `data-text="percorso.chiave"` in `index.html` |
+| `catalog.js` | `departments` (reparti) e `products` | catalogo, schede, carrello |
+| `users.js` | La famiglia: `history` (storico acquisti) e `sampleList` | schermata Lista, gruppo "Già comprati" |
+
+## `catalog.js` → `products[]`
+
+| Campo | Tipo | Note |
+|-------|------|------|
+| `id` | testo | Unico, usato da `users.js` |
+| `name` | testo | Nome in scheda; cercato da "Contiene la parola" |
+| `type` / `typePlural` | testo | Cosa *è* il prodotto ("arancia"/"arance"). Un termine uguale a uno dei due → gruppo "Il prodotto". Usato anche nella frase "circa 3 mele". |
+| `department` | testo | Uno dei `departments[].id`; raggruppa la revisione del carrello |
+| `brand`, `format` | testo | In scheda; offerti come criteri di ricerca |
+| `price` | numero | € a confezione. Per gli sfusi, € al kg (uguale a `unitPrice`) |
+| `unitPrice`, `unit` | numero, `"kg"`/`"l"`/`"pz"` | Prezzo al kg/l, usato per l'ordinamento |
+| `loose` | sì/no | Venduto a pezzi con peso stimato |
+| `avgWeightG` | numero | Solo sfusi: peso medio di un pezzo in grammi |
+| `soldOut` | sì/no | Esaurito nel punto di preparazione: non si può aggiungere |
+| `image` | testo | Emoji usata come immagine del prodotto |
+
+## `users.js` → `household`
+
+| Campo | Note |
+|-------|------|
+| `history[]` | `{ listItem, productId, qty }` — una riga di lista uguale a `listItem` (maiuscole e accenti ignorati) diventa `qty` × quel prodotto |
+| `sampleList[]` | Le voci inserite da "Usa la lista di esempio" |
+
+## Aggiungere
+
+- **Prodotto:** aggiungi un oggetto a `products` con tutti i campi. Poi apri `tests/index.html` per controllare che storico e pesi medi siano ancora validi.
+- **Etichetta:** aggiungi una chiave a `content.js` e usala con `t('sezione.chiave')` o `data-text="sezione.chiave"`.
