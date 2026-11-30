@@ -19,7 +19,7 @@ Sono `.js` e non `.json` perché il browser non permette di leggere file JSON ap
 |------|----------|----------|
 | `content.js` | Tutte le etichette, i messaggi e i titoli. I segnaposto `{name}` si riempiono a runtime. | `t('percorso.chiave')` in JS, `data-text="percorso.chiave"` in `index.html` |
 | `catalog.js` | `departments` (reparti) e `products` | catalogo, schede, carrello |
-| `users.js` | `account` (login simulato: nome, email, password di prova) e la famiglia: `history` (storico acquisti) e `sampleList` | schermata Lista, gruppo "Già comprati" |
+| `users.js` | `account` (login simulato: nome, email, password di prova) e la famiglia: `address` (indirizzo di consegna), `history` (storico acquisti) e `sampleList` | header (indirizzo), schermata Lista, gruppo "Già comprati" |
 
 ## `catalog.js` → `products[]`
 

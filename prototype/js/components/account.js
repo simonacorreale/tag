@@ -40,7 +40,7 @@
       return h('details', { class: 'account__details' },
         h('summary', { class: 'btn account__toggle', id: 'account-toggle', 'aria-label': `${t('auth.accountMenu')}: ${state.user.name}` },
           h('span', { class: 'account__avatar', 'aria-hidden': 'true' }, state.user.name[0]),
-          h('span', { 'aria-hidden': 'true' }, t('auth.greeting', { name: state.user.name }))),
+          h('span', { class: 'account__greeting', 'aria-hidden': 'true' }, t('auth.greeting', { name: state.user.name }))),
         h('div', { class: 'account__panel' },
           h('p', { class: 'account__name' }, state.user.name),
           h('p', { class: 'account__email' }, state.user.email),

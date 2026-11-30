@@ -249,6 +249,7 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 - **Use:** login funnel and account menu in the header (requested 2026-11-23). Simulated: the test account lives in `data/users.js`.
 - **Look:** logged out — green "Accedi" pill opening a panel under it: step label "Passo 1 di 2", one question as `h2`, one field, full-width primary button; step 2 shows the email with "Cambia email". The test credentials sit in a dashed yellow box (PRE-12). Logged in — outline pill with an initial avatar and "Ciao, Nome", opening name, email and "Esci".
 - **States:** field errors written under the field and announced (empty, invalid, unknown email, wrong password) · loading: button disabled, "Accesso in corso…" · Esc or × closes the panel · after login the panel closes and a toast confirms.
+- **Phones:** the logged-in pill shows only the avatar (the name stays in its accessible label); the panel opens under the button across the full header width, with 16px side margins.
 
 ### 3.15 Pager
 
@@ -264,10 +265,10 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 
 - Present on every screen, white, three rows (reference 06), not sticky:
   1. Notice strip: forest green, white text, one sentence.
-  2. Brand (serif, link to the home) · pill search over the catalogue · "La tua lista" button · account (3.14) · cart pill with total and count.
+  2. Header layout requested on 2026-11-30: brand (serif, link to the home) · address chip (📍 delivery address, grey pill) · pill search over the catalogue with a green "Cerca" button · account (3.14) · cart pill with total and count. The "La tua lista" button is gone: row 3 already has "Lista".
   3. "Reparti" dropdown · pill navigation "Lista" · "Catalogo" · "Carrello" with the tomato count badge (PRE-02) · two shortcuts on the right (label + bold value).
 - Current item: light green background, bold, underline.
-- Phones: search on its own line; the list button and the shortcuts are hidden (they repeat the navigation).
+- Phones, three lines: ☰ menu button (grey circle) · brand · account · cart (icon and count, total in the label) / address chip / ← back (not on the home) · search · round green search button. Row 3 opens under the menu button and closes on navigation; the shortcuts are hidden (they repeat the navigation).
 
 ### 4.2 Screens
 

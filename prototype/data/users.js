@@ -7,6 +7,7 @@
   },
   "household": {
     "name": "Famiglia Rossi",
+    "address": "Via dei Mille, 24",
     "preparationPoint": "Punto di preparazione",
     "history": [
       { "listItem": "latte", "productId": "p10", "qty": 2 },

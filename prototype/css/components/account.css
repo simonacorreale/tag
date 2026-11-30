@@ -26,3 +26,13 @@
   padding: var(--space-2) var(--space-3); font-size: 0.75rem; overflow-wrap: anywhere;
   background: var(--color-test-bg); border: 1px dashed var(--color-test-border); border-radius: var(--radius-sm);
 }
+
+/* 4.3 phones: avatar only; the panel spans the header (16px gutters) instead of hanging off the button */
+@media (max-width: 37.5rem) {
+  .topbar__main { position: relative; }
+  .account__details { position: static; }
+  .account__greeting { display: none; }
+  .account__panel { top: auto; left: var(--space-4); right: var(--space-4); width: auto; margin-top: var(--space-2); }
+  .account__toggle { min-width: var(--tap-size); justify-content: center; padding: 0 var(--space-4); }
+  .account__toggle > [aria-hidden="true"]:first-child:not(.account__avatar) { display: none; } /* login icon: the header row is tight at 375px */
+}
