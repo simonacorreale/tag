@@ -9,6 +9,7 @@ window.App = window.App || {};
     cart: new Map(),             // productId -> qty, in insertion order
     simulatedSoldOut: new Set(), // STR-10 / COM-10
     lastOrder: null,             // snapshot of lines shown in the summary
+    user: null,                  // simulated session: { name, email } once logged in
   };
 
   const notify = () => listeners.forEach((fn) => fn());
@@ -74,6 +75,31 @@ window.App = window.App || {};
 
     confirmOrder() {
       state.lastOrder = cartLines().filter((l) => !l.soldOut);
+    },
+
+    // Simulated login: checks against the test account in data/users.js. No real authentication (prototype only).
+    /** Returns null when the email belongs to the account, otherwise an error key. */
+    checkEmail(email) {
+      if (!email) return 'emailEmpty';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'emailInvalid';
+      return email.toLowerCase() === state.data.users.account.email.toLowerCase() ? null : 'emailUnknown';
+    },
+
+    /** Returns null on success (and starts the session), otherwise an error key. */
+    login(email, password) {
+      const { account } = state.data.users;
+      const error = App.store.checkEmail(email)
+        || (!password ? 'passwordEmpty' : password !== account.password ? 'password' : null);
+      if (error) return error;
+      state.user = { name: account.name, email: account.email }; // canonical casing, not what was typed
+      notify();
+      return null;
+    },
+
+    /** Ends the session and drops the household's cart and order with it. */
+    logout() {
+      state.user = null;
+      App.store.resetSession(); // notifies
     },
 
     resetSession() {

@@ -55,6 +55,17 @@ test('Dati: lo storico punta a prodotti esistenti, ogni sfuso ha un peso medio',
   assert(products.some((p) => p.soldOut), 'serve almeno un esaurito');
 });
 
+test('Login simulato: un errore per passo, poi sessione con i dati dell’account', () => {
+  const { state, checkEmail, login, logout } = App.store;
+  state.data = APP_DATA;
+  const { email, password, name } = APP_DATA.users.account;
+  assert(checkEmail('') === 'emailEmpty' && checkEmail('a@b') === 'emailInvalid' && checkEmail('x@y.it') === 'emailUnknown', 'email');
+  assert(login(email, '') === 'passwordEmpty' && login(email, 'no') === 'password' && !state.user, 'password');
+  assert(login(email.toUpperCase(), password) === null && same(state.user, { name, email }), JSON.stringify(state.user));
+  logout();
+  assert(state.user === null, 'logout');
+});
+
 const list = document.getElementById('results');
 let failed = 0;
 for (const [name, fn] of tests) {
