@@ -12,6 +12,35 @@
     "cart": "Carrello",
     "cartCount": "prodotti nel carrello"
   },
+  "auth": {
+    "login": "Accedi",
+    "panelLabel": "Accedi al tuo account",
+    "step": "Passo {n} di 2",
+    "emailTitle": "Qual è la tua email?",
+    "emailLabel": "Email",
+    "continue": "Continua",
+    "passwordTitle": "Inserisci la password",
+    "passwordLabel": "Password",
+    "changeEmail": "Cambia email",
+    "submit": "Accedi",
+    "loading": "Accesso in corso…",
+    "demoHint": "Account di prova: {email} · {password}",
+    "close": "Chiudi",
+    "errors": {
+      "emailEmpty": "Scrivi la tua email.",
+      "emailInvalid": "Questa email non sembra valida: controlla la chiocciola e il dominio.",
+      "emailUnknown": "Non c’è un account con questa email.",
+      "passwordEmpty": "Scrivi la password.",
+      "password": "Password non corretta. Riprova."
+    },
+    "greeting": "Ciao, {name}",
+    "accountMenu": "Il tuo account",
+    "logout": "Esci",
+    "welcome": "Ciao {name}, accesso effettuato.",
+    "loggedOut": "Hai chiuso la sessione.",
+    "gateText": "Per trasformare la lista in carrello usiamo gli acquisti della tua famiglia: accedi al tuo account per continuare.",
+    "gateAction": "Accedi per scrivere la lista"
+  },
   "header": {
     "notice": "Scrivi la lista come su un foglio: quello che hai già comprato torna da solo",
     "searchLabel": "Cerca nel catalogo",

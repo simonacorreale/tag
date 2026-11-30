@@ -12,7 +12,7 @@ Test della logica: doppio clic su **`tests/index.html`** (esegue gli "Esempi di 
 
 `Home → Lista → (voce da scegliere) → Catalogo → Carrello → Riepilogo → Lista`. Lista, Catalogo e Carrello sono sempre raggiungibili dalla navigazione; il marchio porta alla Home. Le rotte usano l'hash: `#/` (Home), `#/lista`, `#/catalogo?q=arancia`, `#/catalogo?reparto=latticini`, `#/carrello`, `#/riepilogo`.
 
-**Prova:** "Usa la lista di esempio" → "Trasforma in carrello" → "Cerca «limoni»" → cerca "arancia" o "detersivo" e usa i criteri → Carrello → "Simula esaurimento" → rimuovi una riga e annulla → Conferma.
+**Prova:** "Accedi" nella header (account di prova: giulia.rossi@esempio.it · spesa2026) → "Usa la lista di esempio" → "Trasforma in carrello" → "Cerca «limoni»" → cerca "arancia" o "detersivo" e usa i criteri → Carrello → "Simula esaurimento" → rimuovi una riga e annulla → Conferma.
 
 ## Struttura
 
@@ -20,10 +20,10 @@ Test della logica: doppio clic su **`tests/index.html`** (esegue gli "Esempi di 
 index.html           scheletro della pagina; ogni testo visibile viene da data/
 css/variables.css    token di design (colori, caratteri, spaziature)
 css/styles.css       base, layout, griglia, stili delle schermate
-css/components/      un foglio di stile per componente UI: button, form-field, header, hero, pager, category-nav, shopping-modes, product-shelf, search-bar, criteria-panel, chip, status-tag, product-card, qty-stepper, row, total-bar, notice, empty-state, toast, test-tool
+css/components/      un foglio di stile per componente UI: button, form-field, header, account, hero, pager, category-nav, shopping-modes, product-shelf, search-bar, criteria-panel, chip, status-tag, product-card, qty-stepper, row, total-bar, notice, empty-state, toast, test-tool
 js/main.js           avvio, router a hash, ciclo di render, gestione del focus
 js/services/         store.js (stato), search.js + cart.js (logica pura)
-js/components/       un web component per file: schermate (<sc-home-screen>, <sc-list-screen>, <sc-catalog-screen>, <sc-cart-screen>, <sc-summary-screen>) ed elementi (<sc-topbar>, <sc-hero>, <sc-category-nav>, <sc-shopping-modes>, <sc-product-shelf>, <sc-product-card>, <sc-qty-stepper>, <sc-status-tag>, <sc-chip>, <sc-search-bar>, <sc-criteria-panel>, <sc-list-row>, <sc-cart-row>, <sc-total-bar>, <sc-test-tool>, <sc-notice>, <sc-empty-state>, <sc-toast>)
+js/components/       un web component per file: schermate (<sc-home-screen>, <sc-list-screen>, <sc-catalog-screen>, <sc-cart-screen>, <sc-summary-screen>) ed elementi (<sc-topbar>, <sc-account>, <sc-hero>, <sc-category-nav>, <sc-shopping-modes>, <sc-product-shelf>, <sc-product-card>, <sc-qty-stepper>, <sc-status-tag>, <sc-chip>, <sc-search-bar>, <sc-criteria-panel>, <sc-list-row>, <sc-cart-row>, <sc-total-bar>, <sc-test-tool>, <sc-notice>, <sc-empty-state>, <sc-toast>)
 js/utils/dom.js      h() per creare elementi, t() per i testi, money(), focus
 data/                tutti i contenuti — vedi data/README.md
 tests/               pagina di test della logica
@@ -45,4 +45,5 @@ reference/           reference visive (.jpg) con un file di note .md con lo stes
 - Disponibilità nel punto di preparazione: `soldOut` in `data/catalog.js` più lo strumento "Simula esaurimento".
 - Storico della famiglia: `data/users.js`.
 - Pesi medi degli sfusi: `avgWeightG`, valori di prova.
+- Login simulato: l'account di prova è in `data/users.js` (`account`), nessuna autenticazione reale. Senza accesso la Lista è bloccata; uscendo si svuotano carrello e lista.
 - Lo stato vive solo in memoria: ricaricando la pagina si ricomincia.

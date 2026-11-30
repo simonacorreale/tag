@@ -31,6 +31,7 @@ The visual language of the prototype. Token values live in `css/variables.css`; 
 - **Home screen:** STR-01 lists only Lista · Catalogo · Carrello. The home (requested 2026-11-23) is reached from the brand and is the default route; the main nav is unchanged.
 - **Department filter:** STR-03/04 do not include it. Added as `#/catalogo?reparto=<id>` to make the department tiles work.
 - **Home layout = reference 06 (requested 2026-11-23, "exactly the same page"):** it overrides the exclusions below for the home only — full-width hero slider, "Shop by Lifestyle" band, scrolling shelves with arrows and dots. Still left out: promo codes and discounts, star ratings, diet icons, store picker (no data, outside moment B).
+- **Login before the list:** not in the specification (STR-02 has no login). Requested 2026-11-23: "Lista" shows a gate with one action that opens the header login; logging out empties cart and list.
 - **PRE-04 on home shelves:** the "shop" card variant puts the price before the name, as in reference 06. The catalogue keeps name → price.
 
 ### 1.4 Direction
@@ -243,7 +244,13 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 - **Look:** full-width dark-cream band, centred `h2`; 6rem pastel circles (state background colours) with an image, title, one muted line.
 - **States:** hover enlarges the circle and underlines the title.
 
-### 3.14 Pager
+### 3.14 Account
+
+- **Use:** login funnel and account menu in the header (requested 2026-11-23). Simulated: the test account lives in `data/users.js`.
+- **Look:** logged out — green "Accedi" pill opening a panel under it: step label "Passo 1 di 2", one question as `h2`, one field, full-width primary button; step 2 shows the email with "Cambia email". The test credentials sit in a dashed yellow box (PRE-12). Logged in — outline pill with an initial avatar and "Ciao, Nome", opening name, email and "Esci".
+- **States:** field errors written under the field and announced (empty, invalid, unknown email, wrong password) · loading: button disabled, "Accesso in corso…" · Esc or × closes the panel · after login the panel closes and a toast confirms.
+
+### 3.15 Pager
 
 - **Use:** under the hero and the shelves.
 - **Look:** ‹ › arrows (44px) around dots; dots have a 24px hit area, the current one is wide and dark.
@@ -257,7 +264,7 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 
 - Present on every screen, white, three rows (reference 06), not sticky:
   1. Notice strip: forest green, white text, one sentence.
-  2. Brand (serif, link to the home) · pill search over the catalogue · "La tua lista" button · cart pill with total and count.
+  2. Brand (serif, link to the home) · pill search over the catalogue · "La tua lista" button · account (3.14) · cart pill with total and count.
   3. "Reparti" dropdown · pill navigation "Lista" · "Catalogo" · "Carrello" with the tomato count badge (PRE-02) · two shortcuts on the right (label + bold value).
 - Current item: light green background, bold, underline.
 - Phones: search on its own line; the list button and the shortcuts are hidden (they repeat the navigation).
