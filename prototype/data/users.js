@@ -1,5 +1,10 @@
 // Dati del prototipo: modifica solo i valori. La riga seguente registra il file in APP_DATA.
 (window.APP_DATA = window.APP_DATA || {}).users = {
+  "account": {
+    "name": "Giulia",
+    "email": "giulia.rossi@esempio.it",
+    "password": "spesa2026"
+  },
   "household": {
     "name": "Famiglia Rossi",
     "preparationPoint": "Punto di preparazione",

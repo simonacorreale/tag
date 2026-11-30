@@ -40,6 +40,7 @@
             h('input', { id: 'header-search', name: 'q', type: 'search', placeholder: t('header.searchPlaceholder'), autocomplete: 'off' })),
           h('div', { class: 'topbar__actions' },
             h('a', { class: 'btn', href: '#/lista', id: 'nav-list-button' }, t('header.listButton')),
+            h('sc-account'),
             h('a', {
               class: 'btn btn--primary topbar__cart', href: '#/carrello', id: 'nav-cart-pill',
               'aria-current': current('cart'),

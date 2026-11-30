@@ -14,18 +14,19 @@
     }
   });
 
-  // one sentence, optionally one action
+  // one sentence, optionally one action: a link (actionHref) or a button that emits 'empty-action'
   customElements.define('sc-empty-state', class extends AppElement {
     text = '';
     actionLabel = '';
     actionHref = '';
+    actionId = '';
 
     render() {
       this.className = 'empty';
-      return [
-        h('p', {}, this.text),
-        this.actionLabel && h('a', { class: 'btn btn--primary', href: this.actionHref }, this.actionLabel),
-      ];
+      const action = this.actionHref
+        ? h('a', { class: 'btn btn--primary', href: this.actionHref, id: this.actionId || null }, this.actionLabel)
+        : h('button', { class: 'btn btn--primary', type: 'button', id: this.actionId || null, onclick: () => this.emit('empty-action') }, this.actionLabel);
+      return [h('p', {}, this.text), this.actionLabel && action];
     }
   });
 }

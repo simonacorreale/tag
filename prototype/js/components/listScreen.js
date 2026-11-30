@@ -41,9 +41,21 @@
       this.setAttribute('role', 'region');
       this.setAttribute('aria-labelledby', 'screen-title');
 
-      return [
+      const header = [
         h('h1', { id: 'screen-title', tabindex: '-1' }, t('list.title')),
         h('p', { class: 'lead' }, t('list.intro')),
+      ];
+
+      // the list uses the household history, so it needs the (simulated) account
+      if (!state.user) {
+        return [header, h('sc-empty-state', {
+          text: t('auth.gateText'), actionLabel: t('auth.gateAction'), actionId: 'list-login',
+          'onempty-action': () => document.querySelector('sc-account').openPanel(),
+        })];
+      }
+
+      return [
+        header,
         h('form', { class: 'list-form', onsubmit: submit, novalidate: true },
           h('label', { for: 'list-input' }, t('list.fieldLabel')),
           h('p', { class: 'hint', id: 'list-hint' }, t('list.fieldHint')),
