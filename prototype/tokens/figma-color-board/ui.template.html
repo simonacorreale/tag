@@ -1,0 +1,410 @@
+<!-- Template of the plugin window. build.js injects the data and the guidelines and writes ui.html. Edit this file, not ui.html. -->
+<style>
+  :root {
+    --bg: var(--figma-color-bg, #fff);
+    --bg2: var(--figma-color-bg-secondary, #f5f5f5);
+    --fg: var(--figma-color-text, #1e1e1e);
+    --fg2: var(--figma-color-text-secondary, #6b6b6b);
+    --line: var(--figma-color-border, #e6e6e6);
+    --brand: var(--figma-color-bg-brand, #0d99ff);
+    --onbrand: var(--figma-color-text-onbrand, #fff);
+    --warn-bg: var(--figma-color-bg-warning-tertiary, #fff1d6);
+    --warn: var(--figma-color-text-warning, #8a5a00);
+    --ok: var(--figma-color-text-success, #14804a);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 12px/1.5 Inter, system-ui, -apple-system, sans-serif; color: var(--fg); background: var(--bg); display: flex; flex-direction: column; }
+  header { padding: 12px 16px 0; border-bottom: 1px solid var(--line); }
+  h1.app { font-size: 14px; margin: 0; }
+  .meta { color: var(--fg2); font-size: 11px; margin: 2px 0 8px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+  .pill { display: inline-block; padding: 0 6px; border-radius: 999px; background: var(--bg2); font-size: 11px; }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  nav.tabs { display: flex; gap: 2px; }
+  nav.tabs button { all: unset; cursor: pointer; padding: 8px 10px; color: var(--fg2); border-bottom: 2px solid transparent; font-weight: 500; }
+  nav.tabs button[aria-selected="true"] { color: var(--fg); border-color: var(--fg); }
+  nav.tabs button:focus-visible { outline: 2px solid var(--brand); }
+  main { flex: 1; overflow: auto; }
+  section[role="tabpanel"] { padding: 16px; }
+  section[hidden] { display: none; }
+
+  /* guidelines */
+  .toc { position: sticky; top: 0; background: var(--bg); padding: 8px 0; margin: -16px 0 8px; border-bottom: 1px solid var(--line); z-index: 1; }
+  .toc select { width: 100%; padding: 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit; }
+  .guide h1 { font-size: 18px; margin: 0 0 8px; }
+  .guide h2 { font-size: 15px; margin: 24px 0 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .guide h3 { font-size: 13px; margin: 16px 0 6px; }
+  .guide p, .guide ul, .guide ol { margin: 0 0 8px; }
+  .guide ul, .guide ol { padding-left: 18px; }
+  .guide li.sub { margin-left: 14px; list-style: circle; }
+  .guide hr { display: none; }
+  .guide blockquote { margin: 0 0 8px; padding: 6px 10px; border-left: 3px solid var(--line); color: var(--fg2); }
+  .guide pre { background: var(--bg2); padding: 8px; border-radius: 6px; overflow: auto; font-size: 10.5px; line-height: 1.35; }
+  .guide .ref { text-decoration: underline dotted; }
+  .tw { overflow-x: auto; margin: 0 0 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 11px; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+  th { color: var(--fg2); font-weight: 600; }
+  code { font: 10.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg2); padding: 1px 4px; border-radius: 4px; white-space: nowrap; }
+  code.tok i, .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+
+  /* tokens */
+  .group-title { font-size: 13px; font-weight: 600; margin: 16px 0 6px; }
+  .group-title:first-child { margin-top: 0; }
+  .swatch { width: 28px; height: 28px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+  .muted { color: var(--fg2); }
+
+  /* generate */
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 6px; font-size: 13px; }
+  label.opt { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; }
+  label.opt span small { display: block; color: var(--fg2); }
+  .btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; border-radius: 6px; background: var(--brand); color: var(--onbrand); font-weight: 600; }
+  .btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  .btn[disabled] { opacity: .5; cursor: default; }
+  .log { margin: 8px 0 0; padding: 8px; background: var(--bg2); border-radius: 6px; max-height: 160px; overflow: auto; font: 11px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+  .log:empty { display: none; }
+  .warns { margin: 0; padding-left: 16px; }
+  .warns li { color: var(--warn); }
+  .okmsg { color: var(--ok); }
+
+  /* components */
+  .count { font-size: 10px; padding: 0 5px; border-radius: 999px; background: var(--warn-bg); color: var(--warn); }
+  .count:empty { display: none; }
+  .comps-bar { position: sticky; top: -16px; margin: -16px -16px 8px; padding: 12px 16px 8px; background: var(--bg); border-bottom: 1px solid var(--line); z-index: 1; }
+  .comps-bar .actions { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+  .opt.inline { padding: 0; align-items: center; }
+  .hint { margin: 0; font-size: 11px; }
+  .btn.small { padding: 5px 10px; font-size: 11px; }
+  .btn.secondary { background: var(--bg2); color: var(--fg); }
+  .comps { list-style: none; margin: 0; padding: 0; }
+  .comp { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; padding: 8px; border-radius: 6px; border: 1px solid transparent; }
+  .comp + .comp { margin-top: 2px; }
+  .comp.selected { border-color: var(--brand); background: var(--bg2); }
+  .comp .name { all: unset; cursor: pointer; font-weight: 600; font-size: 13px; }
+  .comp .name:hover { text-decoration: underline; }
+  .comp .name:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 3px; }
+  .comp .sub { grid-column: 1 / -1; color: var(--fg2); font-size: 11px; }
+  .comp .sub b { color: var(--fg); font-weight: 500; }
+  .state { font-size: 11px; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+  .state.ok { background: var(--figma-color-bg-success-tertiary, #dcf5e6); color: var(--ok); }
+  .state.missing { background: var(--warn-bg); color: var(--warn); }
+  .state.changed { background: var(--figma-color-bg-brand-tertiary, #e5f4ff); color: var(--figma-color-text-brand, #007be5); }
+  .state.orphan { background: var(--bg2); color: var(--fg2); }
+  .linkbtn { all: unset; cursor: pointer; color: var(--figma-color-text-brand, #007be5); font-size: 11px; margin-left: 6px; }
+  .linkbtn:focus-visible { outline: 2px solid var(--brand); }
+  body.busy .comp .name, body.busy .linkbtn { pointer-events: none; opacity: .6; }
+
+  /* figma -> code */
+  .bridge { display: flex; align-items: center; gap: 6px; padding: 8px 10px; margin-bottom: 12px; border-radius: 6px; background: var(--bg2); font-size: 11px; }
+  .bridge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fg2); flex: none; }
+  .bridge.on .dot { background: var(--ok); }
+  .bridge.off .dot { background: var(--figma-color-icon-danger, #f24822); }
+  .bridge code { white-space: normal; }
+  .card .actions { display: flex; gap: 6px; margin: 8px 0 0; }
+  .changes { list-style: none; margin: 8px 0 0; padding: 0; }
+  .changes li { padding: 6px 0; border-top: 1px solid var(--line); font-size: 11px; display: grid; grid-template-columns: 16px 1fr; gap: 0 6px; }
+  .changes .ic { font-weight: 700; }
+  .changes .ok .ic { color: var(--ok); }
+  .changes .bad .ic, .changes .bad .err { color: var(--figma-color-text-danger, #dc3412); }
+  .changes .where { color: var(--fg2); }
+  .changes .decl code { white-space: normal; }
+  .notes { margin: 8px 0 0; padding-left: 16px; color: var(--warn); font-size: 11px; }
+  .sel-items { margin: 8px 0 0; font-size: 11px; }
+</style>
+
+<header>
+  <h1 class="app">Design system · Spesa a casa</h1>
+  <div class="meta" id="meta"></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="t-guide" aria-controls="p-guide" aria-selected="true">Linee guida</button>
+    <button role="tab" id="t-tokens" aria-controls="p-tokens" aria-selected="false">Token</button>
+    <button role="tab" id="t-comps" aria-controls="p-comps" aria-selected="false">Components <span class="count" id="comps-count"></span></button>
+    <button role="tab" id="t-sync" aria-controls="p-sync" aria-selected="false">Figma → codice</button>
+    <button role="tab" id="t-gen" aria-controls="p-gen" aria-selected="false">Genera in Figma</button>
+  </nav>
+</header>
+
+<main>
+  <section role="tabpanel" id="p-guide" aria-labelledby="t-guide">
+    <div class="toc"><label class="muted" for="toc">Vai a</label> <select id="toc"></select></div>
+    <article class="guide">
+<!--__GUIDELINES__-->
+    </article>
+  </section>
+
+  <section role="tabpanel" id="p-tokens" aria-labelledby="t-tokens" hidden></section>
+
+  <section role="tabpanel" id="p-comps" aria-labelledby="t-comps" hidden>
+    <div class="comps-bar">
+      <label class="opt inline"><input type="checkbox" id="auto"> <span>Crea in Figma i componenti nuovi all'apertura del plugin</span></label>
+      <div class="actions">
+        <button class="btn small" id="create-missing" hidden></button>
+        <button class="btn small secondary" id="update-changed" hidden></button>
+      </div>
+      <p class="muted hint">Un componente = un file in <code>css/components/</code>. Clic sul nome: lo crea se manca e lo seleziona in Figma.</p>
+    </div>
+    <ul class="comps" id="comps"><li class="muted">Lettura del file Figma…</li></ul>
+    <div class="log" id="comps-log" aria-live="polite"></div>
+  </section>
+
+  <section role="tabpanel" id="p-sync" aria-labelledby="t-sync" hidden>
+    <div class="bridge" id="bridge"><span class="dot"></span><span id="bridge-text">Controllo del ponte…</span> <button class="linkbtn" id="bridge-retry">Riprova</button></div>
+
+    <div class="card">
+      <h3>Componente selezionato</h3>
+      <p class="muted hint">Inserisci un'istanza dalla pagina Components (o dagli Assets), modificala usando solo variabili e stili, selezionala qui in Figma.</p>
+      <div class="actions"><button class="btn small secondary" id="analyze">Analizza selezione</button></div>
+      <div id="analysis"></div>
+      <div class="actions"><button class="btn" id="apply" disabled>Aggiorna nel prototipo</button></div>
+    </div>
+
+    <div class="card">
+      <h3>Variabili</h3>
+      <p class="muted hint">Valori di colori, spaziature, raggi e dimensioni testo cambiati in Figma → <code>css/variables.css</code>.</p>
+      <div class="actions"><button class="btn small secondary" id="analyze-tokens">Confronta variabili</button></div>
+      <div id="token-analysis"></div>
+      <div class="actions"><button class="btn" id="apply-tokens" disabled>Aggiorna variables.css</button></div>
+    </div>
+    <div class="log" id="sync-log" aria-live="polite"></div>
+  </section>
+
+  <section role="tabpanel" id="p-gen" aria-labelledby="t-gen" hidden>
+    <div class="card">
+      <h3>Cosa viene creato o aggiornato</h3>
+      <label class="opt"><input type="checkbox" id="o-colors" checked><span>Variabili colore<small>Attenzione: riporta i valori del codice in Figma e sovrascrive le modifiche alle variabili non ancora riportate con "Figma → codice".Collection "Colors": primitivi nascosti + ruoli con alias, descrizione, scope e code syntax <code>var(--color-…)</code></small></span></label>
+      <label class="opt"><input type="checkbox" id="o-dims" checked><span>Spaziature, raggi e misure<small>Collection "Dimensions": <code>space/*</code>, <code>radius/*</code>, <code>size/*</code></small></span></label>
+      <label class="opt"><input type="checkbox" id="o-styles" checked><span>Stili di testo ed effetti<small>Livelli tipografici del §2.4 e l'ombra <code>--shadow</code></small></span></label>
+      <label class="opt"><input type="checkbox" id="o-found" checked><span>Pagina "Design system"<small>Fondamenta: colori, tipografia, spaziature e raggi documentati con i token.</small></span></label>
+      <label class="opt"><input type="checkbox" id="o-comps"><span>Ricostruisci tutti i componenti<small>Rifà ogni sezione della pagina "Components". Per uno solo usa la scheda Components.</small></span></label>
+      <button class="btn" id="go">Genera / aggiorna</button>
+      <div class="log" id="log" aria-live="polite"></div>
+    </div>
+    <div class="card" id="warn-card">
+      <h3>Controlli sul branch</h3>
+      <div id="warns"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const DATA = /*__DATA__*/null;
+
+// ---------- header ----------
+(function meta() {
+  const m = DATA.meta;
+  const d = (iso) => iso ? new Date(iso).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' }) : '—';
+  const el = document.getElementById('meta');
+  el.innerHTML =
+    `<span class="pill">${m.branch}</span><span title="${(m.subject || '').replace(/"/g, '&quot;')}">commit <b>${m.commit}</b> · ${d(m.commitDate)}</span>` +
+    `<span>generato ${d(m.builtAt)}</span>` +
+    (m.uncommitted ? `<span class="pill warn">${m.uncommitted} modifiche non committate al momento del build</span>` : '') +
+    (DATA.warnings.length ? `<span class="pill warn">${DATA.warnings.length} avvisi</span>` : '');
+})();
+
+// ---------- tabs ----------
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function select(tab) {
+  tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', on); document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
+  try { localStorage.setItem('tab', tab.id); } catch (e) {}
+}
+tabs.forEach((t) => t.addEventListener('click', () => select(t)));
+document.querySelector('nav.tabs').addEventListener('keydown', (e) => {
+  const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); select(n); }
+});
+
+// ---------- guidelines toc ----------
+const toc = document.getElementById('toc');
+toc.innerHTML = '<option value="">—</option>' + DATA.toc.map((h) => `<option value="${h.id}">${h.lvl === 3 ? '   ' : ''}${h.text.replace(/`/g, '')}</option>`).join('');
+toc.addEventListener('change', () => { const t = document.getElementById(toc.value); if (t) t.scrollIntoView({ block: 'start' }); });
+
+// ---------- tokens tab ----------
+(function tokensTab() {
+  const groups = { base: 'Base', brand: 'Brand e azione', state: 'Stati' };
+  let html = '';
+  for (const g of Object.keys(groups)) {
+    const rows = DATA.roles.filter((r) => r.group === g);
+    html += `<div class="group-title">${groups[g]} · <code>color/${g}/*</code></div><div class="tw"><table><thead><tr><th></th><th>Ruolo</th><th>Primitivo</th><th>Uso</th></tr></thead><tbody>` +
+      rows.map((r) => `<tr><td><div class="swatch" style="background:${r.hex}"></div></td><td><b>${r.name}</b><br><code>${r.cssVar}</code></td><td>${r.primitive}<br><span class="muted">${r.hex.toUpperCase()}</span>${r.contrast ? `<br><span class="muted">${r.contrast.ratio}:1 su ${r.contrast.on}</span>` : ''}</td><td>${r.description}</td></tr>`).join('') +
+      '</tbody></table></div>';
+  }
+  html += `<div class="group-title">Primitivi · <code>primitive/*</code> <span class="muted">(nascosti dai picker: non si usano direttamente)</span></div><div class="tw"><table><tbody>` +
+    DATA.primitives.map((p) => `<tr><td><div class="swatch" style="background:${p.hex}"></div></td><td>${p.name}</td><td class="muted">${p.hex.toUpperCase()}</td><td class="muted">${DATA.roles.filter((r) => r.primitive === p.name).map((r) => r.name).join(', ')}</td></tr>`).join('') + '</tbody></table></div>';
+  const dims = (title, list, prefix) => `<div class="group-title">${title}</div><div class="tw"><table><tbody>` + list.map((s) => `<tr><td>${prefix}/${s.name}</td><td><code>${s.cssVar}</code></td><td>${s.px}px</td></tr>`).join('') + '</tbody></table></div>';
+  html += dims('Spaziature', DATA.spacing, 'space') + dims('Raggi', DATA.radius, 'radius') + dims('Misure', DATA.sizes, 'size') + dims('Dimensioni testo', DATA.fontSizes, 'font-size');
+  document.getElementById('p-tokens').innerHTML = html;
+})();
+
+// ---------- warnings ----------
+(function warns() {
+  const w = DATA.warnings;
+  const rgb = DATA.hardcoded.filter((h) => h.kind === 'rgb');
+  document.getElementById('warns').innerHTML =
+    (w.length ? '<ul class="warns">' + w.map((x) => `<li>${x}</li>`).join('') + '</ul>' : '<p class="okmsg">Nessun problema: ogni colore dei CSS passa dai token.</p>') +
+    (rgb.length ? `<p class="muted">Trasparenze usate nelle ombre (non tokenizzate): ${rgb.map((h) => `<code>${h.where}</code>`).join(' ')}</p>` : '');
+})();
+
+// ---------- talking to the plugin ----------
+const send = (msg) => parent.postMessage({ pluginMessage: msg }, '*');
+const genLog = document.getElementById('log');
+const compLog = document.getElementById('comps-log');
+let activeLog = compLog;
+const go = document.getElementById('go');
+go.addEventListener('click', () => {
+  genLog.textContent = '';
+  activeLog = genLog;
+  const options = { colors: o('colors'), dims: o('dims'), styles: o('styles'), foundations: o('found'), components: o('comps') };
+  send({ type: 'generate', options });
+});
+function o(id) { return document.getElementById('o-' + id).checked; }
+
+// ---------- components tab ----------
+const STATE_LABEL = { ok: '✓ In Figma', missing: '● Da creare', changed: '↻ Modificato nel codice', orphan: 'Rimosso dal codice' };
+let ITEMS = [];
+let SELECTED = null;
+function renderComps() {
+  const ul = document.getElementById('comps');
+  ul.innerHTML = ITEMS.map((i) => `
+    <li class="comp${i.id === SELECTED ? ' selected' : ''}" data-id="${i.id}">
+      <button class="name" data-act="show" title="Mostra in Figma">${i.title}</button>
+      <span><span class="state ${i.state}">${STATE_LABEL[i.state]}</span>${i.state === 'ok' || i.state === 'changed' ? `<button class="linkbtn" data-act="update">${i.state === 'changed' ? 'Aggiorna' : 'Rigenera'}</button>` : ''}</span>
+      <div class="sub">${i.file ? `<code>${i.file}</code>` : ''}${i.js ? ` · <code>${i.js}</code>` : ''}${i.state !== 'orphan' ? ` · ${i.recipe ? 'ricetta curata' : 'bozza dal CSS'}` : ' · la sezione resta in Figma finché non la elimini'}${i.components.length ? `<br>Figma: <b>${i.components.join('</b>, <b>')}</b>` : ''}</div>
+    </li>`).join('');
+  const missing = ITEMS.filter((i) => i.state === 'missing').length;
+  const changed = ITEMS.filter((i) => i.state === 'changed').length;
+  const cm = document.getElementById('create-missing'), uc = document.getElementById('update-changed');
+  cm.hidden = !missing; cm.textContent = `Crea mancanti (${missing})`;
+  uc.hidden = !changed; uc.textContent = `Aggiorna modificati (${changed})`;
+  document.getElementById('comps-count').textContent = missing + changed || '';
+}
+document.getElementById('comps').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const id = b.closest('[data-id]').dataset.id;
+  const item = ITEMS.find((i) => i.id === id);
+  if (item && item.state === 'orphan' && b.dataset.act === 'update') return;
+  activeLog = compLog;
+  send({ type: b.dataset.act === 'show' ? 'show' : 'update', id });
+});
+document.getElementById('create-missing').addEventListener('click', () => { activeLog = compLog; send({ type: 'create-missing' }); });
+document.getElementById('update-changed').addEventListener('click', () => { activeLog = compLog; send({ type: 'update-changed' }); });
+document.getElementById('auto').addEventListener('change', (e) => send({ type: 'set-auto', value: e.target.checked }));
+
+// ---------- figma -> code ----------
+const syncLog = document.getElementById('sync-log');
+const escH = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+let BRIDGE_OK = false, BUSY = false, ANALYSIS = null, TOKENS = null;
+async function bridge(path, body) {
+  const b = DATA.bridge || {};
+  if (!b.token) throw new Error('il ponte non è mai stato avviato');
+  const r = await fetch(b.url + path, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', 'X-Bridge-Token': b.token }, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status);
+  return j;
+}
+async function ping() {
+  const el = document.getElementById('bridge'), t = document.getElementById('bridge-text');
+  try {
+    const j = await bridge('/ping');
+    BRIDGE_OK = true; el.className = 'bridge on';
+    t.innerHTML = `Ponte attivo · branch <b>${escH(j.branch)}</b>${j.dirty ? ` · ${j.dirty} file modificati non committati` : ''}`;
+  } catch (e) {
+    BRIDGE_OK = false; el.className = 'bridge off';
+    t.innerHTML = `Ponte spento (${escH(e.message)}). Nel terminale del repo lancia <code>node prototype/tokens/figma-color-board/bridge.js</code>, poi chiudi e riapri il plugin.`;
+  }
+  updateApply();
+}
+document.getElementById('bridge-retry').addEventListener('click', ping);
+function updateApply() {
+  document.getElementById('apply').disabled = BUSY || !BRIDGE_OK || !ANALYSIS || !ANALYSIS.changes.some((c) => !c.error && c.codeOk !== false);
+  document.getElementById('apply-tokens').disabled = BUSY || !BRIDGE_OK || !TOKENS || !(TOKENS.tokens.length || TOKENS.primitives.length);
+}
+function renderAnalysis() {
+  const a = ANALYSIS, el = document.getElementById('analysis');
+  if (!a) { el.innerHTML = ''; return updateApply(); }
+  el.innerHTML =
+    (a.items.length ? `<div class="sel-items">Selezione: ${a.items.map((i) => `<b>${escH(i.label)}</b>${i.instance ? ' · istanza' : ' · componente principale'}`).join(', ')}</div>` : '') +
+    (a.changes.length ? '<ul class="changes">' + a.changes.map((c) => {
+      const bad = c.error || c.codeOk === false;
+      return `<li class="${bad ? 'bad' : 'ok'}"><span class="ic">${bad ? '!' : '✓'}</span><div>
+        <div class="where">${escH(c.where)} → <code>${escH(c.file)}</code></div>
+        <div class="decl"><code>${escH(c.selector)} { ${escH(c.prop)}: ${c.codeFrom !== undefined ? `${escH(c.codeFrom || '—')} → ` : ''}${escH(c.value || '?')} }</code>${c.created ? ' <span class="muted">(regola nuova)</span>' : ''}</div>
+        ${c.error ? `<div class="err">${escH(c.error)}</div>` : ''}${c.codeError ? `<div class="err">${escH(c.codeError)}</div>` : ''}</div></li>`;
+    }).join('') + '</ul>' : a.items.length ? '<p class="muted">Nessuna modifica di stile rispetto al componente generato.</p>' : '') +
+    (a.notes.length ? '<ul class="notes">' + a.notes.map((n) => `<li>${escH(n)}</li>`).join('') + '</ul>' : '');
+  updateApply();
+}
+async function preview() {
+  if (!BRIDGE_OK || !ANALYSIS) return;
+  const ok = ANALYSIS.changes.filter((c) => !c.error);
+  if (!ok.length) return;
+  try {
+    const r = await bridge('/preview', { changes: ok.map(({ file, selector, prop, value }) => ({ file, selector, prop, value })) });
+    r.results.forEach((res, i) => { ok[i].codeFrom = res.codeFrom; ok[i].created = res.created; ok[i].codeOk = res.ok; ok[i].codeError = res.error; });
+    renderAnalysis();
+  } catch (e) { syncLog.textContent += '✗ anteprima: ' + e.message + '\n'; }
+}
+document.getElementById('analyze').addEventListener('click', () => { activeLog = syncLog; send({ type: 'analyze' }); });
+document.getElementById('analyze-tokens').addEventListener('click', () => { activeLog = syncLog; send({ type: 'analyze-tokens' }); });
+document.getElementById('apply').addEventListener('click', async () => {
+  const ok = ANALYSIS.changes.filter((c) => !c.error && c.codeOk !== false);
+  const overrides = {};
+  for (const c of ok) if (c.curated && c.key) overrides[c.key] = Object.assign(overrides[c.key] || {}, c.figmaValues);
+  try {
+    BUSY = true; updateApply();
+    const r = await bridge('/apply', { changes: ok.map(({ file, selector, prop, value }) => ({ file, selector, prop, value })), overrides });
+    for (const res of r.results.filter((x) => !x.ok)) syncLog.textContent += `✗ ${res.selector} ${res.prop}: ${res.error}\n`;
+    syncLog.textContent += `✓ Scritti: ${r.written.join(', ') || 'nessun file'}\n${r.diffStat ? r.diffStat + '\n' : ''}`;
+    DATA = r.data;
+    activeLog = syncLog;
+    send({ type: 'applied', data: r.data, changes: ok.filter((c, i) => r.results[i] && r.results[i].ok) });
+    ANALYSIS = null; renderAnalysis(); ping();
+  } catch (e) { syncLog.textContent += '✗ ' + e.message + '\n'; }
+  BUSY = false; updateApply();
+});
+function renderTokens() {
+  const t = TOKENS, el = document.getElementById('token-analysis');
+  if (!t) { el.innerHTML = ''; return updateApply(); }
+  const rows = t.tokens.map((x) => `<li class="ok"><span class="ic">✓</span><div><div class="where">${escH(x.label)}</div><div class="decl"><code>${escH(x.token)}: ${escH(x.from)} → ${escH(x.value)}</code></div></div></li>`)
+    .concat(t.primitives.map((p) => `<li class="ok"><span class="ic">✓</span><div><div class="where">primitive/${escH(p.name)} (nome in config.json)</div><div class="decl"><code>${escH(p.from)} → ${escH(p.to)}</code></div></div></li>`));
+  el.innerHTML = (rows.length ? `<ul class="changes">${rows.join('')}</ul>` : '<p class="muted">Le variabili in Figma coincidono con il codice.</p>') +
+    (t.notes.length ? '<ul class="notes">' + t.notes.map((n) => `<li>${escH(n)}</li>`).join('') + '</ul>' : '');
+  updateApply();
+}
+document.getElementById('apply-tokens').addEventListener('click', async () => {
+  try {
+    BUSY = true; updateApply();
+    const r = await bridge('/apply', { tokens: TOKENS.tokens.map(({ token, value }) => ({ token, value })), primitives: TOKENS.primitives });
+    for (const res of r.results.filter((x) => !x.ok)) syncLog.textContent += `✗ ${res.token}: ${res.error}\n`;
+    syncLog.textContent += `✓ Scritti: ${r.written.join(', ') || 'nessun file'}\n`;
+    DATA = r.data;
+    activeLog = syncLog;
+    send({ type: 'applied', data: r.data, tokens: TOKENS.tokens });
+    TOKENS = null; renderTokens(); ping();
+  } catch (e) { syncLog.textContent += '✗ ' + e.message + '\n'; }
+  BUSY = false; updateApply();
+});
+let analyzeTimer = null;
+function syncTabOpen() { return !document.getElementById('p-sync').hidden; }
+document.getElementById('t-sync').addEventListener('click', () => { ping(); activeLog = syncLog; send({ type: 'analyze' }); });
+
+onmessage = (e) => {
+  const m = e.data.pluginMessage; if (!m) return;
+  if (m.type === 'status') { ITEMS = m.items; renderComps(); }
+  if (m.type === 'selected') {
+    SELECTED = m.id; renderComps();
+    if (m.id) { const li = document.querySelector(`.comp[data-id="${m.id}"]`); if (li) li.scrollIntoView({ block: 'nearest' }); }
+    if (syncTabOpen() && !BUSY) { clearTimeout(analyzeTimer); analyzeTimer = setTimeout(() => { activeLog = syncLog; send({ type: 'analyze' }); }, 300); }
+  }
+  if (m.type === 'analysis') { ANALYSIS = m.result; renderAnalysis(); preview(); }
+  if (m.type === 'token-analysis') { TOKENS = m.result; renderTokens(); }
+  if (m.type === 'auto') document.getElementById('auto').checked = m.value;
+  if (m.type === 'busy') { document.body.classList.toggle('busy', m.value); go.disabled = m.value; BUSY = m.value; updateApply(); }
+  if (m.type === 'log') activeLog.textContent += m.text + '\n';
+  if (m.type === 'done' || m.type === 'error') activeLog.textContent += (m.type === 'error' ? '✗ ' : '✓ ') + m.text + '\n';
+  activeLog.scrollTop = activeLog.scrollHeight;
+};
+send({ type: 'init', data: DATA });
+
+try { const t = document.getElementById(localStorage.getItem('tab')); if (t) select(t); } catch (e) {}
+</script>

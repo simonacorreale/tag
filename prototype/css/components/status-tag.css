@@ -3,7 +3,7 @@
   display: inline-flex; align-items: center; gap: 0.2em; padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill); font-size: var(--font-size-sm); font-weight: 600; width: fit-content;
 }
-.tag--ok { background: var(--color-ok-bg); color: var(--color-ok-text); }
+.tag--ok { background: var(--color-ok-bg); color: var(--color-ok-text); border: none; }
 .tag--bought { background: var(--color-bought-bg); color: var(--color-bought-text); }
 .tag--soldout { background: var(--color-soldout-bg); color: var(--color-soldout-text); }
 .tag--todo { background: var(--color-todo-bg); color: var(--color-todo-text); }

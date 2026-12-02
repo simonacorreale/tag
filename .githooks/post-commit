@@ -1,0 +1,4 @@
+#!/bin/sh
+# Rigenera la finestra del plugin Figma (linee guida + token) dopo ogni commit, checkout e merge.
+command -v node >/dev/null 2>&1 || exit 0
+node "$(git rev-parse --show-toplevel)/prototype/tokens/figma-color-board/build.js" || true
