@@ -2,14 +2,14 @@
 // App entry: reads data, routes between screen components (COM-01), re-renders on state change.
 {
   const { h, t, applyStaticText, focusById } = App.dom;
-  const { subscribe, loadData } = App.store;
+  const { state, subscribe, loadData } = App.store;
 
   const ROUTES = {
     home: { tag: 'sc-home-screen', nav: 'home' },
     lista: { tag: 'sc-list-screen', nav: 'list' },
     catalogo: { tag: 'sc-catalog-screen', nav: 'catalog' },
-    carrello: { tag: 'sc-cart-screen', nav: 'cart' },
-    riepilogo: { tag: 'sc-summary-screen', nav: 'cart' },
+    carrello: { tag: 'sc-cart-screen', nav: 'cart', auth: true },
+    riepilogo: { tag: 'sc-summary-screen', nav: 'cart', auth: true },
   };
 
   const view = document.getElementById('view');
@@ -17,7 +17,10 @@
 
   function currentRoute() {
     const [path, query] = location.hash.replace(/^#\/?/, '').split('?');
-    const name = ROUTES[path] ? path : 'home';
+    // the cart screens need a logged-in user: otherwise (or after logout) fall back to home
+    const allowed = ROUTES[path] && (!ROUTES[path].auth || state.user);
+    if (ROUTES[path] && !allowed) history.replaceState(null, '', '#/');
+    const name = allowed ? path : 'home';
     return { name, params: Object.fromEntries(new URLSearchParams(query)) };
   }
 

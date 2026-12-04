@@ -61,6 +61,8 @@
   --tap-size: 2.75rem;
   --cta-height: 3.25rem;
   --container: 72rem;
+  --logo-height: 3.5rem;    /* header logo, desktop (56px, ~120px wide) */
+  --logo-height-sm: 2.5rem; /* header logo, phones (40px, ~85px wide) */
 
   /* 2.7 motion */
   --duration-fast: 120ms;
