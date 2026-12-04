@@ -50,7 +50,7 @@
             'aria-label': t('header.menu'), 'aria-expanded': String(menuOpen), 'aria-controls': 'topbar-nav',
             onclick: toggleMenu,
           }, h('span', { 'aria-hidden': 'true' }, '☰')),
-          h('a', { class: 'brand', href: '#/', id: 'nav-home', 'aria-current': current('home') }, t('app.title')),
+          h('a', { class: 'brand', href: '#/', id: 'nav-home', 'aria-current': current('home') }, h('img', { class: 'brand__logo', src: t('app.logo'), alt: t('app.logoAlt') })),
           h('p', { class: 'topbar__address' },
             h('span', { 'aria-hidden': 'true' }, '📍'),
             h('span', { class: 'visually-hidden' }, `${t('header.addressLabel')}: `),
@@ -69,7 +69,7 @@
               h('span', { class: 'topbar__search-submit-text' }, t('header.searchButton')))),
           h('div', { class: 'topbar__actions' },
             h('sc-account'),
-            h('a', {
+            state.user && h('a', { // the cart exists only for a logged-in user
               class: 'btn btn--primary topbar__cart', href: '#/carrello', id: 'nav-cart-pill',
               'aria-current': current('cart'),
               'aria-label': t('header.cartLabel', { count, total }),
@@ -90,7 +90,7 @@
             h('ul', { class: 'nav' },
               h('li', {}, h('a', { href: '#/lista', id: 'nav-list', 'aria-current': current('list') }, t('nav.list'))),
               h('li', {}, h('a', { href: '#/catalogo', id: 'nav-catalog', 'aria-current': current('catalog') }, t('nav.catalog'))),
-              h('li', {}, h('a', { href: '#/carrello', id: 'nav-cart', 'aria-current': current('cart') },
+              state.user && h('li', {}, h('a', { href: '#/carrello', id: 'nav-cart', 'aria-current': current('cart') },
                 t('nav.cart'), ' ',
                 h('span', { class: 'badge' },
                   h('span', {}, String(count)),

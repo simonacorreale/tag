@@ -74,6 +74,7 @@ The visual language of the prototype. Token values live in `css/variables.css`; 
 | `--color-accent` | `#b8432f` tomato | Cart count, "da scegliere" counter | white 5.4:1 |
 | `--color-highlight` | `#e8a83e` ochre | "circa" estimate badge | text `#2b1d0e` 7.9:1 |
 | `--color-focus` | `#1a56c4` blue | Focus ring | — |
+| `--color-toast-link` | `#b8f0c8` light green | "Annulla" link inside the dark toast | 11.6:1 on text |
 
 - The accent is used only on small elements (badges, counters), never on buttons.
 - The accent never appears in a row marked "Esaurito": the status wins.

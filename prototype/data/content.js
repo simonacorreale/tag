@@ -2,6 +2,8 @@
 (window.APP_DATA = window.APP_DATA || {}).content = {
   "app": {
     "title": "Spesa a casa",
+    "logo": "assets/brand/logo_esteso_header.svg",
+    "logoAlt": "Azzicco – Neapolitan Street Grocery, vai alla home",
     "skipLink": "Vai al contenuto"
   },
   "nav": {

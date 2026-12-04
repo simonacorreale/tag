@@ -5,7 +5,7 @@
   padding: var(--space-3) var(--space-4); border-radius: var(--radius-md);
   background: var(--color-text); color: var(--color-surface); box-shadow: 0 4px 16px rgb(0 0 0 / 0.2);
 }
-.toast .btn--link { color: #b8f0c8; }
+.toast .btn--link { color: var(--color-toast-link); }
 
 @media (prefers-reduced-motion: no-preference) {
   .toast { animation: toast-in var(--duration-toast) ease-out; }

@@ -1,0 +1,500 @@
+{
+  "primitive": {
+    "blue": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.902,
+            0.9333,
+            0.9843
+          ],
+          "alpha": 1,
+          "hex": "#E6EEFB"
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.102,
+            0.3373,
+            0.7686
+          ],
+          "alpha": 1,
+          "hex": "#1A56C4"
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1137,
+            0.2902,
+            0.5608
+          ],
+          "alpha": 1,
+          "hex": "#1D4A8F"
+        }
+      }
+    },
+    "green": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8902,
+            0.949,
+            0.9059
+          ],
+          "alpha": 1,
+          "hex": "#E3F2E7"
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7216,
+            0.9412,
+            0.7843
+          ],
+          "alpha": 1,
+          "hex": "#B8F0C8"
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1059,
+            0.3686,
+            0.1922
+          ],
+          "alpha": 1,
+          "hex": "#1B5E31"
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1216,
+            0.302,
+            0.1804
+          ],
+          "alpha": 1,
+          "hex": "#1F4D2E"
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0902,
+            0.2314,
+            0.1373
+          ],
+          "alpha": 1,
+          "hex": "#173B23"
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1216,
+            0.1647,
+            0.1216
+          ],
+          "alpha": 1,
+          "hex": "#1F2A1F"
+        }
+      }
+    },
+    "neutral": {
+      "cream-100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9686,
+            0.9529,
+            0.9176
+          ],
+          "alpha": 1,
+          "hex": "#F7F3EA"
+        }
+      },
+      "cream-200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9373,
+            0.9059,
+            0.8392
+          ],
+          "alpha": 1,
+          "hex": "#EFE7D6"
+        }
+      },
+      "cream-300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8667,
+            0.8353,
+            0.7686
+          ],
+          "alpha": 1,
+          "hex": "#DDD5C4"
+        }
+      },
+      "cream-600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.549,
+            0.5059,
+            0.4196
+          ],
+          "alpha": 1,
+          "hex": "#8C816B"
+        }
+      },
+      "grey-200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8941,
+            0.898,
+            0.8824
+          ],
+          "alpha": 1,
+          "hex": "#E4E5E1"
+        }
+      },
+      "grey-600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3725,
+            0.3882,
+            0.3608
+          ],
+          "alpha": 1,
+          "hex": "#5F635C"
+        }
+      },
+      "olive-600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3529,
+            0.3804,
+            0.3216
+          ],
+          "alpha": 1,
+          "hex": "#5A6152"
+        }
+      },
+      "white": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#FFFFFF"
+        }
+      }
+    },
+    "ochre": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.9843,
+            0.9176
+          ],
+          "alpha": 1,
+          "hex": "#FFFBEA"
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.9529,
+            0.8392
+          ],
+          "alpha": 1,
+          "hex": "#FFF3D6"
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9098,
+            0.6588,
+            0.2431
+          ],
+          "alpha": 1,
+          "hex": "#E8A83E"
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7255,
+            0.5412,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#B98A00"
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4784,
+            0.2941,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#7A4B00"
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1686,
+            0.1137,
+            0.0549
+          ],
+          "alpha": 1,
+          "hex": "#2B1D0E"
+        }
+      }
+    },
+    "red": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9843,
+            0.902,
+            0.8941
+          ],
+          "alpha": 1,
+          "hex": "#FBE6E4"
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7216,
+            0.2627,
+            0.1843
+          ],
+          "alpha": 1,
+          "hex": "#B8432F"
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6078,
+            0.1373,
+            0.0941
+          ],
+          "alpha": 1,
+          "hex": "#9B2318"
+        }
+      }
+    }
+  },
+  "color": {
+    "base": {
+      "bg": {
+        "$type": "color",
+        "$value": "{primitive.neutral.cream-100}",
+        "$description": "Sfondo pagina; hover di nav e menu; pulsanti tondi dell'header"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{primitive.neutral.white}",
+        "$description": "Card, righe, header, barra totale, input, pannelli; testo del toast"
+      },
+      "surface-alt": {
+        "$type": "color",
+        "$value": "{primitive.neutral.cream-200}",
+        "$description": "Sfondo immagini prodotto e categorie, stepper, hero, hover pulsanti secondari"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{primitive.green.950}",
+        "$description": "Testo principale, marchio, sfondo toast, pallino attivo pager"
+      },
+      "text-muted": {
+        "$type": "color",
+        "$value": "{primitive.neutral.olive-600}",
+        "$description": "Unità, meta, note, sottotitoli, titoli reparto"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{primitive.neutral.cream-300}",
+        "$description": "Bordi decorativi di card, righe, header, separatori"
+      },
+      "border-strong": {
+        "$type": "color",
+        "$value": "{primitive.neutral.cream-600}",
+        "$description": "Bordi funzionali: input, pulsanti secondari, pallini pager"
+      }
+    },
+    "brand": {
+      "primary": {
+        "$type": "color",
+        "$value": "{primitive.green.800}",
+        "$description": "Pulsante primario, link, categoria attiva, chip, avatar, barra top header"
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": "{primitive.green.900}",
+        "$description": "Hover e pressed del primario"
+      },
+      "primary-text": {
+        "$type": "color",
+        "$value": "{primitive.neutral.white}",
+        "$description": "Testo su primary"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{primitive.red.600}",
+        "$description": "Solo badge conteggio carrello e contatore 'da scegliere'. Mai sui pulsanti"
+      },
+      "accent-text": {
+        "$type": "color",
+        "$value": "{primitive.neutral.white}",
+        "$description": "Testo su accent"
+      },
+      "highlight": {
+        "$type": "color",
+        "$value": "{primitive.ochre.400}",
+        "$description": "Badge stima 'circa' nello stepper"
+      },
+      "highlight-text": {
+        "$type": "color",
+        "$value": "{primitive.ochre.950}",
+        "$description": "Testo su highlight"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{primitive.blue.600}",
+        "$description": "Anello di focus 3px"
+      },
+      "toast-link": {
+        "$type": "color",
+        "$value": "{primitive.green.200}",
+        "$description": "Link 'Annulla' dentro il toast scuro"
+      }
+    },
+    "state": {
+      "ok-bg": {
+        "$type": "color",
+        "$value": "{primitive.green.50}",
+        "$description": "✓ Disponibile: tag, nav attiva, chip, cerchio modalità"
+      },
+      "ok-text": {
+        "$type": "color",
+        "$value": "{primitive.green.700}",
+        "$description": "✓ Disponibile: testo tag, 'nel carrello', pallino disponibilità"
+      },
+      "bought-bg": {
+        "$type": "color",
+        "$value": "{primitive.blue.50}",
+        "$description": "✓ Già comprato: tag, notice informativi, cerchio modalità"
+      },
+      "bought-text": {
+        "$type": "color",
+        "$value": "{primitive.blue.800}",
+        "$description": "✓ Già comprato: testo"
+      },
+      "soldout-bg": {
+        "$type": "color",
+        "$value": "{primitive.red.50}",
+        "$description": "⊘ Esaurito: tag, riga esaurita, notice avviso, hover 'rimuovi'"
+      },
+      "soldout-text": {
+        "$type": "color",
+        "$value": "{primitive.red.800}",
+        "$description": "⊘ Esaurito: testo; bordo e messaggio errori form"
+      },
+      "todo-bg": {
+        "$type": "color",
+        "$value": "{primitive.ochre.100}",
+        "$description": "? Da scegliere: tag, cerchio modalità"
+      },
+      "todo-text": {
+        "$type": "color",
+        "$value": "{primitive.ochre.800}",
+        "$description": "? Da scegliere: testo; etichetta PROVA"
+      },
+      "test-bg": {
+        "$type": "color",
+        "$value": "{primitive.ochre.50}",
+        "$description": "Sfondo test tool"
+      },
+      "test-border": {
+        "$type": "color",
+        "$value": "{primitive.ochre.600}",
+        "$description": "Bordo tratteggiato test tool"
+      },
+      "disabled-bg": {
+        "$type": "color",
+        "$value": "{primitive.neutral.grey-200}",
+        "$description": "Pulsanti disabilitati"
+      },
+      "disabled-text": {
+        "$type": "color",
+        "$value": "{primitive.neutral.grey-600}",
+        "$description": "Testo e icone disabilitate"
+      }
+    }
+  }
+}

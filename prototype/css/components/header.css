@@ -17,6 +17,9 @@ sc-topbar { display: block; }
 .topbar__burger, .topbar__back, .topbar__search-submit-icon { display: none; } /* phones only */
 .brand { font-family: var(--font-display); font-size: var(--font-size-xl); line-height: 1; color: var(--color-text); text-decoration: none; white-space: nowrap; }
 .brand:hover { text-decoration: underline; text-underline-offset: 4px; }
+.brand { display: inline-flex; align-items: center; }
+.brand__logo { display: block; height: var(--logo-height); width: auto; }
+.brand:hover .brand__logo { opacity: 0.8; }
 .topbar__address {
   display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-size); padding: 0 var(--space-4);
   border-radius: var(--radius-pill); background: var(--color-bg); font-size: var(--font-size-sm); font-weight: 600; white-space: nowrap;
@@ -85,6 +88,7 @@ sc-topbar { display: block; }
   }
   .topbar__burger { display: inline-flex; grid-area: burger; background: var(--color-bg); border-radius: var(--radius-pill); }
   .brand { grid-area: brand; font-size: var(--font-size-lg); }
+  .brand__logo { height: var(--logo-height-sm); }
   .topbar__actions { grid-area: actions; }
   .topbar__address { grid-area: address; justify-self: start; }
   .topbar__search { grid-area: search; }

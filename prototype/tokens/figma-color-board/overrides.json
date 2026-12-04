@@ -1,0 +1,24 @@
+{
+  "empty-state|Empty state|Empty state|": {
+    "stroke": "color/base/border",
+    "strokeWeight": 1,
+    "sides": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "dashed": false
+  },
+  "status-tag|Status tag|Status=Disponibile|": {
+    "stroke": "none",
+    "strokeWeight": 1,
+    "sides": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "dashed": false
+  }
+}

@@ -1,0 +1,4 @@
+# Generato da build.js a ogni commit (contiene branch e hash)
+prototype/tokens/figma-color-board/ui.html
+# Segreto condiviso tra bridge.js e il plugin, rigenerato a ogni avvio del ponte
+prototype/tokens/figma-color-board/.bridge-token
