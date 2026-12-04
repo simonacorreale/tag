@@ -92,7 +92,7 @@ function readTokens(config, warnings) {
   const spacing = Object.entries(decl).filter(([n]) => /^space-\d+$/.test(n)).map(([n, v]) => ({ name: n.replace('space-', ''), cssVar: '--' + n, px: remPx(v) }));
   const radius = Object.entries(decl).filter(([n]) => n.startsWith('radius-')).map(([n, v]) => ({ name: n.replace('radius-', ''), cssVar: '--' + n, px: remPx(v) }));
   const fontSizes = Object.entries(decl).filter(([n]) => n.startsWith('font-size-')).map(([n, v]) => ({ name: n.replace('font-size-', ''), cssVar: '--' + n, px: remPx(v) }));
-  const sizes = ['tap-size', 'cta-height', 'container'].filter((n) => decl[n]).map((n) => ({ name: n, cssVar: '--' + n, px: remPx(decl[n]) }));
+  const sizes = ['tap-size', 'cta-height', 'container', 'logo-height', 'logo-height-sm'].filter((n) => decl[n]).map((n) => ({ name: n, cssVar: '--' + n, px: remPx(decl[n]) }));
   const shadow = [];
   for (const m of (decl.shadow || '').matchAll(/(-?[\d.]+)(?:px)?\s+(-?[\d.]+)(?:px)?\s+([\d.]+)(?:px)?\s+rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)\s*[/,]\s*([\d.]+)\s*\)/g)) {
     shadow.push({ x: +m[1], y: +m[2], blur: +m[3], r: +m[4], g: +m[5], b: +m[6], a: +m[7] });
@@ -329,6 +329,45 @@ function readComponents(roles) {
   return specs;
 }
 
+// ---------- assets/: every image becomes a Figma component ----------
+const ASSETS_DIR = path.join(PROTO, 'assets');
+const ASSET_EXT = { '.svg': 'svg', '.png': 'image', '.jpg': 'image', '.jpeg': 'image', '.webp': 'image' };
+function readAssets() {
+  const out = [];
+  const walk = (dir) => {
+    if (!fs.existsSync(dir)) return;
+    for (const f of fs.readdirSync(dir).sort()) {
+      const p = path.join(dir, f);
+      if (fs.statSync(p).isDirectory()) { if (f !== 'favicon') walk(p); continue; }
+      const kind = ASSET_EXT[path.extname(f).toLowerCase()];
+      if (!kind) continue;
+      const buf = fs.readFileSync(p);
+      if (buf.length > 2e6) { console.warn(`[figma-plugin] ${f} supera 2 MB: non lo porto in Figma`); continue; }
+      const rel = path.relative(PROTO, p);
+      const base = path.basename(f, path.extname(f));
+      out.push({
+        kind: 'asset', assetType: kind, id: 'asset-' + rel.replace(/^assets\//, '').replace(/\.[^.]+$/, '').replace(/[^\w-]+/g, '-'),
+        file: rel, js: null, comment: 'Asset da ' + rel,
+        title: base.replace(/[_-]+/g, ' ').replace(/^\w/, (c) => c.toUpperCase()),
+        group: path.basename(path.dirname(p)) === 'assets' ? 'Assets' : path.basename(path.dirname(p)).replace(/^\w/, (c) => c.toUpperCase()),
+        hash: require('crypto').createHash('sha1').update(buf).digest('hex').slice(0, 10),
+        content: kind === 'svg' ? buf.toString('utf8') : buf.toString('base64'), blocks: []
+      });
+    }
+  };
+  walk(ASSETS_DIR);
+  return out;
+}
+// brand logo path as used by the site (data/content.js -> app.logo)
+function readBrand() {
+  try {
+    const win = {};
+    require('vm').runInNewContext(fs.readFileSync(path.join(PROTO, 'data', 'content.js'), 'utf8'), { window: win });
+    const app = (win.APP_DATA && win.APP_DATA.content && win.APP_DATA.content.app) || {};
+    return { logo: app.logo || null, logoAlt: app.logoAlt || app.title || '' };
+  } catch (e) { return { logo: null }; }
+}
+
 // ---------- markdown -> html (subset used by the styleguide) ----------
 function inline(s, colorVars) {
   return esc(s)
@@ -427,11 +466,14 @@ function build(quiet) {
     builtAt: new Date().toISOString(),
     uncommitted: dirty
   };
-  const components = readComponents(new Set(tokens.roles.map((r) => r.name)));
+  const assets = readAssets();
+  const components = readComponents(new Set(tokens.roles.map((r) => r.name))).concat(assets).sort((a, b) => a.id.localeCompare(b.id));
+  const brand = readBrand();
+  if (brand.logo && !assets.find((a) => a.file === brand.logo)) warnings.push(`Il logo indicato in data/content.js (${brand.logo}) non esiste in assets/`);
   const overrides = fs.existsSync(OVERRIDES) ? JSON.parse(fs.readFileSync(OVERRIDES, 'utf8')) : {};
   const token = fs.existsSync(TOKEN_FILE) ? fs.readFileSync(TOKEN_FILE, 'utf8').trim() : null;
   const bridge = { url: 'http://localhost:' + BRIDGE_PORT, token };
-  const data = Object.assign({ meta, warnings, hardcoded, toc: guide.toc, components, overrides, bridge }, tokens);
+  const data = Object.assign({ meta, warnings, hardcoded, toc: guide.toc, components, overrides, bridge, brand }, tokens);
 
   const tpl = fs.readFileSync(TEMPLATE, 'utf8');
   const ui = tpl
@@ -451,6 +493,6 @@ build();
 if (process.argv.includes('--watch')) {
   let t = null;
   const again = () => { clearTimeout(t); t = setTimeout(() => { try { build(); } catch (e) { console.error(e.message); } }, 200); };
-  [CSS_DIR, GUIDE, CONFIG, TEMPLATE].forEach((p) => fs.watch(p, { recursive: fs.statSync(p).isDirectory() }, again));
+  [CSS_DIR, GUIDE, CONFIG, TEMPLATE, ASSETS_DIR, path.join(PROTO, 'data', 'content.js')].filter((p) => fs.existsSync(p)).forEach((p) => fs.watch(p, { recursive: fs.statSync(p).isDirectory() }, again));
   console.log('[figma-plugin] in ascolto delle modifiche… (Ctrl+C per uscire)');
 }

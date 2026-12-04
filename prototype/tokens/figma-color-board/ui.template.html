@@ -142,7 +142,7 @@
         <button class="btn small" id="create-missing" hidden></button>
         <button class="btn small secondary" id="update-changed" hidden></button>
       </div>
-      <p class="muted hint">Un componente = un file in <code>css/components/</code>. Clic sul nome: lo crea se manca e lo seleziona in Figma.</p>
+      <p class="muted hint">Un componente = un file in <code>css/components/</code> o un'immagine in <code>assets/</code>. Clic sul nome: lo crea se manca e lo seleziona in Figma.</p>
     </div>
     <ul class="comps" id="comps"><li class="muted">Lettura del file Figma…</li></ul>
     <div class="log" id="comps-log" aria-live="polite"></div>
@@ -269,7 +269,7 @@ function renderComps() {
     <li class="comp${i.id === SELECTED ? ' selected' : ''}" data-id="${i.id}">
       <button class="name" data-act="show" title="Mostra in Figma">${i.title}</button>
       <span><span class="state ${i.state}">${STATE_LABEL[i.state]}</span>${i.state === 'ok' || i.state === 'changed' ? `<button class="linkbtn" data-act="update">${i.state === 'changed' ? 'Aggiorna' : 'Rigenera'}</button>` : ''}</span>
-      <div class="sub">${i.file ? `<code>${i.file}</code>` : ''}${i.js ? ` · <code>${i.js}</code>` : ''}${i.state !== 'orphan' ? ` · ${i.recipe ? 'ricetta curata' : 'bozza dal CSS'}` : ' · la sezione resta in Figma finché non la elimini'}${i.components.length ? `<br>Figma: <b>${i.components.join('</b>, <b>')}</b>` : ''}</div>
+      <div class="sub">${i.file ? `<code>${i.file}</code>` : ''}${i.js ? ` · <code>${i.js}</code>` : ''}${i.state !== 'orphan' ? ` · ${i.kind === 'asset' ? 'asset' : i.recipe ? 'ricetta curata' : 'bozza dal CSS'}` : ' · la sezione resta in Figma finché non la elimini'}${i.components.length ? `<br>Figma: <b>${i.components.join('</b>, <b>')}</b>` : ''}</div>
     </li>`).join('');
   const missing = ITEMS.filter((i) => i.state === 'missing').length;
   const changed = ITEMS.filter((i) => i.state === 'changed').length;

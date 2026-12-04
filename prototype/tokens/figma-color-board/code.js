@@ -381,7 +381,17 @@ function setProps(i, props) {
 }
 
 // ================================================================ Components page
-const expectedHash = (spec) => spec.hash + ':' + (RECIPES[spec.id] ? 'r' + RECIPE_VERSION : 'g' + GENERIC_VERSION);
+const ASSET_VERSION = '1';
+function logoAsset() { const logo = DATA.brand && DATA.brand.logo; return logo ? DATA.components.find((c) => c.kind === 'asset' && c.file === logo) || null : null; }
+const assetName = (spec) => `${spec.group} / ${spec.title}`;
+const expectedHash = (spec) => spec.hash + ':' + (spec.kind === 'asset' ? 'a' + ASSET_VERSION : RECIPES[spec.id] ? 'r' + RECIPE_VERSION : 'g' + GENERIC_VERSION) +
+  (spec.id === 'header' ? ':' + ((logoAsset() || {}).hash || 'nologo') : '');
+// dependencies that exist in this branch (the header uses the logo chosen in data/content.js)
+function depsOf(id) {
+  const d = (DEPS[id] || []).slice();
+  if (id === 'header' && logoAsset()) d.push(logoAsset().id);
+  return d.filter((x) => DATA.components.find((c) => c.id === x));
+}
 
 async function compRoot(create) {
   let page = figma.root.children.find((p) => p.getPluginData('role') === 'components');
@@ -414,7 +424,7 @@ async function compStatus() {
   const items = DATA.components.map((c) => {
     const s = secs[c.id];
     return {
-      id: c.id, title: c.title, file: c.file, js: c.js, recipe: !!RECIPES[c.id],
+      id: c.id, title: c.title, file: c.file, js: c.js, recipe: !!RECIPES[c.id], kind: c.kind || 'component',
       state: !s ? 'missing' : s.getPluginData('hash') === expectedHash(c) ? 'ok' : 'changed',
       components: s ? topComponents(s).map((n) => n.name) : []
     };
@@ -431,11 +441,12 @@ async function sendStatus() {
 
 async function sectionFrame(spec) {
   const curated = !!RECIPES[spec.id];
+  const asset = spec.kind === 'asset';
   const s = F(spec.title, { gap: 4, pad: 5, fill: 'surface', stroke: 'border', radius: 'md' });
   const head = add(s, F('Intestazione', { dir: 'H', gap: 3, align: 'CENTER', wrap: true }), 'FILL');
   add(head, await text(spec.title, 'Heading/H2', 'text'));
-  const badge = add(head, F('Origine', { dir: 'H', pad: [1, 3], radius: 'pill', fill: curated ? 'ok-bg' : 'todo-bg' }));
-  add(badge, await text(curated ? '✓ Ricetta curata' : '? Bozza generata dal CSS', 'Meta/Strong', curated ? 'ok-text' : 'todo-text'));
+  const badge = add(head, F('Origine', { dir: 'H', pad: [1, 3], radius: 'pill', fill: asset ? 'bought-bg' : curated ? 'ok-bg' : 'todo-bg' }));
+  add(badge, await text(asset ? '◆ Asset' : curated ? '✓ Ricetta curata' : '? Bozza generata dal CSS', 'Meta/Strong', asset ? 'bought-text' : curated ? 'ok-text' : 'todo-text'));
   add(head, await text(spec.file + (spec.js ? ' · ' + spec.js : ''), 'Caption', 'text-muted'));
   if (spec.comment) add(s, await text(spec.comment, 'Meta/Default', 'text-muted'), 'FILL');
   add(s, F('Contenuto', { dir: 'H', gap: 5, wrap: true, align: 'MIN' }), 'FILL');
@@ -450,7 +461,7 @@ async function buildEntry(id, seen = new Set()) {
   if (!spec) throw new Error(`"${id}" non esiste più nel codice`);
   const { page, root } = await compRoot(true);
   await figma.setCurrentPageAsync(page);
-  for (const dep of DEPS[id] || []) if (!sections(root)[dep]) await buildEntry(dep, seen);
+  for (const dep of depsOf(id)) if (!sections(root)[dep]) await buildEntry(dep, seen);
 
   const old = sections(root)[id];
   let index = root.children.length;
@@ -465,14 +476,15 @@ async function buildEntry(id, seen = new Set()) {
   sec.setPluginData('entry', id);
   const content = sec.findOne((n) => n.name === 'Contenuto');
   CUR = { entry: id, file: spec.file, comp: '' };
-  if (RECIPES[id]) await RECIPES[id](content, spec);
+  if (spec.kind === 'asset') await assetEntry(content, spec);
+  else if (RECIPES[id]) await RECIPES[id](content, spec);
   else await genericEntry(content, spec);
   if (RECIPES[id]) await applyOverrides(sec);
   await snapSection(sec);
   sec.setPluginData('hash', expectedHash(spec));
 
   // components built from this one keep a valid link: rebuild them too
-  if (old) for (const [other, deps] of Object.entries(DEPS)) if (deps.includes(id) && sections(root)[other]) await buildEntry(other, seen);
+  if (old) for (const other of DATA.components.map((c) => c.id)) if (depsOf(other).includes(id) && sections(root)[other]) await buildEntry(other, seen);
   return sec;
 }
 async function dep(entryId, name) {
@@ -800,7 +812,12 @@ const RECIPES = {
       const strip = add(c, F('Avviso', { dir: 'H', justify: 'CENTER', pad: [1, 4], fill: 'primary' }), 'FILL');
       add(strip, await text('Consegna gratuita sopra i 50 € · scegli tu le sostituzioni', 'Meta/Default', 'primary-text', { name: 'Avviso', center: true }), 'FILL');
       const main = add(c, F('Riga principale', { dir: 'H', gap: 4, pad: [3, 4], align: 'CENTER' }), 'FILL');
-      add(main, await text('Spesa a casa', 'Display/H1', 'text', { name: 'Marchio' }));
+      const la = logoAsset();
+    if (la) {
+      const logo = add(main, inst(await dep(la.id, assetName(la))));
+      logo.name = 'Marchio';
+      logo.rescale(sizePx('logo-height') / logo.height);
+    } else add(main, await text(DATA.brand && DATA.brand.logoAlt ? DATA.brand.logoAlt : 'Spesa a casa', 'Display/H1', 'text', { name: 'Marchio' }));
       const search = add(main, F('Ricerca', { dir: 'H', gap: 2, pad: [0, 4], radius: 'pill', fill: 'bg', minH: 'tap-size', align: 'CENTER' }), 'FILL');
       add(search, await text('Cerca nel catalogo', 'Body/Default', 'text-muted', { name: 'Segnaposto' }), 'FILL');
       const cart = add(main, F('Carrello', { dir: 'H', gap: 2, pad: [0, 3], radius: 'pill', stroke: 'border-strong', minH: 'tap-size', align: 'CENTER' }));
@@ -814,6 +831,33 @@ const RECIPES = {
     }, { props: [['TEXT', 'Avviso', 'Consegna gratuita sopra i 50 € · scegli tu le sostituzioni'], ['TEXT', 'Totale carrello', '€ 42,30']], desc: spec.comment, css: { '': '.topbar', Avviso: '.topbar__notice', 'Riga principale': '.topbar__main', Marchio: '.brand', Navigazione: '.topbar__nav' } });
   }
 };
+
+// ================================================================ assets/ -> components
+// SVG files become vector components (they scale without loss), images become image-filled components.
+async function assetEntry(ct, spec) {
+  const name = assetName(spec);
+  CUR.comp = name;
+  let comp;
+  if (spec.assetType === 'svg') {
+    const frame = figma.createNodeFromSvg(spec.content);
+    comp = figma.createComponentFromNode(frame);
+    comp.fills = [];
+    for (const ch of comp.children) ch.constraints = { horizontal: 'SCALE', vertical: 'SCALE' };
+  } else {
+    const img = figma.createImage(figma.base64Decode(spec.content));
+    const { width, height } = await img.getSizeAsync();
+    comp = figma.createComponent();
+    comp.resize(width, height);
+    comp.fills = [{ type: 'IMAGE', imageHash: img.hash, scaleMode: 'FILL' }];
+  }
+  comp.name = name;
+  if (comp.height > 120) comp.rescale(120 / comp.height);
+  if (typeof comp.lockAspectRatio === 'function') comp.lockAspectRatio();
+  const logo = logoAsset();
+  comp.description = `${spec.file}${logo && logo.id === spec.id ? ' · logo dell’header (data/content.js → app.logo), altezza --logo-height' : ''} · ridimensiona in proporzione`;
+  ct.appendChild(comp);
+  setMeta(comp, null, '', comp);
+}
 
 // ================================================================ generic CSS -> Figma translator
 const uniq = (a) => [...new Set(a)];
