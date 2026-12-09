@@ -24,6 +24,8 @@ const OUT_FLAT = path.join(HERE, '..', 'colors-flat.tokens.json');
 const OVERRIDES = path.join(HERE, 'overrides.json');      // Figma-side edits of curated components, written by bridge.js
 const TOKEN_FILE = path.join(HERE, '.bridge-token');      // shared secret between bridge.js and the plugin window (gitignored)
 const BRIDGE_PORT = 4848;
+// repo-relative path with "/" on every OS: Windows gives "css\components\x.css", which bridge.js refuses
+const relPath = (p) => path.relative(PROTO, p).split(path.sep).join('/');
 
 const remPx = (v) => {
   v = v.trim();
@@ -114,7 +116,7 @@ function scanHardcoded(warnings) {
       if (fs.statSync(p).isDirectory()) walk(p);
       else if (f.endsWith('.css') && p !== VARS_CSS) {
         fs.readFileSync(p, 'utf8').split('\n').forEach((line, i) => {
-          const rel = path.relative(PROTO, p) + ':' + (i + 1);
+          const rel = relPath(p) + ':' + (i + 1);
           for (const m of line.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) { out.push({ where: rel, value: m[0], kind: 'hex' }); warnings.push(`${rel}: colore ${m[0]} scritto fuori dai token`); }
           for (const m of line.matchAll(/rgba?\([^)]*\)/g)) out.push({ where: rel, value: m[0], kind: 'rgb' });
         });
@@ -306,7 +308,7 @@ function parseComponentCss(file, roles) {
   }
   const id = path.basename(file, '.css');
   return {
-    id, file: path.relative(PROTO, file), comment,
+    id, file: relPath(file), comment,
     title: id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' '),
     hash: require('crypto').createHash('sha1').update(src).digest('hex').slice(0, 10),
     blocks: list.filter((b) => !b.skip).sort((a, b) => a.order - b.order).map(({ name, rules, listOf }) => ({ name, rules, listOf: listOf || null }))
@@ -343,7 +345,7 @@ function readAssets() {
       if (!kind) continue;
       const buf = fs.readFileSync(p);
       if (buf.length > 2e6) { console.warn(`[figma-plugin] ${f} supera 2 MB: non lo porto in Figma`); continue; }
-      const rel = path.relative(PROTO, p);
+      const rel = relPath(p);
       const base = path.basename(f, path.extname(f));
       out.push({
         kind: 'asset', assetType: kind, id: 'asset-' + rel.replace(/^assets\//, '').replace(/\.[^.]+$/, '').replace(/[^\w-]+/g, '-'),
@@ -379,7 +381,7 @@ function inline(s, colorVars) {
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<span class="ref" title="$2">$1</span>');
 }
 function markdown(md, colorVars) {
-  const lines = md.split('\n');
+  const lines = md.split(/\r?\n/); // CRLF on Windows checkouts: "## Title\r" would match no rule
   const html = [];
   const toc = [];
   let i = 0;
@@ -425,6 +427,7 @@ function markdown(md, colorVars) {
     if (!l.trim()) { i++; continue; }
     const buf = [];
     while (i < lines.length && lines[i].trim() && !/^(#|```|\||>|---|\s*([-*]|\d+\.)\s)/.test(lines[i])) buf.push(lines[i++]);
+    if (!buf.length) buf.push(lines[i++]); // a line no rule takes (e.g. "#tag"): print it as text instead of looping forever
     html.push(`<p>${inline(buf.join(' '), colorVars)}</p>`);
   }
   return { html: html.join('\n'), toc };

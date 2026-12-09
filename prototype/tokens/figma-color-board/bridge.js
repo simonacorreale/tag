@@ -96,6 +96,8 @@ function plan(req, write) {
   const files = {};
   const read = (f) => (files[f] = files[f] !== undefined ? files[f] : fs.readFileSync(path.join(B.PROTO, f), 'utf8'));
   for (const c of req.changes || []) {
+    // nodes drawn before the build fix still carry Windows paths ("css\components\x.css")
+    if (typeof c.file === 'string') c.file = c.file.replace(/\\/g, '/');
     const err = checkCss(c);
     if (err) { results.push(Object.assign({}, c, { ok: false, error: err })); continue; }
     const r = patch(read(c.file), c.selector, c.prop, c.value);
