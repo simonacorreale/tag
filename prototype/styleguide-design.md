@@ -31,6 +31,7 @@ The visual language of the prototype. Token values live in `css/variables.css`; 
 - **Home screen:** STR-01 lists only Lista · Catalogo · Carrello. The home (requested 2026-11-23) is reached from the brand and is the default route; the main nav is unchanged.
 - **Department filter:** STR-03/04 do not include it. Added as `#/catalogo?reparto=<id>` to make the department tiles work.
 - **Home layout = reference 06 (requested 2026-11-23, "exactly the same page"):** it overrides the exclusions below for the home only — full-width hero slider, "Shop by Lifestyle" band, scrolling shelves with arrows and dots. Still left out: promo codes and discounts, star ratings, diet icons, store picker (no data, outside moment B).
+- **Cart as a drawer:** STR-07 describes a cart screen. Requested 2026-12-10: the cart opens as a side drawer over any screen (3.17), logged in or not; `#/carrello` opens the drawer over the home.
 - **Login before the list:** not in the specification (STR-02 has no login). Requested 2026-11-23: "Lista" shows a gate with one action that opens the header login; logging out empties cart and list.
 - **PRE-04 on home shelves:** the "shop" card variant puts the price before the name, as in reference 06. The catalogue keeps name → price.
 
@@ -203,7 +204,7 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 
 ### 3.7 Total bar
 
-- **Use:** always-visible total in the cart (PRE-09).
+- **Use:** always-visible total at the bottom of the cart drawer (PRE-09).
 - **Look:** fixed at the bottom, white, upward shadow, `--radius-lg` top corners on mobile. Left: "Totale (circa)" and amount at 1.25rem bold. Right: the CTA.
 - **States:** CTA disabled, with its reason, when every product in the cart is sold out. An empty cart shows the empty state instead of the bar.
 
@@ -258,6 +259,37 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 - **Look:** ‹ › arrows (44px) around dots; dots have a 24px hit area, the current one is wide and dark.
 - **States:** shelf dots are for pointer users only; keyboard users use the arrows.
 
+### 3.16 Address picker
+
+- **Use:** change the delivery address from the header (requested 2026-12-10, layout from the screenshot shared that day). Simulated: streets of the delivery area in `data/content.js` → `addressPicker.streets`; saved addresses and the "current position" in `data/users.js` → `household.savedAddresses`, `household.simulatedLocation`.
+- **Look:** the header address chip is a button with a ▾. It opens a white modal (native `<dialog>`, `--radius-lg`, dark backdrop):
+  1. Big bold sans title "Dove ti portiamo la spesa?" + round grey ✕.
+  2. Recommended row: green "Consigliato" tag · "Condividi la tua posizione" + one line · light green pill "Condividi".
+  3. Saved addresses separated by hairlines: emoji icon · "Nome - Via, civico" · muted notes for the rider · "✓ In uso" on the current one · round grey ✎ edit button.
+  4. Sticky footer, a soft rule above: full-width light green pill "Aggiungi un nuovo indirizzo". The list scrolls under it.
+- **Flow:** a saved address applies at once · ✎ opens the form filled in, "Salva" goes back to the list (if it is the address in use, the header updates too) · "Aggiungi" → street search → house number (required), notes, name → "Consegna qui" saves it on top of the list and uses it · "Condividi" waits ("Cerco…") then opens the form with the simulated position.
+- **States:** search hint under 2 letters · "not in the delivery area" message (yellow) · missing house number written under the field · ← goes back one step · Esc, ✕ or a click on the backdrop closes it and focus returns to the chip · the page under it does not scroll.
+- **Phones:** bottom sheet with rounded top corners, full width.
+
+### 3.17 Cart drawer
+
+- **Use:** the cart (STR-07 / COM-09), opened from the header pill, the "Carrello" nav item and the footer, on every screen, logged in or not (requested 2026-12-10).
+- **Look:** native modal `<dialog>` sliding in from the right, full height, 30rem wide, rounded on the left edge, cream background, dark backdrop. White header: serif `h2` "Il tuo carrello" + count + round grey ✕. Scrolling body: guiding sentence · sold-out notice · department labels with cart rows (3.6) · test tool (3.9). Total bar (3.7) fixed at the bottom of the drawer with a full-width CTA.
+- **States:** empty cart → empty state "Vai alla lista" · rows update live, scroll and focus kept · removing a row shows the toast with "Annulla" inside the drawer · "Prenota la consegna" closes it and opens the checkout (3.18) · Esc, ✕ or a click on the backdrop closes it and focus returns to the button that opened it · the page under it does not scroll.
+- **Phones:** full screen, no rounded edge.
+
+### 3.18 Delivery slot picker
+
+- **Use:** step 1 of the checkout (requested 2026-12-10): choose when the shopping arrives. Data in `data/delivery.js`.
+- **Look:** address row with "Cambia" (opens 3.16) · "Il prima possibile" card (⚡, minutes, fee) · day tabs (Oggi, Domani, then short weekday; date; cheapest fee or "Completo" struck through) · grid of slot buttons: time, fee, a tag ("🌿 Fascia verde", "⏳ Ultimi posti").
+- **States:** selected = green fill, 2px green border and ✓ · full or too close to now = dashed grey with "Completa" / "Non più prenotabile" (PRE-06) · express disabled outside its hours with the reason written · a day with no free slot shows a yellow message · after choosing, a green box confirms the slot and until when it is held (`holdMinutes`) · "Continua al pagamento" disabled with its reason until a slot is chosen.
+
+### 3.19 Payment (simulated)
+
+- **Use:** step 2 of the checkout. Nothing is charged and nothing leaves the page; card fields have `autocomplete="off"` so the browser never stores them.
+- **Look:** delivery recap with "Cambia" · two method cards with a radio (card, pay on delivery); the chosen one is green with a 2px border · card form in a white box: number (grouped by 4, brand shown on the right), expiry MM/AA, CVC, holder · yellow dashed "Pagamento simulato" box with the test cards and the bank code (PRE-12) · full-width "🔒 Paga 12,94 €" (or "Conferma l'ordine" on delivery).
+- **Flow:** validation (Luhn check, expiry, CVC, name) → "Pagamento in corso…" → card declined (test card) → red message and back to the form · accepted → "Conferma con la tua banca": 6-digit code → "Verifica in corso…" → summary. Wrong code: error under the field. A slot no longer held sends the customer back to step 1.
+
 ---
 
 ## 4. Layout
@@ -266,8 +298,8 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 
 - Present on every screen, white, three rows (reference 06), not sticky:
   1. Notice strip: forest green, white text, one sentence.
-  2. Header layout requested on 2026-11-30: brand (serif, link to the home) · address chip (📍 delivery address, grey pill) · pill search over the catalogue with a green "Cerca" button · account (3.14) · cart pill with total and count. The "La tua lista" button is gone: row 3 already has "Lista".
-  3. "Reparti" dropdown · pill navigation "Lista" · "Catalogo" · "Carrello" with the tomato count badge (PRE-02) · two shortcuts on the right (label + bold value).
+  2. Header layout requested on 2026-11-30: brand (serif, link to the home) · address chip (📍 delivery address, grey pill, opens the address picker 3.16) · pill search over the catalogue with a green "Cerca" button · account (3.14) · cart pill with total and count, opening the cart drawer (3.17). The "La tua lista" button is gone: row 3 already has "Lista".
+  3. "Reparti" dropdown · pill navigation "Lista" · "Catalogo" · "Carrello" with the tomato count badge (PRE-02), a button that opens the cart drawer · two shortcuts on the right (label + bold value).
 - Current item: light green background, bold, underline.
 - Phones, three lines: ☰ menu button (grey circle) · brand · account · cart (icon and count, total in the label) / address chip / ← back (not on the home) · search · round green search button. Row 3 opens under the menu button and closes on navigation; the shortcuts are hidden (they repeat the navigation).
 
@@ -278,8 +310,9 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 | Home | Same sequence as reference 06: hero slider (full width) · "Fai la spesa per reparto" showcase · "Fai la spesa a modo tuo" band (full width) · "Già comprati" shelf · one shelf per department. Sections spaced 3rem apart |
 | "Lista" | Single column, max 32rem: serif `h1` · guiding sentence · text area · primary button · result rows with status |
 | "Catalogo" | Large pill search · department selector · criteria panel · criteria chips · bold result count · groups with `h2` and a card grid |
-| "Carrello" | Department labels · rows · test tool · fixed total bar |
-| "Riepilogo" | Centred white sheet with `--radius-lg` · compact rows without stepper · total with a double rule above · "Torna alla lista" |
+| "Carrello" | Not a screen: side drawer, see 3.17 |
+| "Cassa" | Stepper "Consegna — Pagamento — Fatto" · two columns: step content (3.18 or 3.19) and a sticky white "Il tuo ordine" card (thumbnails, Spesa, Consegna, Totale stimato with a double rule, "Modifica" opens the cart drawer). Tablets and phones: one column, the order card first |
+| "Riepilogo" | Centred white sheet with `--radius-lg` · order number · cream box "Quando / Dove / Pagamento" · compact rows without stepper · Spesa and Consegna lines · total with a double rule above · "Nuova spesa" |
 
 - Maximum content width: 72rem (`--container`).
 
@@ -293,6 +326,14 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 
 - Minimum side margin 16px.
 - No horizontal page scrolling (PRE-11).
+
+### 4.4 Footer
+
+- Present on every screen, under the content (requested 2026-12-10). Texts in `data/content.js` → `footer`.
+- Dark-cream band (`--color-surface-alt`, like the home bands), four columns: brand + tagline · "Fai la spesa" (Home, Lista, Catalogo, Carrello opening the drawer) · "Reparti" (from `data/catalog.js`) · "Consegna e aiuto" (plain text).
+- Green strip (like the header notice): copyright · prototype note · "↑ Torna su" (scrolls up and moves focus to the brand).
+- Current page: bold + underline. Links 44px tall.
+- Tablets: brand on its own row, three columns below. Phones: two columns, help across the full width, strip stacked.
 
 ---
 
