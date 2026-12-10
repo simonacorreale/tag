@@ -290,6 +290,13 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 - **Look:** delivery recap with "Cambia" · two method cards with a radio (card, pay on delivery); the chosen one is green with a 2px border · card form in a white box: number (grouped by 4, brand shown on the right), expiry MM/AA, CVC, holder · yellow dashed "Pagamento simulato" box with the test cards and the bank code (PRE-12) · full-width "🔒 Paga 12,94 €" (or "Conferma l'ordine" on delivery).
 - **Flow:** validation (Luhn check, expiry, CVC, name) → "Pagamento in corso…" → card declined (test card) → red message and back to the form · accepted → "Conferma con la tua banca": 6-digit code → "Verifica in corso…" → summary. Wrong code: error under the field. A slot no longer held sends the customer back to step 1.
 
+### 3.20 Substitute picker
+
+- **Use:** a product that runs out can be replaced by a similar one, chosen by comparing them (requested 2026-12-10). From a sold-out cart row ("⇄ Scegli un sostituto": replaces it, same quantity and row position, undoable from the toast) and from a sold-out card in the catalogue ("⇄ Vedi alternative": adds the choice). The button appears only when there is at least one alternative.
+- **Candidates** (`App.cart.substitutes`): available products of the same type; when some share a word of the name ("lavatrice"), only those. Order: same name (another brand or size) · words in common · bought before · closest price per kg/l. At most 4.
+- **Look:** wide modal (3.16 shell). Products side by side as columns whose rows line up (CSS subgrid): photo · eyebrow ("Nel carrello"/"Cercavi" on the sold-out one, "Stesso prodotto, altra marca/altro formato") · name · brand and format · price · price per kg/l · difference per kg/l against the sold-out one (▼ green "in meno", ▲ yellow "in più") · quantity carried over + "Sostituisci con questo". The sold-out column is dashed and grey with "⊘ Esaurito". Tags on the photo: "€ Più conveniente" (lowest price per kg/l), "✓ Già comprato". Footer: "Togli dal carrello".
+- **States:** no alternative → message + "Cerca «…» nel catalogo" · loose ↔ packaged keeps quantity 1 and says so · columns scroll sideways when they do not fit · on phones it is a bottom sheet.
+
 ---
 
 ## 4. Layout

@@ -12,7 +12,7 @@ Test della logica: doppio clic su **`tests/index.html`** (esegue gli "Esempi di 
 
 `Home → Lista → (voce da scegliere) → Catalogo → Carrello → Cassa (fascia di consegna → pagamento simulato) → Riepilogo → Lista`. Lista e Catalogo sono sempre raggiungibili dalla navigazione; il Carrello è un pannello laterale che si apre sopra qualsiasi schermata (pulsante 🛒, voce "Carrello", footer), anche senza accesso; il marchio porta alla Home. Le rotte usano l'hash: `#/` (Home), `#/lista`, `#/catalogo?q=arancia`, `#/catalogo?reparto=latticini`, `#/cassa`, `#/cassa?passo=pagamento`, `#/riepilogo`; `#/carrello` apre il pannello sopra la Home.
 
-**Prova:** "Accedi" nella header (account di prova: giulia.rossi@esempio.it · spesa2026) → "Usa la lista di esempio" → "Trasforma in carrello" → "Cerca «limoni»" → cerca "arancia" o "detersivo" e usa i criteri → Carrello → "Simula esaurimento" → rimuovi una riga e annulla → "Prenota la consegna" → scegli giorno e fascia → carta 4000 0000 0000 0002 (rifiutata) → carta 4242 4242 4242 4242, scadenza futura, CVC qualsiasi → codice 123456 → Riepilogo.
+**Prova:** "Accedi" nella header (account di prova: giulia.rossi@esempio.it · spesa2026) → "Usa la lista di esempio" → "Trasforma in carrello" → "Cerca «limoni»" → cerca "arancia" o "detersivo" e usa i criteri → Carrello → "Simula esaurimento" → "Scegli un sostituto" e confronta le alternative → rimuovi una riga e annulla → "Prenota la consegna" → scegli giorno e fascia → carta 4000 0000 0000 0002 (rifiutata) → carta 4242 4242 4242 4242, scadenza futura, CVC qualsiasi → codice 123456 → Riepilogo.
 
 ## Struttura
 
@@ -20,10 +20,10 @@ Test della logica: doppio clic su **`tests/index.html`** (esegue gli "Esempi di 
 index.html           scheletro della pagina; ogni testo visibile viene da data/
 css/variables.css    token di design (colori, caratteri, spaziature)
 css/styles.css       base, layout, griglia, stili delle schermate
-css/components/      un foglio di stile per componente UI: button, form-field, header, account, hero, pager, category-nav, shopping-modes, product-shelf, search-bar, criteria-panel, chip, status-tag, product-card, qty-stepper, row, total-bar, notice, empty-state, toast, test-tool, footer, address-picker, cart-drawer, checkout
+css/components/      un foglio di stile per componente UI: button, form-field, header, account, hero, pager, category-nav, shopping-modes, product-shelf, search-bar, criteria-panel, chip, status-tag, product-card, qty-stepper, row, total-bar, notice, empty-state, toast, test-tool, footer, address-picker, cart-drawer, checkout, substitute-picker
 js/main.js           avvio, router a hash, ciclo di render, gestione del focus
 js/services/         store.js (stato), search.js + cart.js + delivery.js (logica pura: ricerca, prezzi, fasce e carta)
-js/components/       un web component per file: schermate (<sc-home-screen>, <sc-list-screen>, <sc-catalog-screen>, <sc-checkout-screen>, <sc-summary-screen>) ed elementi (<sc-topbar>, <sc-footer>, <sc-address-picker>, <sc-cart-drawer>, <sc-account>, <sc-hero>, <sc-category-nav>, <sc-shopping-modes>, <sc-product-shelf>, <sc-product-card>, <sc-qty-stepper>, <sc-status-tag>, <sc-chip>, <sc-search-bar>, <sc-criteria-panel>, <sc-list-row>, <sc-cart-row>, <sc-total-bar>, <sc-test-tool>, <sc-notice>, <sc-empty-state>, <sc-toast>)
+js/components/       un web component per file: schermate (<sc-home-screen>, <sc-list-screen>, <sc-catalog-screen>, <sc-checkout-screen>, <sc-summary-screen>) ed elementi (<sc-topbar>, <sc-footer>, <sc-address-picker>, <sc-cart-drawer>, <sc-substitute-picker>, <sc-account>, <sc-hero>, <sc-category-nav>, <sc-shopping-modes>, <sc-product-shelf>, <sc-product-card>, <sc-qty-stepper>, <sc-status-tag>, <sc-chip>, <sc-search-bar>, <sc-criteria-panel>, <sc-list-row>, <sc-cart-row>, <sc-total-bar>, <sc-test-tool>, <sc-notice>, <sc-empty-state>, <sc-toast>)
 js/utils/dom.js      h() per creare elementi, t() per i testi, money(), focus
 data/                tutti i contenuti — vedi data/README.md
 tests/               pagina di test della logica
