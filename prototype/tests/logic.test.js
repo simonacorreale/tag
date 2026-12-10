@@ -66,6 +66,61 @@ test('Login simulato: un errore per passo, poi sessione con i dati dell’accoun
   assert(state.user === null, 'logout');
 });
 
+test('Prenotazione: fasce passate, complete, ultimi posti e prezzo minimo del giorno', () => {
+  const { slotsFor, dayFrom, expressAvailable } = App.delivery;
+  const cfg = APP_DATA.delivery;
+  const at = (h, m = 0) => new Date(2026, 11, 10, h, m);
+  const today = slotsFor(0, at(9, 0), cfg); // 9:00 + 90 min di preavviso: le fasce delle 8 e delle 10 sono passate
+  assert(today[0].status === 'past' && today[1].status === 'past' && today[2].status === 'open', today.map((s) => s.status).join());
+  assert(today.find((s) => s.from === '18:00').status === 'full' && today.find((s) => s.from === '20:00').status === 'few', 'stati');
+  assert(dayFrom(0, at(9), cfg) === 1.9, 'fascia verde più economica');
+  assert(dayFrom(5, at(9), cfg) === null, 'giorno tutto completo');
+  assert(dayFrom(0, at(21, 30), cfg) === null, 'sera: oggi non resta nulla');
+  assert(expressAvailable(at(12), cfg) && !expressAvailable(at(22), cfg), 'consegna rapida solo negli orari');
+});
+
+test('Pagamento simulato: controllo del numero, scadenza, CVC, esito delle carte di prova', () => {
+  const { luhn, validateCard, cardResult, formatCardNumber, formatExpiry, cardBrand } = App.delivery;
+  const cfg = APP_DATA.delivery;
+  const now = new Date(2026, 11, 10);
+  assert(luhn('4242 4242 4242 4242') && !luhn('4242 4242 4242 4241'), 'luhn');
+  assert(formatCardNumber('4242424242424242') === '4242 4242 4242 4242' && formatExpiry('1228') === '12/28', 'formato');
+  assert(cardBrand('4242') === 'Visa' && cardBrand('5555') === 'Mastercard', 'circuito');
+  const ok = { number: '4242 4242 4242 4242', expiry: '12/28', cvc: '123', name: 'Giulia Rossi' };
+  assert(same(validateCard(ok, now), {}), JSON.stringify(validateCard(ok, now)));
+  assert(validateCard({ ...ok, expiry: '12/26' }, now).expiry === undefined, 'valida fino a fine mese');
+  assert(validateCard({ ...ok, expiry: '11/26' }, now).expiry === 'expiryPast', 'scaduta');
+  assert(validateCard({ ...ok, expiry: '13/28' }, now).expiry === 'expiryInvalid', 'mese 13');
+  assert(same(Object.keys(validateCard({ number: '', expiry: '', cvc: '', name: ' ' }, now)), ['number', 'expiry', 'cvc', 'name']), 'tutti vuoti');
+  assert(cardResult('4000000000000002', cfg) === 'declined' && cardResult('5555555555554444', cfg) === 'ok', 'esiti');
+});
+
+test('Sostituti: stesso tipo e disponibili; prima lo stesso prodotto di altra marca, poi parole in comune', () => {
+  const { substitutes, carriedQty } = App.cart;
+  const soldOut = (p) => p.soldOut;
+  const subs = (id) => substitutes(byId(id), products, { isSoldOut: soldOut, bought }).map((p) => p.id);
+  const wash = subs('p26'); // detersivo lavatrice: prima gli altri "lavatrice liquido", mai i pavimenti (esaurito)
+  assert(same([...wash].sort(), ['p27', 'p28', 'p29']), wash.join()); // niente piatti né pavimenti (esaurito)
+  assert(wash.at(-1) === 'p29', `prima le altre marche, poi Bianco Puro 3 l: ${wash.join()}`);
+  assert(subs('p10').every((id) => byId(id).type === 'latte') && !subs('p10').includes('p12'), 'latte: solo latte disponibile');
+  assert(subs('p01').length === 2 && subs('p01').every((id) => byId(id).type === 'arancia'), 'arance');
+  assert(subs('p25').length === 0, 'caffè: nessuna alternativa');
+  assert(carriedQty(byId('p01'), byId('p02'), 5) === 5 && carriedQty(byId('p07'), byId('p08'), 5) === 1, 'quantità');
+});
+
+test('Sostituzione nel carrello: stessa posizione, somma se già presente, annullabile', () => {
+  const { state, replaceInCart } = App.store;
+  state.data = APP_DATA;
+  state.cart = new Map([['p01', 2], ['p10', 1], ['p18', 3]]);
+  const undo = replaceInCart('p10', 'p11', 1);
+  assert(same([...state.cart], [['p01', 2], ['p11', 1], ['p18', 3]]), JSON.stringify([...state.cart]));
+  undo();
+  assert(same([...state.cart], [['p01', 2], ['p10', 1], ['p18', 3]]), 'annulla');
+  replaceInCart('p01', 'p18', 2);
+  assert(same([...state.cart], [['p18', 5], ['p10', 1]]), JSON.stringify([...state.cart]));
+  state.cart = new Map();
+});
+
 const list = document.getElementById('results');
 let failed = 0;
 for (const [name, fn] of tests) {

@@ -29,6 +29,8 @@
         location.hash = q ? `#/catalogo?q=${encodeURIComponent(q)}` : '#/catalogo';
       };
 
+      const openCart = (e) => document.querySelector('sc-cart-drawer').open(e.currentTarget.id);
+
       const toggleMenu = () => {
         menuOpen = !menuOpen;
         this.update();
@@ -51,10 +53,14 @@
             onclick: toggleMenu,
           }, h('span', { 'aria-hidden': 'true' }, '☰')),
           h('a', { class: 'brand', href: '#/', id: 'nav-home', 'aria-current': current('home') }, h('img', { class: 'brand__logo', src: t('app.logo'), alt: t('app.logoAlt') })),
-          h('p', { class: 'topbar__address' },
+          h('button', { // opens <sc-address-picker> (styleguide 3.16)
+            class: 'topbar__address', type: 'button', id: 'address-toggle', 'aria-haspopup': 'dialog',
+            'aria-label': t('addressPicker.open', { address: state.address }),
+            onclick: () => document.querySelector('sc-address-picker').open(),
+          },
             h('span', { 'aria-hidden': 'true' }, '📍'),
-            h('span', { class: 'visually-hidden' }, `${t('header.addressLabel')}: `),
-            state.data.users.household.address),
+            h('span', { class: 'topbar__address-text' }, state.address),
+            h('span', { class: 'topbar__address-caret', 'aria-hidden': 'true' }, '▾')),
           h('form', { class: 'topbar__search', role: 'search', onsubmit: search },
             this.active !== 'home' && h('button', {
               class: 'btn btn--icon topbar__back', type: 'button', 'aria-label': t('header.back'),
@@ -69,10 +75,10 @@
               h('span', { class: 'topbar__search-submit-text' }, t('header.searchButton')))),
           h('div', { class: 'topbar__actions' },
             h('sc-account'),
-            state.user && h('a', { // the cart exists only for a logged-in user
-              class: 'btn btn--primary topbar__cart', href: '#/carrello', id: 'nav-cart-pill',
-              'aria-current': current('cart'),
+            h('button', { // opens <sc-cart-drawer> (3.17)
+              class: 'btn btn--primary topbar__cart', type: 'button', id: 'nav-cart-pill', 'aria-haspopup': 'dialog',
               'aria-label': t('header.cartLabel', { count, total }),
+              onclick: openCart,
             },
               h('span', { 'aria-hidden': 'true' }, '🛒'),
               h('span', { class: 'topbar__cart-total', 'aria-hidden': 'true' }, total),
@@ -89,12 +95,7 @@
                     h('span', { 'aria-hidden': 'true' }, `${d.image} `), d.name))))),
             h('ul', { class: 'nav' },
               h('li', {}, h('a', { href: '#/lista', id: 'nav-list', 'aria-current': current('list') }, t('nav.list'))),
-              h('li', {}, h('a', { href: '#/catalogo', id: 'nav-catalog', 'aria-current': current('catalog') }, t('nav.catalog'))),
-              state.user && h('li', {}, h('a', { href: '#/carrello', id: 'nav-cart', 'aria-current': current('cart') },
-                t('nav.cart'), ' ',
-                h('span', { class: 'badge' },
-                  h('span', {}, String(count)),
-                  h('span', { class: 'visually-hidden' }, t('nav.cartCount'))))))),
+              h('li', {}, h('a', { href: '#/catalogo', id: 'nav-catalog', 'aria-current': current('catalog') }, t('nav.catalog'))))), // the cart lives in the header pill and the footer, not in the nav
           h('div', { class: 'topbar__infos', role: 'group', 'aria-label': t('header.secondaryLabel') },
             info('📝', state.data.content.header.infoList, '#/lista'),
             info('⚖️', state.data.content.header.infoLoose, '#/catalogo?reparto=frutta-verdura'))

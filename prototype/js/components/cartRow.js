@@ -42,6 +42,11 @@
           h('span', { class: 'row__name' }, product.name),
           h('span', { class: 'row__meta' }, `${product.brand} · ${product.format}`),
           soldOut && h('sc-status-tag', { kind: 'soldout', text: `${t('product.soldOut')} — ${t('cart.excluded')}` }),
+          // 3.20: a sold-out line can be swapped for a similar product, compared side by side
+          soldOut && customElements.get('sc-substitute-picker').optionsFor(product).length > 0 && h('button', {
+            class: 'btn btn--soft row__substitute', type: 'button', id: `substitute-open-${product.id}`, 'aria-haspopup': 'dialog',
+            onclick: () => document.querySelector('sc-substitute-picker').open(product.id, { mode: 'replace' }),
+          }, h('span', { 'aria-hidden': 'true' }, '⇄ '), t('cart.substitute')),
           product.loose && !soldOut && h('span', { class: 'row__note' }, t('cart.looseNote'))
         ),
         h('sc-qty-stepper', {

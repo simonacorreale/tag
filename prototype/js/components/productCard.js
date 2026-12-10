@@ -10,6 +10,8 @@
 
   // pieces chosen on a loose card before adding; survives re-renders
   const pendingPieces = new Map();
+  // photos listed in the catalogue but not in assets yet: shown as the emoji, and not requested again on re-render
+  const missingPhotos = new Set();
 
   customElements.define('sc-product-card', class extends AppElement {
     product = null;
@@ -53,7 +55,20 @@
       });
 
       return [
-        h('div', { class: 'card__image', role: 'img', 'aria-label': product.name }, product.image),
+        product.photo && !missingPhotos.has(product.photo) // real photo when there is one, the emoji otherwise
+          ? h('div', { class: 'card__image card__image--photo' },
+              h('img', {
+                src: product.photo, alt: product.name, loading: 'lazy', decoding: 'async',
+                onerror: (e) => { // file not added yet: swap in the emoji in place
+                  missingPhotos.add(product.photo);
+                  const box = e.target.parentElement;
+                  box.className = 'card__image';
+                  box.setAttribute('role', 'img');
+                  box.setAttribute('aria-label', product.name);
+                  box.replaceChildren(product.image);
+                },
+              }))
+          : h('div', { class: 'card__image', role: 'img', 'aria-label': product.name }, product.image),
         h('div', { class: 'card__body' },
           h('div', { class: 'card__tags' },
             bought && h('sc-status-tag', { kind: 'bought', text: t('product.bought') }),
@@ -69,6 +84,10 @@
               onclick: add,
             }, t('product.add')),
             soldOut && h('p', { class: 'card__reason', id: reasonId }, t('product.soldOutReason')),
+            soldOut && customElements.get('sc-substitute-picker').optionsFor(product).length > 0 && h('button', {
+              class: 'btn btn--soft', type: 'button', id: `alternatives-${key}`, 'aria-haspopup': 'dialog',
+              onclick: () => document.querySelector('sc-substitute-picker').open(product.id, { mode: 'add' }),
+            }, h('span', { 'aria-hidden': 'true' }, '⇄ '), t('product.alternatives')),
             shop && !soldOut && h('p', { class: 'card__availability' }, t('product.available')),
             inCart && !soldOut && h('p', { class: 'card__incart' }, t('product.inCart', { qty: inCart }))
           )
