@@ -26,7 +26,7 @@ html:has(.address-modal[open]) { overflow: hidden; }
 
 /* light green pill: secondary actions of this modal (Condividi, Aggiungi) */
 .address-modal__soft { background: var(--color-ok-bg); border-color: var(--color-ok-bg); color: var(--color-ok-text); font-weight: 700; }
-.address-modal__soft:hover { background: #d2e9d8; border-color: #d2e9d8; }
+.address-modal__soft:hover { background: var(--color-ok-bg-hover); border-color: var(--color-ok-bg-hover); }
 .address-modal__soft:disabled { border-style: dashed; }
 
 .address-modal__tag {

@@ -55,6 +55,19 @@
           "hex": "#E3F2E7"
         }
       },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8235,
+            0.9137,
+            0.8471
+          ],
+          "alpha": 1,
+          "hex": "#D2E9D8"
+        }
+      },
       "200": {
         "$type": "color",
         "$value": {
@@ -439,6 +452,11 @@
         "$type": "color",
         "$value": "{primitive.green.50}",
         "$description": "✓ Disponibile: tag, nav attiva, chip, cerchio modalità"
+      },
+      "ok-bg-hover": {
+        "$type": "color",
+        "$value": "{primitive.green.100}",
+        "$description": "Hover dei pulsanti verde chiaro (Condividi, Aggiungi, Scegli un sostituto)"
       },
       "ok-text": {
         "$type": "color",
