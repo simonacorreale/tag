@@ -2,26 +2,37 @@
 // App entry: reads data, routes between screen components (COM-01), re-renders on state change.
 {
   const { h, t, applyStaticText, focusById } = App.dom;
-  const { state, subscribe, loadData } = App.store;
+  const { subscribe, loadData } = App.store;
 
   const ROUTES = {
     home: { tag: 'sc-home-screen', nav: 'home' },
     lista: { tag: 'sc-list-screen', nav: 'list' },
     catalogo: { tag: 'sc-catalog-screen', nav: 'catalog' },
-    carrello: { tag: 'sc-cart-screen', nav: 'cart', auth: true },
-    riepilogo: { tag: 'sc-summary-screen', nav: 'cart', auth: true },
+    cassa: { tag: 'sc-checkout-screen', nav: 'checkout' },
+    riepilogo: { tag: 'sc-summary-screen', nav: 'checkout' },
   };
 
   const view = document.getElementById('view');
   const topbar = document.querySelector('sc-topbar');
+  const footer = document.querySelector('sc-footer');
+  const cartDrawer = document.querySelector('sc-cart-drawer');
+
+  // the top bar is sticky: its height (it changes with the phone menu and the viewport) feeds --topbar-h for CSS
+  new ResizeObserver(() => document.documentElement.style.setProperty('--topbar-h', `${topbar.offsetHeight}px`)).observe(topbar);
 
   function currentRoute() {
     const [path, query] = location.hash.replace(/^#\/?/, '').split('?');
-    // the cart screens need a logged-in user: otherwise (or after logout) fall back to home
-    const allowed = ROUTES[path] && (!ROUTES[path].auth || state.user);
-    if (ROUTES[path] && !allowed) history.replaceState(null, '', '#/');
-    const name = allowed ? path : 'home';
+    const name = ROUTES[path] ? path : 'home';
     return { name, params: Object.fromEntries(new URLSearchParams(query)) };
+  }
+
+  // the cart is a drawer (3.17), not a screen: old #/carrello links open it over the home
+  function openCartRoute() {
+    if (location.hash.replace(/^#\/?/, '').split('?')[0] !== 'carrello') return false;
+    history.replaceState(null, '', `${location.href.split('#')[0]}#/`);
+    render();
+    cartDrawer.open('nav-cart-pill');
+    return true;
   }
 
   /** focus: 'heading' after navigation, an element id to restore, or null (keep current). */
@@ -32,6 +43,8 @@
     view.replaceChildren(h(tag, { params }));
     topbar.active = nav; // STR-01 / PRE-02
     topbar.update();
+    footer.active = nav;
+    footer.update();
     if (focus === 'heading') document.getElementById('screen-title')?.focus();
     else focusById(keepId);
     document.title = `${t(`nav.${nav}`)} · ${t('app.title')}`;
@@ -48,6 +61,6 @@
   applyStaticText();
   subscribe(() => render());
   document.addEventListener('app:rerender', (e) => render(e.detail?.focusId));
-  window.addEventListener('hashchange', () => render('heading'));
-  render();
+  window.addEventListener('hashchange', () => openCartRoute() || render('heading'));
+  openCartRoute() || render();
 }

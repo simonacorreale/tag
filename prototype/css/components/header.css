@@ -1,7 +1,9 @@
 /* <sc-topbar> — styleguide 4.1 / STR-01 / PRE-02, layout from reference 06:
-   notice strip · brand + address + search + actions · departments menu + nav + shortcuts. */
+   notice strip · brand + address + search + actions · departments menu + nav + shortcuts.
+   Stays at the top while the page scrolls (requested 2026-12-10); main.js publishes its height as --topbar-h. */
 sc-topbar { display: block; }
 .topbar {
+  position: sticky; top: 0; z-index: 30;
   --row-pad: max(var(--space-4), calc((100% - var(--container)) / 2 + var(--space-4))); /* align rows to the container */
   background: var(--color-surface); border-bottom: 1px solid var(--color-border);
 }
@@ -23,7 +25,12 @@ sc-topbar { display: block; }
 .topbar__address {
   display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-size); padding: 0 var(--space-4);
   border-radius: var(--radius-pill); background: var(--color-bg); font-size: var(--font-size-sm); font-weight: 600; white-space: nowrap;
+  font-family: inherit; color: var(--color-text); border: 1px solid transparent; cursor: pointer; /* button: opens the address modal */
+  transition: background-color var(--duration-fast), border-color var(--duration-fast);
 }
+.topbar__address:hover { background: var(--color-surface-alt); border-color: var(--color-border-strong); }
+.topbar__address-text { max-width: 14rem; overflow: hidden; text-overflow: ellipsis; }
+.topbar__address-caret { font-size: 0.75rem; color: var(--color-text-muted); }
 .topbar__search { display: flex; align-items: center; gap: var(--space-2); flex: 1; min-width: 0; }
 .topbar__search-field { position: relative; flex: 1; min-width: 0; }
 .topbar__search input { width: 100%; border-radius: var(--radius-pill); padding-left: 2.5rem; background: var(--color-bg); border-color: var(--color-border-strong); }
@@ -65,13 +72,6 @@ sc-topbar { display: block; }
 .nav a[aria-current="page"] { background: var(--color-ok-bg); color: var(--color-ok-text); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .topbar__cart[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
 
-/* cart count — 2.2 accent, small elements only */
-.badge {
-  display: inline-grid; place-items: center; min-width: 1.5rem; height: 1.5rem; padding: 0 var(--space-1);
-  border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-text);
-  font-size: var(--font-size-sm); font-weight: 700;
-}
-
 .topbar__infos { display: flex; gap: var(--space-5); }
 .topbar__info { display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap-size); color: var(--color-text); text-decoration: none; }
 .topbar__info:hover .topbar__info-value { text-decoration: underline; }
@@ -99,6 +99,7 @@ sc-topbar { display: block; }
   .topbar__cart { padding: 0 var(--space-3); }
   .topbar__cart-total { display: none; } /* total stays in the aria-label */
   .topbar__nav { display: none; }
+  .topbar__nav--open { max-height: calc(100dvh - var(--topbar-h, 0px)); overflow-y: auto; } /* long menu scrolls inside the fixed header */
   .topbar__nav--open { display: flex; flex-direction: column; align-items: stretch; padding-bottom: var(--space-3); }
   .topbar__infos { display: none; }
 }

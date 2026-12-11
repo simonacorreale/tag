@@ -1,6 +1,9 @@
 /* Base, layout and screen-level styles — styleguide-design.md §2.4, §4. Component styles live in css/components/. */
 *, *::before, *::after { box-sizing: border-box; }
 
+/* the top bar is sticky: anchors and focused fields scroll into view below it */
+html { scroll-padding-top: calc(var(--topbar-h, 0px) + var(--space-4)); }
+
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -33,7 +36,7 @@ a { color: var(--color-primary); }
 .container {
   max-width: var(--container);
   margin: 0 auto;
-  padding: var(--space-6) var(--space-4) 9rem;
+  padding: var(--space-6) var(--space-4) calc(var(--space-6) * 2);
 }
 
 /* Screen skeleton — every <sc-…-screen> */
@@ -70,7 +73,7 @@ a { color: var(--color-primary); }
 .grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
 .grid > * { min-width: 0; } /* let cards shrink below their content width, no horizontal scroll */
 
-/* 4.2 <sc-cart-screen> — STR-07 */
+/* department labels above cart rows — <sc-cart-drawer> */
 .dept { display: grid; gap: var(--space-2); }
 .dept__title { font-size: var(--font-size-sm); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-muted); }
 
@@ -79,6 +82,13 @@ a { color: var(--color-primary); }
   max-width: 40rem; margin: 0 auto; padding: var(--space-6) var(--space-5);
   background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow);
 }
+.summary-number { font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+.summary-facts { display: grid; gap: var(--space-3); margin: 0; padding: var(--space-4); background: var(--color-bg); border-radius: var(--radius-md); }
+.summary-fact { display: grid; grid-template-columns: 2rem 1fr; column-gap: var(--space-2); }
+.summary-fact__icon { grid-row: span 2; font-size: var(--font-size-lg); }
+.summary-fact dt { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.summary-fact dd { margin: 0; font-weight: 600; }
+.summary-line { display: flex; justify-content: space-between; }
 .summary-total { display: flex; justify-content: space-between; font-size: var(--font-size-lg); padding: var(--space-3) 0; border-top: 3px double var(--color-text); }
 
 /* 4.3 Responsive: phones */

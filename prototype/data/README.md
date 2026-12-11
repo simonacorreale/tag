@@ -19,7 +19,8 @@ Sono `.js` e non `.json` perché il browser non permette di leggere file JSON ap
 |------|----------|----------|
 | `content.js` | Tutte le etichette, i messaggi e i titoli. I segnaposto `{name}` si riempiono a runtime. | `t('percorso.chiave')` in JS, `data-text="percorso.chiave"` in `index.html` |
 | `catalog.js` | `departments` (reparti) e `products` | catalogo, schede, carrello |
-| `users.js` | `account` (login simulato: nome, email, password di prova) e la famiglia: `address` (indirizzo di consegna), `history` (storico acquisti) e `sampleList` | header (indirizzo), schermata Lista, gruppo "Già comprati" |
+| `users.js` | `account` (login simulato: nome, email, password di prova) e la famiglia: `address` (indirizzo di consegna iniziale), `savedAddresses` (indirizzi salvati nella modale: `label`, `icon`, `street`, `number`, `notes`), `simulatedLocation` (via e civico restituiti da "Condividi la posizione"), `history` (storico acquisti) e `sampleList` | header (indirizzo), schermata Lista, gruppo "Già comprati" |
+| `delivery.js` | Prenotazione della consegna e pagamento simulato: `daysAhead` (giorni prenotabili oltre oggi), `leadMinutes` (preavviso minimo per le fasce di oggi), `holdMinutes` (per quanto la fascia resta riservata), `express` (consegna rapida: minuti, costo, orari), `windows` (fasce con orari, costo, `green`), `full` e `fewLeft` (fasce complete o con ultimi posti: `day` = giorni da oggi, `from` = inizio fascia), `payment` (carte di prova con esito, codice della banca, attese simulate) | schermata Cassa, riepilogo |
 
 ## `catalog.js` → `products[]`
 
@@ -35,7 +36,8 @@ Sono `.js` e non `.json` perché il browser non permette di leggere file JSON ap
 | `loose` | sì/no | Venduto a pezzi con peso stimato |
 | `avgWeightG` | numero | Solo sfusi: peso medio di un pezzo in grammi |
 | `soldOut` | sì/no | Esaurito nel punto di preparazione: non si può aggiungere |
-| `image` | testo | Emoji usata come immagine del prodotto |
+| `image` | testo | Emoji usata come immagine del prodotto quando manca la foto, e nelle miniature (carrello, riepilogo) |
+| `photo` | testo, facoltativo | Percorso della foto nella scheda prodotto, es. `assets/brand/catalogo/arancia.png` (4:3). Se il file non c'è ancora, la scheda mostra l'emoji. I prompt per generare le foto mancanti sono in `assets/brand/catalogo/PROMPT.md` |
 
 ## `users.js` → `household`
 

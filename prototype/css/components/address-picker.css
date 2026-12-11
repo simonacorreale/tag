@@ -1,0 +1,84 @@
+/* <sc-address-picker> — styleguide 3.16: delivery address modal (native <dialog>), opened from the header chip.
+   Big bold title + round close · recommended "share location" row · saved addresses with edit · sticky add button. */
+.address-modal {
+  display: none; /* flex only while open: a closed <dialog> must stay hidden */
+  width: min(34rem, calc(100vw - 2 * var(--space-4))); max-height: min(46rem, calc(100dvh - 2 * var(--space-6)));
+  padding: 0; border: none; border-radius: var(--radius-lg); box-shadow: 0 12px 40px rgb(31 42 31 / 0.25);
+  background: var(--color-surface); color: var(--color-text); overflow: hidden;
+}
+.address-modal[open] { display: flex; flex-direction: column; }
+.address-modal::backdrop { background: rgb(31 42 31 / 0.45); }
+/* the page under the modal does not scroll; scrolling inside the modal does not pass through to it */
+html:has(.address-modal[open]) { overflow: hidden; }
+
+.address-modal__head { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-6) var(--space-6) var(--space-4); }
+.address-modal__head h2 { flex: 1; font-size: var(--font-size-xl); font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
+.address-modal__round {
+  flex: none; border-radius: var(--radius-pill); background: var(--color-bg); color: var(--color-text);
+}
+.address-modal__round:hover { background: var(--color-surface-alt); }
+
+.address-modal__scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; align-content: start; gap: var(--space-4); padding: 0 var(--space-6) var(--space-6); }
+
+/* sticky footer: the list scrolls under it, a soft rule marks the edge */
+.address-modal__foot { padding: var(--space-4) var(--space-6) var(--space-6); border-top: 1px solid var(--color-border); box-shadow: 0 -6px 12px -10px rgb(31 42 31 / 0.25); }
+.address-modal__add { width: 100%; min-height: var(--cta-height); font-size: var(--font-size-lg); }
+
+/* light green pill: secondary actions of this modal (Condividi, Aggiungi) */
+.address-modal__soft { background: var(--color-ok-bg); border-color: var(--color-ok-bg); color: var(--color-ok-text); font-weight: 700; }
+.address-modal__soft:hover { background: #d2e9d8; border-color: #d2e9d8; }
+.address-modal__soft:disabled { border-style: dashed; }
+
+.address-modal__tag {
+  justify-self: start; padding: 0.125rem var(--space-2); border-radius: var(--radius-sm);
+  background: var(--color-ok-bg); color: var(--color-ok-text); font-size: var(--font-size-sm); font-weight: 700;
+}
+
+/* rows: icon · text · action, separated by a hairline */
+.address-modal__list { display: grid; }
+.address-row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border); }
+.address-modal__list .address-row:last-child { border-bottom: none; }
+.address-row__choose {
+  display: flex; align-items: center; gap: var(--space-4); flex: 1; min-width: 0; min-height: var(--tap-size);
+  padding: var(--space-1); margin: calc(-1 * var(--space-1)); border: none; border-radius: var(--radius-sm);
+  background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
+}
+.address-row__choose:hover .address-row__title { text-decoration: underline; text-underline-offset: 3px; }
+.address-row__icon { flex: none; display: inline-grid; place-items: center; width: 2.25rem; font-size: var(--font-size-lg); }
+.address-row__icon--location {
+  height: 2.25rem; border-radius: var(--radius-pill); background: var(--color-ok-bg); color: var(--color-ok-text);
+  font-size: var(--font-size-md); transform: rotate(-45deg);
+}
+.address-row__text { display: grid; gap: var(--space-1); flex: 1; min-width: 0; }
+.address-row__title { font-size: var(--font-size-lg); line-height: 1.3; overflow-wrap: anywhere; }
+.address-row__title--strong { font-weight: 700; }
+.address-row__detail { color: var(--color-text-muted); line-height: 1.35; }
+.address-row__detail--dark { color: var(--color-text); }
+/* the address in use: written mark + aria-current, not colour alone (PRE-05) */
+.address-row__current { font-size: var(--font-size-sm); font-weight: 700; color: var(--color-ok-text); }
+
+.address-modal__search { position: relative; }
+.address-modal__search input { width: 100%; border-radius: var(--radius-pill); padding-left: 2.5rem; background: var(--color-bg); }
+.address-modal__search-icon { position: absolute; left: var(--space-4); top: 50%; transform: translateY(-50%); font-size: var(--font-size-lg); color: var(--color-text-muted); pointer-events: none; }
+.address-modal__empty { padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); background: var(--color-todo-bg); color: var(--color-todo-text); }
+
+.address-modal__form { display: grid; gap: var(--space-4); }
+.address-modal__form input { width: 100%; }
+.address-modal__form .btn--primary { width: 100%; min-height: var(--cta-height); }
+
+/* 4.3 phones: bottom sheet */
+@media (max-width: 37.5rem) {
+  .address-modal {
+    width: 100vw; max-width: none; max-height: 92dvh; margin: auto 0 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+  .address-modal__head { padding: var(--space-5) var(--space-4) var(--space-3); }
+  .address-modal__scroll { padding: 0 var(--space-4) var(--space-5); }
+  .address-modal__foot { padding: var(--space-3) var(--space-4) var(--space-5); }
+  .address-row__title { font-size: var(--font-size-md); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .address-modal[open] { animation: address-modal-in var(--duration-toast) ease-out; }
+  @keyframes address-modal-in { from { opacity: 0; transform: translateY(0.75rem); } }
+}

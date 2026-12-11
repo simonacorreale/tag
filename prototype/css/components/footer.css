@@ -1,0 +1,52 @@
+/* <sc-footer> — styleguide 4.4: dark-cream band (like the home bands) + green strip (like the header notice). */
+sc-footer { display: block; }
+.footer {
+  --row-pad: max(var(--space-4), calc((100% - var(--container)) / 2 + var(--space-4))); /* align rows to the container */
+  background: var(--color-surface-alt); border-top: 1px solid var(--color-border);
+}
+
+.footer__main {
+  display: grid; gap: var(--space-6);
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  padding: calc(var(--space-6) * 1.5) var(--row-pad);
+}
+.footer__brand { display: grid; gap: var(--space-3); align-content: start; justify-items: start; }
+.footer .brand { grid-area: auto; } /* the header's phone layout places .brand in a named area */
+.footer__tagline { color: var(--color-text-muted); max-width: 22rem; }
+
+.footer__title { font-size: var(--font-size-md); margin-bottom: var(--space-2); }
+.footer__list { display: grid; }
+.footer__list a {
+  display: inline-flex; align-items: center; min-height: var(--tap-size);
+  color: var(--color-text); text-decoration: none;
+}
+.footer__link-button { /* "Carrello" opens the drawer: a button that looks like the other links */
+  display: inline-flex; align-items: center; min-height: var(--tap-size); padding: 0;
+  font: inherit; color: var(--color-text); background: none; border: none; cursor: pointer;
+}
+.footer__list a:hover, .footer__link-button:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* PRE-02: current page marked by weight + underline, not colour alone */
+.footer__list a[aria-current="page"] { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.footer__list--text { gap: var(--space-2); font-size: var(--font-size-sm); color: var(--color-text-muted); }
+
+.footer__bottom {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5);
+  padding: var(--space-3) var(--row-pad);
+  font-size: var(--font-size-sm); color: var(--color-primary-text); background: var(--color-primary);
+}
+.footer__top { margin-left: auto; color: var(--color-primary-text); }
+.footer__top:hover { color: var(--color-primary-text); }
+.footer__bottom :focus-visible { outline-color: var(--color-surface); }
+
+@media (max-width: 64rem) {
+  .footer__main { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer__brand { grid-column: 1 / -1; }
+}
+
+/* 4.3 phones: one column, links stay 44px tall */
+@media (max-width: 37.5rem) {
+  .footer__main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); padding-block: var(--space-6); }
+  .footer__main > .footer__col:last-child { grid-column: 1 / -1; }
+  .footer__bottom { flex-direction: column; align-items: flex-start; }
+  .footer__top { margin-left: calc(-1 * var(--space-2)); }
+}

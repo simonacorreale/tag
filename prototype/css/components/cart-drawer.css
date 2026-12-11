@@ -1,0 +1,50 @@
+/* <sc-cart-drawer> — styleguide 3.17: the cart as a side drawer (native <dialog>) from the right edge, full height. */
+.cart-drawer {
+  display: none; /* flex only while open: a closed <dialog> must stay hidden */
+  position: fixed; inset: 0 0 0 auto; margin: 0;
+  width: min(30rem, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh;
+  padding: 0; border: none; border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  background: var(--color-bg); color: var(--color-text); box-shadow: -12px 0 40px rgb(31 42 31 / 0.25);
+  overflow: hidden;
+}
+.cart-drawer[open] { display: flex; flex-direction: column; }
+.cart-drawer::backdrop { background: rgb(31 42 31 / 0.45); }
+/* the page under the drawer does not scroll */
+html:has(.cart-drawer[open]) { overflow: hidden; }
+
+.cart-drawer__head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3);
+  padding: var(--space-5) var(--space-5) var(--space-4); background: var(--color-surface); border-bottom: 1px solid var(--color-border);
+}
+.cart-drawer__head h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--font-size-xl); line-height: 1.2; }
+.cart-drawer__count { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.cart-drawer__close { flex: none; border-radius: var(--radius-pill); background: var(--color-bg); color: var(--color-text); }
+.cart-drawer__close:hover { background: var(--color-surface-alt); }
+
+.cart-drawer__scroll {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  display: grid; align-content: start; gap: var(--space-4); padding: var(--space-5);
+}
+.cart-drawer .lead { font-size: var(--font-size-sm); }
+.cart-drawer .testtool { margin-top: 0; }
+
+/* the total bar sits at the bottom of the drawer instead of the page */
+.cart-drawer .totalbar { position: static; padding: var(--space-4) var(--space-5); border-radius: 0; }
+.cart-drawer .totalbar__action, .cart-drawer .totalbar .btn--primary { width: 100%; justify-items: stretch; }
+
+/* toasts ("Annulla") move inside the drawer while it is open, above the total bar */
+.cart-drawer .toast-region { position: absolute; bottom: 8.5rem; width: calc(100% - 2 * var(--space-5)); }
+
+/* 4.3 phones: full width, no rounded edge */
+@media (max-width: 37.5rem) {
+  .cart-drawer { width: 100vw; border-radius: 0; }
+  .cart-drawer__head, .cart-drawer__scroll { padding-inline: var(--space-4); }
+  .cart-drawer .totalbar { padding-inline: var(--space-4); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cart-drawer[open] { animation: cart-drawer-in 220ms ease-out; }
+  .cart-drawer[open]::backdrop { animation: cart-drawer-fade 220ms ease-out; }
+  @keyframes cart-drawer-in { from { transform: translateX(100%); } }
+  @keyframes cart-drawer-fade { from { opacity: 0; } }
+}
