@@ -1,8 +1,0 @@
-/* <sc-test-tool> — styleguide 3.9 / STR-10 / PRE-12: visibly not part of the product. */
-.testtool {
-  display: grid; gap: var(--space-2); justify-items: start;
-  padding: var(--space-4); margin-top: var(--space-4);
-  background: var(--color-test-bg); border: 2px solid var(--color-test-border); border-radius: var(--radius-md);
-}
-.testtool__label { font-size: var(--font-size-sm); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-todo-text); }
-.testtool__desc { font-size: var(--font-size-sm); }

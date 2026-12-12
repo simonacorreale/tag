@@ -9,7 +9,7 @@ The visual language of the prototype. Token values live in `css/variables.css`; 
 ### 1.1 Scope
 
 - Covers the visual layer of the prototype: foundations, components, layout and content.
-- The specification rules PRE-01…PRE-12 remain binding. This guide decides how they look, it does not replace them.
+- The specification rules PRE-01…PRE-11 remain binding. This guide decides how they look, it does not replace them.
 - Visible UI text stays in Italian, because it comes from `data/`. Italian labels are quoted as they appear on screen.
 
 ### 1.2 Sources and priority
@@ -22,7 +22,7 @@ The visual language of the prototype. Token values live in `css/variables.css`; 
 
 | Reference | Note says | Applied as |
 |---|---|---|
-| 01 | Like the orderly, classic, "organic/material" look; avoid its icons and its crowded composition; use for presentational images | Hero flat-lay with soft shadows (3.10), wide spacing between home sections, no decorative icons |
+| 01 | Like the orderly, classic, "organic/material" look; avoid its icons and its crowded composition; use for presentational images | Hero basket seen from above, soft shadows (3.10), wide spacing between home sections, no decorative icons |
 | 02 | Cards are interesting; nothing else | Product card (3.2) |
 | 03 | Like the "All / Burgers / Pizza" selectors; the rest is too heavy | Department selector (3.11) |
 
@@ -73,7 +73,7 @@ The visual language of the prototype. Token values live in `css/variables.css`; 
 | `--color-primary` | `#1f4d2e` forest green | Primary button, links, brand | white 9.7:1 |
 | `--color-primary-hover` | `#173b23` | Primary hover and pressed | white 12.5:1 |
 | `--color-accent` | `#b8432f` tomato | Cart count, "da scegliere" counter | white 5.4:1 |
-| `--color-highlight` | `#e8a83e` ochre | "circa" estimate badge | text `#2b1d0e` 7.9:1 |
+| `--color-highlight` | `#e8a83e` ochre | "circa" estimate badge, hero band | text `#2b1d0e` 7.9:1 |
 | `--color-focus` | `#1a56c4` blue | Focus ring | — |
 | `--color-toast-link` | `#b8f0c8` light green | "Annulla" link inside the dark toast | 11.6:1 on text |
 
@@ -88,7 +88,6 @@ The visual language of the prototype. Token values live in `css/variables.css`; 
 | "Già comprato" | `#e6eefb` | `#1d4a8f` | ✓ |
 | "Esaurito" | `#fbe6e4` | `#9b2318` | ⊘ and strikethrough |
 | "Da scegliere" | `#fff3d6` | `#7a4b00` | ? |
-| Test tool | `#fffbea` | — | dashed `#b98a00` border, "PROVA" label |
 
 ### 2.4 Typography
 
@@ -216,16 +215,18 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 | Notice | Warnings and information | State background with a leading symbol |
 | Empty state | Empty list, no results, empty cart | Centred card, one sentence, one action |
 
-### 3.9 Test tool
+### 3.9 Sell-out during the shopping
 
-- **Use:** "Simula esaurimento" and other simulations (PRE-12).
-- **Look:** pale yellow box, dashed border, "PROVA" label.
-- **States:** none. It must never look like part of the product.
+- **Use:** a product in the cart sells out on its own after a few interactions (COM-10, requested 2026-12-12; it replaces the test command). Settings in `data/scenario.js`.
+- **Look:** no element of its own: the cart row turns "Esaurito" (3.6), the notice and "Scegli un sostituto" appear, and a toast says what happened.
+- **States:** outside the cart drawer the toast has "Vedi carrello" · once per order · never while the person is typing, in another dialog, on the login page or in the checkout.
 
 ### 3.10 Hero
 
 - **Use:** opening of the home; the current slide title is the screen `h1`.
-- **Look:** full-width dark-cream band, product images scattered like a flat-lay (soft shadow, slight rotations, middle kept clear); centred eyebrow, serif `h1` up to 3.5rem, one uppercase primary action; pager below. On phones the message sits on a white panel.
+- **Look:** (requested 2026-12-12, from reference 04, without its offer labels) full-width ochre band (`--color-highlight`) with a horizontal forest-green basket full of Azzicco products in the centre. Over the basket, centred: eyebrow, serif `h1` up to 3.5rem and one uppercase ochre action, all on a dark green veil that fades before the rim. Pager below. The basket is the same on every slide.
+- **Height:** half of the screen, 21–30rem (44% and 19–24rem on phones), so the departments below always show. On phones the basket is cropped at the sides.
+- **Image:** `assets/brand/hero/cestino.webp`, transparent, so the band colour is set in CSS. Built from the catalogue photos; every package carries the logo, apple and orange have a sticker with the brand mark.
 - **States:** three slides from `data/content.js`, changed only by the user (no autoplay) · current dot wide and dark.
 
 ### 3.11 Department selector
@@ -246,12 +247,12 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 - **Look:** full-width dark-cream band, centred `h2`; 6rem pastel circles (state background colours) with an image, title, one muted line.
 - **States:** hover enlarges the circle and underlines the title.
 
-### 3.14 Account
+### 3.14 Account and login page
 
-- **Use:** login funnel and account menu in the header (requested 2026-11-23). Simulated: the test account lives in `data/users.js`.
-- **Look:** logged out — green "Accedi" pill opening a panel under it: step label "Passo 1 di 2", one question as `h2`, one field, full-width primary button; step 2 shows the email with "Cambia email". The test credentials sit in a dashed yellow box (PRE-12). Logged in — outline pill with an initial avatar and "Ciao, Nome", opening name, email and "Esci".
-- **States:** field errors written under the field and announced (empty, invalid, unknown email, wrong password) · loading: button disabled, "Accesso in corso…" · Esc or × closes the panel · after login the panel closes and a toast confirms.
-- **Phones:** the logged-in pill shows only the avatar (the name stays in its accessible label); the panel opens under the button across the full header width, with 16px side margins.
+- **Use:** log in or sign up on one page, `#/accedi` (requested 2026-12-12; it replaces the two-step panel). Accounts live in memory; the ready one is in `data/users.js`.
+- **Look:** header, logged out — green "Accedi" pill, a link to the page. Page — centred white sheet, max 30rem: serif `h1`, one sentence, two tabs "Accedi" / "Crea un account" (`#/accedi?modo=registrazione`), one form, full-width primary button. Header, logged in — outline pill with an initial avatar and "Ciao, Nome", opening name, email and "Esci".
+- **States:** errors written under each field and announced, focus on the first one · loading: button disabled, "Accesso in corso…" · after login the person goes back to the page they came from and a toast confirms · what was typed is kept when switching tab.
+- **Phones:** the logged-in pill shows only the avatar (the name stays in its accessible label); its panel opens under the button across the full header width, with 16px side margins.
 
 ### 3.15 Pager
 
@@ -274,7 +275,7 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 ### 3.17 Cart drawer
 
 - **Use:** the cart (STR-07 / COM-09), opened from the header pill, the "Carrello" nav item and the footer, on every screen, logged in or not (requested 2026-12-10).
-- **Look:** native modal `<dialog>` sliding in from the right, full height, 30rem wide, rounded on the left edge, cream background, dark backdrop. White header: serif `h2` "Il tuo carrello" + count + round grey ✕. Scrolling body: guiding sentence · sold-out notice · department labels with cart rows (3.6) · test tool (3.9). Total bar (3.7) fixed at the bottom of the drawer with a full-width CTA.
+- **Look:** native modal `<dialog>` sliding in from the right, full height, 30rem wide, rounded on the left edge, cream background, dark backdrop. White header: serif `h2` "Il tuo carrello" + count + round grey ✕. Scrolling body: guiding sentence · sold-out notice · department labels with cart rows (3.6). Total bar (3.7) fixed at the bottom of the drawer with a full-width CTA.
 - **States:** empty cart → empty state "Vai alla lista" · rows update live, scroll and focus kept · removing a row shows the toast with "Annulla" inside the drawer · "Prenota la consegna" closes it and opens the checkout (3.18) · Esc, ✕ or a click on the backdrop closes it and focus returns to the button that opened it · the page under it does not scroll.
 - **Phones:** full screen, no rounded edge.
 
@@ -284,11 +285,11 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 - **Look:** address row with "Cambia" (opens 3.16) · "Il prima possibile" card (⚡, minutes, fee) · day tabs (Oggi, Domani, then short weekday; date; cheapest fee or "Completo" struck through) · grid of slot buttons: time, fee, a tag ("🌿 Fascia verde", "⏳ Ultimi posti").
 - **States:** selected = green fill, 2px green border and ✓ · full or too close to now = dashed grey with "Completa" / "Non più prenotabile" (PRE-06) · express disabled outside its hours with the reason written · a day with no free slot shows a yellow message · after choosing, a green box confirms the slot and until when it is held (`holdMinutes`) · "Continua al pagamento" disabled with its reason until a slot is chosen.
 
-### 3.19 Payment (simulated)
+### 3.19 Payment
 
 - **Use:** step 2 of the checkout. Nothing is charged and nothing leaves the page; card fields have `autocomplete="off"` so the browser never stores them.
-- **Look:** delivery recap with "Cambia" · two method cards with a radio (card, pay on delivery); the chosen one is green with a 2px border · card form in a white box: number (grouped by 4, brand shown on the right), expiry MM/AA, CVC, holder · yellow dashed "Pagamento simulato" box with the test cards and the bank code (PRE-12) · full-width "🔒 Paga 12,94 €" (or "Conferma l'ordine" on delivery).
-- **Flow:** validation (Luhn check, expiry, CVC, name) → "Pagamento in corso…" → card declined (test card) → red message and back to the form · accepted → "Conferma con la tua banca": 6-digit code → "Verifica in corso…" → summary. Wrong code: error under the field. A slot no longer held sends the customer back to step 1.
+- **Look:** delivery recap with "Cambia" · two method cards with a radio (card, pay on delivery); the chosen one is green with a 2px border · card form in a white box: number (grouped by 4, brand shown on the right), expiry MM/AA, CVC, holder · full-width "🔒 Paga 12,94 €" (or "Conferma l'ordine" on delivery).
+- **Flow:** validation (Luhn check, expiry, CVC, name) → "Pagamento in corso…" → card declined (test card) → red message and back to the form · accepted → summary. A slot no longer held sends the customer back to step 1.
 
 ### 3.20 Substitute picker
 
@@ -316,6 +317,7 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 |---|---|
 | Home | Same sequence as reference 06: hero slider (full width) · "Fai la spesa per reparto" showcase · "Fai la spesa a modo tuo" band (full width) · "Già comprati" shelf · one shelf per department. Sections spaced 3rem apart |
 | "Lista" | Single column, max 32rem: serif `h1` · guiding sentence · text area · primary button · result rows with status |
+| "Accedi" | Centred white sheet, see 3.14 |
 | "Catalogo" | Large pill search · department selector · criteria panel · criteria chips · bold result count · groups with `h2` and a card grid |
 | "Carrello" | Not a screen: side drawer, see 3.17 |
 | "Cassa" | Stepper "Consegna — Pagamento — Fatto" · two columns: step content (3.18 or 3.19) and a sticky white "Il tuo ordine" card (thumbnails, Spesa, Consegna, Totale stimato with a double rule, "Modifica" opens the cart drawer). Tablets and phones: one column, the order card first |

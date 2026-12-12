@@ -84,20 +84,6 @@
 .card-number input { padding-right: 9rem; letter-spacing: 0.04em; }
 .card-number__brand { position: absolute; right: var(--space-3); top: 50%; transform: translateY(-50%); font-size: var(--font-size-sm); font-weight: 700; color: var(--color-text-muted); }
 
-/* PRE-12: the simulation is visibly not part of the product */
-.checkout__test {
-  display: grid; gap: var(--space-1); padding: var(--space-3) var(--space-4); font-size: var(--font-size-sm);
-  background: var(--color-test-bg); border: 1px dashed var(--color-test-border); border-radius: var(--radius-sm);
-}
-.checkout__test-title { font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-todo-text); }
-.checkout__test ul { display: grid; gap: 0.125rem; padding-left: var(--space-4); list-style: disc; }
-.checkout__test code { font-family: ui-monospace, Menlo, monospace; font-weight: 700; }
-
-.checkout__otp { justify-items: start; padding: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
-.checkout__otp .field, .checkout__otp input { width: min(100%, 16rem); }
-.checkout__otp input { font-size: var(--font-size-lg); letter-spacing: 0.3em; text-align: center; }
-.checkout__otp-icon { font-size: 2rem; }
-
 /* order recap: sticky beside the steps */
 .checkout__aside {
   position: sticky; top: calc(var(--topbar-h, 0px) + var(--space-4)); /* below the sticky top bar */ display: grid; gap: var(--space-3); padding: var(--space-5);

@@ -6,6 +6,7 @@ File sorgente del marchio. Ogni immagine di questa cartella diventa anche un com
 |---|---|
 | `logo_esteso.svg` | Logo per esteso originale, su fondo verde scuro |
 | `logo_esteso_header.svg` | Versione per l'header: senza fondo, verde su chiaro, margini ritagliati (`data/content.js` → `app.logo`) |
+| `hero/cestino.webp` | Cestino della hero, fondo trasparente (`data/content.js` → `home.heroImage`) |
 | `favicon.svg` | Icona quadrata, sorgente della favicon |
 
 L'icona sorgente è `favicon.svg`. I formati derivati stanno in `favicon/`:

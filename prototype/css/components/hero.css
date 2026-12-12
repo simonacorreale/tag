@@ -1,31 +1,37 @@
-/* <sc-hero> — styleguide 3.10, layout from reference 06: full-width flat-lay, centred message, pager below. */
+/* <sc-hero> — styleguide 3.10: basket in the centre, title and action over it on a dark green veil; pager below. */
 sc-hero { display: block; }
 .hero__stage {
-  position: relative; display: grid; place-items: center;
-  min-height: 26rem; padding: var(--space-6) var(--space-4);
-  background: var(--color-surface-alt); overflow: hidden;
+  --hero-height: clamp(21rem, 50svh, 30rem); /* never the whole screen: the departments below must show */
+  position: relative; display: grid; place-items: center; height: var(--hero-height);
+  background: var(--color-highlight); overflow: hidden;
 }
-.hero__art {
-  position: absolute; inset: 0;
-  display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(3, 1fr); place-items: center;
-  font-size: 4rem;
+/* sized on the height of the band; the offset balances the transparent margin left for the shadow */
+.hero__image { position: absolute; top: 50%; left: 50%; height: calc(var(--hero-height) * 1.16); width: auto; max-width: none; transform: translate(-50%, -46.5%); }
+
+.hero__content {
+  position: relative; display: grid; justify-items: center; gap: var(--space-4);
+  width: min(40rem, 100%); padding: var(--space-6) var(--space-5);
+  color: var(--color-primary-text); text-align: center; text-shadow: 0 1px 12px rgb(9 26 16 / 0.7);
 }
-/* scattered like objects on a table (reference 01 note: "organic"): soft shadow, slight rotations */
-.hero__item { filter: drop-shadow(0 8px 6px rgb(31 42 31 / 0.2)); transform: rotate(8deg); }
-.hero__item:nth-child(3n) { transform: rotate(-14deg) scale(1.15); }
-.hero__item:nth-child(4n) { transform: rotate(20deg) scale(0.9); }
-/* keep the middle of the second row clear for the message */
-.hero__item:nth-child(n+9):nth-child(-n+13) { visibility: hidden; }
+/* veil: dark behind the words, fading out before the rim so the products stay visible around it */
+.hero__content::before {
+  content: ""; position: absolute; top: 50%; left: 50%; z-index: -1; transform: translate(-50%, -50%);
+  width: calc(var(--hero-height) * 1.56); height: calc(var(--hero-height) * 0.84); /* the inside of the basket */
+  background: radial-gradient(closest-side, rgb(9 26 16 / 0.9) 0%, rgb(9 26 16 / 0.84) 50%, rgb(9 26 16 / 0.45) 78%, rgb(9 26 16 / 0) 100%);
+}
+.hero__content { isolation: isolate; }
+.hero__text { display: grid; gap: var(--space-1); }
+.hero__eyebrow { font-weight: 600; }
+.hero h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.1; text-wrap: balance; }
+/* ochre: the green primary would disappear on the veil */
+.hero__action {
+  min-height: var(--cta-height); padding-inline: var(--space-6); text-transform: uppercase; letter-spacing: 0.04em; text-shadow: none;
+  background: var(--color-highlight); border-color: var(--color-highlight); color: var(--color-highlight-text); box-shadow: 0 4px 16px rgb(9 26 16 / 0.5);
+}
+.hero__action:hover { background: var(--color-surface); border-color: var(--color-surface); }
+.hero__action:focus-visible { outline-color: var(--color-primary-text); } /* the blue ring is too dark on the veil */
 
-.hero__content { position: relative; display: grid; gap: var(--space-3); justify-items: center; max-width: 36rem; text-align: center; }
-.hero__eyebrow { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-muted); }
-.hero h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); }
-.hero__action { margin-top: var(--space-2); min-height: var(--cta-height); padding-inline: var(--space-6); text-transform: uppercase; letter-spacing: 0.04em; }
-
-/* 4.3 phones: products as a frame, message on a panel */
+/* 4.3 phones: the basket is cropped at the sides, the words take two lines */
 @media (max-width: 37.5rem) {
-  .hero__stage { min-height: 28rem; }
-  .hero__art { grid-template-columns: repeat(4, 1fr); grid-template-rows: none; grid-auto-rows: 1fr; font-size: 2.75rem; }
-  .hero__item:nth-child(n+9):nth-child(-n+13) { visibility: visible; }
-  .hero__content { padding: var(--space-5) var(--space-4); background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+  .hero__stage { --hero-height: clamp(19rem, 44svh, 24rem); }
 }

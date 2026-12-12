@@ -136,6 +136,13 @@
             ],
           },
           {
+            title: c.auth.login.title, route: '#/accedi',
+            desc: 'Dal pulsante “Accedi” dell’header o dalla Lista: accesso e registrazione nella stessa pagina. Poi si torna alla pagina di partenza.',
+            children: [
+              { title: c.auth.register.title, route: '#/accedi?modo=registrazione', desc: 'Nome, email e password.' },
+            ],
+          },
+          {
             title: `Carrello — ${c.cart.title}`, route: '#/carrello',
             desc: `Righe, quantità e totale sempre visibile. “${c.cart.confirm}” porta al riepilogo.`,
             children: [
@@ -150,7 +157,7 @@
 
       const globals = [
         { title: 'Header', desc: 'In ogni pagina: avviso, nome (→ Home), indirizzo, ricerca (→ Catalogo con ?q=), account, carrello, menu Reparti, navigazione Lista · Catalogo · Carrello. Sul telefono la navigazione si apre dal pulsante ☰.' },
-        { title: 'Account', desc: 'Pannello sotto “Accedi” nell’header: email → password. Serve per la Lista; uscire svuota carrello e lista.' },
+        { title: 'Account', desc: '“Accedi” nell’header porta alla pagina di accesso; dopo l’accesso diventa il menu con “Esci”. Serve per la Lista; uscire svuota carrello e lista.' },
         { title: 'Footer', desc: 'In ogni pagina: Fai la spesa (Lista, Catalogo, Carrello), Reparti, Consegna, nota del prototipo e “Torna su”.' },
         { title: 'Messaggi', desc: 'Toast di conferma con “Annulla” e annunci per lo screen reader: non sono pagine.' },
       ];
