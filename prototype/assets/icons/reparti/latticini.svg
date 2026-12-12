@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" fill="none" stroke="#1a1410" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <title>Latticini, formaggi e uova: spicchio di formaggio e uovo</title>
+  <g id="formaggio">
+    <path d="M6 47L54 17C73 18 88 30 89 47Z" fill="#f4c430"/>
+    <path d="M6 47H89V77H6Z" fill="#f4c430"/>
+    <path d="M89 47V77H81V47Z" fill="#d4301f"/>
+    <path d="M26 41C29 37 37 37 39 40C37 44 29 44 26 41ZM53 33C56 29 64 29 66 32C64 36 56 36 53 33Z" fill="#d9921e" stroke-width="2.4"/>
+    <circle cx="21" cy="60" r="6" fill="#d9921e" stroke-width="2.4"/>
+    <circle cx="41" cy="67" r="4.5" fill="#d9921e" stroke-width="2.4"/>
+    <circle cx="43" cy="54" r="3" fill="#d9921e" stroke-width="2.2"/>
+    <path d="M6 70C10 70 12 73 11 77H6Z" fill="#d9921e" stroke-width="2.2"/>
+  </g>
+  <g id="tratteggio" stroke-width="1.7">
+    <path d="M50 24L56 21M46 28L60 22M84 52L84 56M84 60L84 64M84 68L84 72M28 74L36 74M14 50.5L24 50.5M30 50.5L36 50.5"/>
+  </g>
+  <g id="uovo">
+    <path d="M66 51C76 51 83 65 83 75C83 85 76 91 66 91C56 91 49 85 49 75C49 65 56 51 66 51Z" fill="#fff6dd"/>
+    <path d="M76 70C78 78 74 84 68 86M72 69C73 75 71 80 66 82" stroke-width="1.7"/>
+  </g>
+</svg>

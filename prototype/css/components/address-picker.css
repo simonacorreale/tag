@@ -59,7 +59,7 @@ html:has(.address-modal[open]) { overflow: hidden; }
 
 .address-modal__search { position: relative; }
 .address-modal__search input { width: 100%; border-radius: var(--radius-pill); padding-left: 2.5rem; background: var(--color-bg); }
-.address-modal__search-icon { position: absolute; left: var(--space-4); top: 50%; transform: translateY(-50%); font-size: var(--font-size-lg); color: var(--color-text-muted); pointer-events: none; }
+.address-modal__search-icon { position: absolute; left: var(--space-4); top: 50%; transform: translateY(-50%); display: grid; pointer-events: none; }
 .address-modal__empty { padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); background: var(--color-todo-bg); color: var(--color-todo-text); }
 
 .address-modal__form { display: grid; gap: var(--space-4); }

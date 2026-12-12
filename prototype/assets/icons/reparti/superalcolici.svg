@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" fill="none" stroke="#1a1410" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <title>Superalcolici e ghiaccio: ampolla e cubetti</title>
+  <g id="tappo">
+    <circle cx="39" cy="9" r="6.5" fill="#d4301f"/>
+    <path d="M32 16H46V24H32Z" fill="#f4c430"/>
+  </g>
+  <g id="ampolla">
+    <path d="M33 24H45V35C57 39 67 48 67 62C67 78 56 90 39 90C22 90 11 78 11 62C11 48 21 39 33 35Z" fill="#d9921e"/>
+    <path d="M16 51C20 44 27 40 35 38V30M60 52C57 47 53 43 49 41" stroke-width="1.7"/>
+  </g>
+  <g id="etichetta">
+    <circle cx="39" cy="63" r="18.5" fill="#fff6dd"/>
+    <circle cx="39" cy="63" r="14.5" fill="#1f7a43" stroke-width="2"/>
+    <path d="M39 51L40.9 58.4L47.5 54.5L43.6 61.1L51 63L43.6 64.9L47.5 71.5L40.9 67.6L39 75L37.1 67.6L30.5 71.5L34.4 64.9L27 63L34.4 61.1L30.5 54.5L37.1 58.4Z" fill="#f4c430" stroke-width="1.8"/>
+    <circle cx="39" cy="63" r="2.6" fill="#d4301f" stroke-width="1.5"/>
+  </g>
+  <g id="ghiaccio">
+    <path d="M54 70L70 62L87 69V84L71 93L54 86Z" fill="#8ec3ea"/>
+    <path d="M54 70L71 77L87 69M71 77V93"/>
+    <path d="M58 71L70 65.5L80 69.5L71 73.5Z" fill="#fff6dd" stroke="none"/>
+    <path d="M58 76V83M62 78V85M66 80V87" stroke-width="1.7"/>
+    <path d="M66 47L77 41L89 46V56L77 62L66 57Z" fill="#8ec3ea"/>
+    <path d="M66 47L77 52L89 46M77 52V62"/>
+    <path d="M70 51V56M73 53V58" stroke-width="1.7"/>
+  </g>
+</svg>

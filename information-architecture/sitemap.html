@@ -116,9 +116,8 @@
           `Hero: ${c.home.slides.map((s) => s.title).join(' · ')}`,
           `Azioni della hero: ${c.home.heroActions.primary.label} · ${c.home.heroActions.secondary.label}`,
           c.home.departmentsTitle,
-          c.home.modesTitle,
           c.home.boughtTitle,
-          'Uno scaffale per ogni reparto',
+          `Scaffali: ${departments.filter((d) => d.shelf).map((d) => d.name).join(' · ')}`,
         ],
         children: [
           {
@@ -132,7 +131,7 @@
               { title: 'Ricerca', route: '#/catalogo?q=arancia', desc: 'Dalla barra dell’header o del catalogo: risultati divisi in Già comprati, Il prodotto, Contiene la parola.' },
               {
                 title: 'Reparti', route: '#/catalogo?reparto=…', linkable: false, desc: 'Un filtro per ogni reparto del catalogo. In Frutta e verdura c’è anche “Solo sfusi, a prezzo stimato”.',
-                parts: departments.map((d) => el('a', { href: `${BASE}#/catalogo?reparto=${d.id}` }, `${d.image} ${d.name}`)),
+                parts: departments.map((d) => el('a', { href: `${BASE}#/catalogo?reparto=${d.id}` }, el('img', { src: `../prototype/${d.image}`, alt: '', width: 20, height: 20, style: 'vertical-align:-5px' }), ` ${d.name}${d.subcategories ? ` (${d.subcategories.map((s) => s.name).join(', ')})` : ''}`)),
               },
             ],
           },

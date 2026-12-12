@@ -6,4 +6,5 @@
 .tag--ok { background: var(--color-ok-bg); color: var(--color-ok-text); border: none; }
 .tag--bought { background: var(--color-bought-bg); color: var(--color-bought-text); }
 .tag--soldout { background: var(--color-soldout-bg); color: var(--color-soldout-text); }
+.tag--promo { background: var(--color-accent); color: var(--color-accent-text); }
 .tag--todo { background: var(--color-todo-bg); color: var(--color-todo-text); }

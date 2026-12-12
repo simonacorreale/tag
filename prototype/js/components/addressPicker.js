@@ -5,7 +5,7 @@
 // The modal is a native <dialog> (focus trap, Esc, backdrop). It lives outside the top bar, so app re-renders never close it.
 // Simulated: streets and texts in data/content.js, saved addresses and the "current position" in data/users.js.
 {
-  const { h, t, icon, toChildren, createDialog, focusById, AppElement } = App.dom;
+  const { h, t, icon, picture, uiIcon, toChildren, createDialog, focusById, AppElement } = App.dom;
   const { state, setAddress, saveAddress, addressText } = App.store;
   const { normalize } = App.search;
   const { announce, say } = App.announcer;
@@ -101,7 +101,7 @@
           locating = false;
           if (!this.dialog.open) return;
           const { street, number } = state.data.users.household.simulatedLocation;
-          draft = { street, number, notes: '', label: '', icon: '📍', fromLocation: true };
+          draft = { street, number, notes: '', label: '', icon: uiIcon('indirizzo'), fromLocation: true };
           editIndex = null;
           this.go('details', 'address-number');
           say(t('addressPicker.locationFound'));
@@ -128,7 +128,7 @@
               class: 'address-row__choose', type: 'button', id: `address-saved-${i}`, 'aria-current': current ? 'true' : null,
               onclick: () => this.use(addressText(a)),
             },
-              h('span', { class: 'address-row__icon', 'aria-hidden': 'true' }, a.icon),
+              h('span', { class: 'address-row__icon', 'aria-hidden': 'true' }, picture(a.icon)),
               h('span', { class: 'address-row__text' },
                 h('span', { class: 'address-row__title' }, title(a)),
                 a.notes && h('span', { class: 'address-row__detail' }, a.notes),
@@ -145,7 +145,7 @@
       const { city } = state.data.content.addressPicker;
       const matches = matchesFor(query);
       const pick = (street) => {
-        draft = editIndex == null ? { street, number: '', notes: '', label: '', icon: '📍' } : { ...draft, street, number: '' };
+        draft = editIndex == null ? { street, number: '', notes: '', label: '', icon: uiIcon('indirizzo') } : { ...draft, street, number: '' };
         this.go('details', 'address-number');
       };
 
@@ -168,7 +168,7 @@
         h('div', { class: 'field' },
           h('label', { for: 'address-search' }, t('addressPicker.searchLabel')),
           h('div', { class: 'address-modal__search' },
-            h('span', { class: 'address-modal__search-icon', 'aria-hidden': 'true' }, '⌕'),
+            h('span', { class: 'address-modal__search-icon', 'aria-hidden': 'true' }, picture(uiIcon('cerca'))),
             input),
           h('p', { class: 'hint', id: 'address-search-hint' }, t('addressPicker.searchHint'))),
         matches && (matches.length
@@ -176,7 +176,7 @@
               matches.map((s, i) => h('li', { class: 'address-row' }, h('button', {
                 class: 'address-row__choose', type: 'button', id: `address-result-${i}`, onclick: () => pick(s),
               },
-                h('span', { class: 'address-row__icon', 'aria-hidden': 'true' }, '📍'),
+                h('span', { class: 'address-row__icon', 'aria-hidden': 'true' }, picture(uiIcon('indirizzo'))),
                 h('span', { class: 'address-row__text' },
                   h('span', { class: 'address-row__title' }, s),
                   h('span', { class: 'address-row__detail' }, city))))))
@@ -206,7 +206,7 @@
 
       return h('form', { class: 'address-modal__form', novalidate: true, onsubmit: submit },
         h('p', { class: 'address-modal__street' },
-          icon('📍 '),
+          icon(uiIcon('indirizzo')), ' ',
           h('strong', {}, draft.street), `, ${state.data.content.addressPicker.city} · `,
           h('button', {
             class: 'btn btn--link', type: 'button', id: 'address-change',

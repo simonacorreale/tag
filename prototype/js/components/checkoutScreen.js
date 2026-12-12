@@ -3,7 +3,7 @@
 // #/cassa: choose when to deliver (express or a slot, held for holdMinutes) · #/cassa?passo=pagamento: payment
 // (card, or pay on delivery; no real charge) → placeOrder → #/riepilogo. Nothing leaves the page; card fields are never stored by the browser.
 {
-  const { h, t, icon, money, focusById, AppElement } = App.dom;
+  const { h, t, icon, picture, uiIcon, money, focusById, AppElement } = App.dom;
   const { state, cartLines, bookSlot, placeOrder } = App.store;
   const { cartTotal } = App.cart;
   const D = App.delivery;
@@ -93,8 +93,8 @@
       const statusTag = (s) => ({
         past: h('span', { class: 'slot__tag' }, t('checkout.slotPast')),
         full: h('span', { class: 'slot__tag' }, t('checkout.slotFull')),
-        few: h('span', { class: 'slot__tag slot__tag--few' }, icon('⏳ '), t('checkout.slotFew')),
-        open: s.green && h('span', { class: 'slot__tag slot__tag--green' }, icon('🌿 '), t('checkout.slotGreen')),
+        few: h('span', { class: 'slot__tag slot__tag--few' }, icon(uiIcon('clessidra')), ' ', t('checkout.slotFew')),
+        open: s.green && h('span', { class: 'slot__tag slot__tag--green' }, icon(uiIcon('consegna-verde')), ' ', t('checkout.slotGreen')),
       })[s.status];
 
       return [
@@ -102,7 +102,7 @@
         h('p', { class: 'lead' }, t('checkout.deliveryIntro', { minutes: cfg.holdMinutes })),
 
         h('p', { class: 'checkout__address' },
-          icon('📍 '),
+          icon(uiIcon('indirizzo')), ' ',
           `${t('checkout.addressLabel')} `, h('strong', {}, state.address), ' · ',
           h('button', {
             class: 'btn btn--link', type: 'button', id: 'checkout-address',
@@ -115,7 +115,7 @@
           'aria-describedby': express ? null : 'express-reason',
           onclick: () => book({ key: 'express', express: true, offset: 0, fee: cfg.express.fee }),
         },
-          h('span', { class: 'slot__icon', 'aria-hidden': 'true' }, '⚡'),
+          h('span', { class: 'slot__icon', 'aria-hidden': 'true' }, picture(uiIcon('rapida'))),
           h('span', { class: 'slot__text' },
             h('span', { class: 'slot__time' }, t('checkout.expressTitle')),
             h('span', { class: 'slot__sub' }, express
@@ -152,7 +152,7 @@
                   free && h('span', { class: 'slot__fee' }, money(s.fee))));
               }))
           : h('p', { class: 'address-modal__empty' }, t('checkout.noSlots')),
-        slots.some((s) => s.green && D.bookable(s)) && h('p', { class: 'hint' }, icon('🌿 '), t('checkout.slotGreenHint')),
+        slots.some((s) => s.green && D.bookable(s)) && h('p', { class: 'hint' }, icon(uiIcon('consegna-verde')), ' ', t('checkout.slotGreenHint')),
 
         booking && h('div', { class: 'checkout__held', role: 'status' },
           h('span', { class: 'checkout__held-icon', 'aria-hidden': 'true' }, '✓'),
@@ -177,13 +177,13 @@
       const total = money(cartTotal(lines) + state.booking.fee);
       const payLabel = () => {
         if (busy) return t('checkout.processing');
-        return method === 'card' ? [icon('🔒 '), t('checkout.pay', { total })] : t('checkout.placeCod');
+        return method === 'card' ? [icon(uiIcon('lucchetto')), ' ', t('checkout.pay', { total })] : t('checkout.placeCod');
       };
 
       return [
         h('h1', { id: 'screen-title', tabindex: '-1' }, t('checkout.paymentTitle')),
         h('p', { class: 'checkout__address' },
-          icon('🗓 '),
+          icon(uiIcon('calendario')), ' ',
           `${t('checkout.deliveryRecap')}: `, h('strong', {}, slotText(state.booking)), ' · ',
           h('a', { href: '#/cassa', id: 'change-slot' }, t('checkout.change'))),
 
@@ -205,7 +205,7 @@
             type: 'radio', name: 'method', value: key, id: `method-${key}`, checked: method === key, disabled: busy,
             onchange: () => { method = key; errors = {}; notice = null; this.updateAndFocus(`method-${key}`); },
           }),
-          h('span', { class: 'method__icon', 'aria-hidden': 'true' }, m.icon),
+          h('span', { class: 'method__icon', 'aria-hidden': 'true' }, picture(m.icon)),
           h('span', { class: 'method__text' }, h('span', { class: 'method__title' }, m.title), h('span', { class: 'method__sub' }, m.text)))));
     }
 

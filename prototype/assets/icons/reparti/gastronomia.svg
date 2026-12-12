@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" fill="none" stroke="#1a1410" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <title>Gastronomia e piatti pronti: la zuppiera</title>
+  <g id="vapore">
+    <path d="M34 17C28 12 38 9 33 3M48 14C42 9 53 6 47.5 1M62 17C56 12 66 9 61 3" stroke-width="2.6"/>
+  </g>
+  <g id="manici">
+    <path d="M18 53C6 47 2 59 9 64C13 67 18 63 15 59" stroke-width="7"/>
+    <path d="M18 53C6 47 2 59 9 64C13 67 18 63 15 59" stroke="#fff6dd" stroke-width="3"/>
+    <path d="M78 53C90 47 94 59 87 64C83 67 78 63 81 59" stroke-width="7"/>
+    <path d="M78 53C90 47 94 59 87 64C83 67 78 63 81 59" stroke="#fff6dd" stroke-width="3"/>
+  </g>
+  <g id="pentola">
+    <path d="M15 47H81C82 68 70 80 48 80C26 80 14 68 15 47Z" fill="#f4c430"/>
+    <path d="M16 57C21 64 27 64 31 57C35 65 43 65 48 57C53 65 61 65 65 57C69 64 75 64 80 57C77 73 66 80 48 80C30 80 19 73 16 57Z" fill="#d4301f"/>
+    <path d="M34 79H62L67 90H29Z" fill="#1f7a43"/>
+  </g>
+  <g id="coperchio">
+    <path d="M14 47C15 33 29 26 48 26C67 26 81 33 82 47Z" fill="#1f7a43"/>
+    <path d="M30 46C30 38 35 32 42 28M48 46V28M66 46C66 38 61 32 54 28" stroke-width="1.7"/>
+    <ellipse cx="48" cy="22" rx="6.5" ry="5" fill="#f4c430"/>
+    <path d="M10 47H86" stroke-width="4.5"/>
+  </g>
+  <g id="tratteggio" stroke-width="1.7">
+    <path d="M22 50L22 54M27 50L27 55M32 50L32 54M38 50L38 56M44 50L44 55M52 50L52 55M58 50L58 56M64 50L64 54M69 50L69 55M74 50L74 54M31 62L36 74M48 63L48 77M65 62L60 74M34 85L62 85"/>
+  </g>
+</svg>

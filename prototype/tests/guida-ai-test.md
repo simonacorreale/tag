@@ -35,7 +35,8 @@ Non avvisare i partecipanti: la reazione spontanea è quello che vuoi vedere.
 
 - **Ogni account ha gli stessi acquisti passati e gli stessi indirizzi**, anche uno appena creato. Dai quindi un ruolo: "Sei Giulia, fai già la spesa qui". Usa la registrazione solo quando vuoi testare la registrazione.
 - Diventano prodotti da soli solo queste voci: latte, pane, mele, arance, uova, yogurt, pasta, acqua, caffè, detersivo. Le altre restano "da scegliere".
-- Il catalogo ha 36 prodotti: se un compito chiede qualcosa che non c'è, misuri il catalogo e non l'interfaccia.
+- Il catalogo ha 124 prodotti in 13 reparti, più Promozioni e Top seller. Quasi tutti esistono in tre marche, per un totale di 364 schede: se un compito chiede qualcosa che non c'è, misuri il catalogo e non l'interfaccia.
+- **88 prodotti su 124 non hanno ancora la foto** e mostrano un'emoji. Le altre marche usano la stessa foto del prodotto di partenza. Nei test su estetica o fiducia tienine conto: le persone potrebbero commentare quello.
 - "Condividi la tua posizione" restituisce sempre Via Chiaia, 18.
 
 ## I test che puoi fare
@@ -98,6 +99,7 @@ Mostra la home, dai un compito e registra solo il primo clic.
 | "Vuoi ricomprare quello che prendi sempre." | "Già comprati" |
 | "Vuoi cambiare l'indirizzo di consegna." | L'indirizzo nell'header |
 | "Cerchi un prodotto preciso, il caffè." | "Cerca prodotto" nella home o la ricerca in alto |
+| "Vuoi vedere cosa è in offerta." | "Promozioni" tra i reparti |
 | "Vuoi solo frutta e verdura." | Il reparto nella home o "Catalogo" |
 
 ### 5. Cinque secondi

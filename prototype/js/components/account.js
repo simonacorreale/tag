@@ -1,7 +1,7 @@
 'use strict';
 // <sc-account> — styleguide 3.14: "Accedi" in the header opens the login page; once logged in it becomes the account menu.
 {
-  const { h, t, icon, focusById, AppElement } = App.dom;
+  const { h, t, icon, uiIcon, focusById, AppElement } = App.dom;
   const { state, logout } = App.store;
   const { announce } = App.announcer;
 
@@ -12,7 +12,7 @@
     }
 
     renderLogin() {
-      return h('a', { class: 'btn btn--primary account__toggle', id: 'account-toggle', href: '#/accedi' }, icon('👤'), t('auth.login.tab'));
+      return h('a', { class: 'btn btn--primary account__toggle', id: 'account-toggle', href: '#/accedi' }, icon(uiIcon('persona')), t('auth.login.tab'));
     }
 
     renderMenu() {

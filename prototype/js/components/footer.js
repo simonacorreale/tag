@@ -2,7 +2,7 @@
 // <sc-footer> — styleguide 4.4: same footer on every screen. Brand + tagline · shopping links · departments · delivery help,
 // then a green strip with copyright, prototype note and "Torna su". main.js sets `active` and calls update() on every render.
 {
-  const { h, t, icon, AppElement } = App.dom;
+  const { h, t, icon, departmentHref, AppElement } = App.dom;
   const { state } = App.store;
 
   customElements.define('sc-footer', class extends AppElement {
@@ -13,7 +13,7 @@
       this.setAttribute('role', 'contentinfo');
       this.setAttribute('aria-label', t('footer.label'));
       const current = (nav) => (this.active === nav ? 'page' : null);
-      const column = (id, title, items) => h('nav', { class: 'footer__col', 'aria-labelledby': id },
+      const column = (id, title, items, wide) => h('nav', { class: `footer__col${wide ? ' footer__col--wide' : ''}`, 'aria-labelledby': id },
         h('h2', { class: 'footer__title', id }, title),
         h('ul', { class: 'footer__list' }, items.map((item) => h('li', {}, item))));
       const link = (href, text, nav) => h('a', { href, 'aria-current': nav ? current(nav) : null }, text);
@@ -33,7 +33,7 @@
             }, t('nav.cart')),
           ]),
           column('footer-departments', t('footer.departmentsTitle'),
-            state.data.catalog.departments.map((d) => link(`#/catalogo?reparto=${d.id}`, d.name))),
+            state.data.catalog.departments.map((d) => link(departmentHref(d.id), d.name)), true),
           h('div', { class: 'footer__col' },
             h('h2', { class: 'footer__title' }, t('footer.helpTitle')),
             h('ul', { class: 'footer__list footer__list--text' },

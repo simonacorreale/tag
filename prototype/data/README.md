@@ -18,10 +18,21 @@ Sono `.js` e non `.json` perché il browser non permette di leggere file JSON ap
 | File | Contiene | Usato da |
 |------|----------|----------|
 | `content.js` | Tutte le etichette, i messaggi e i titoli. I segnaposto `{name}` si riempiono a runtime. | `t('percorso.chiave')` in JS, `data-text="percorso.chiave"` in `index.html` |
-| `catalog.js` | `departments` (reparti) e `products` | catalogo, schede, carrello |
+| `catalog.js` | `departments` (reparti con `subcategories`) e `products` | catalogo, schede, carrello |
 | `users.js` | `account` (account già pronto: nome, email, password) e la famiglia: `address` (indirizzo di consegna iniziale), `savedAddresses` (indirizzi salvati nella modale: `label`, `icon`, `street`, `number`, `notes`), `simulatedLocation` (via e civico restituiti da "Condividi la posizione") e `history` (storico acquisti) | header (indirizzo), schermata Lista, gruppo "Già comprati" |
 | `delivery.js` | Prenotazione della consegna e pagamento: `daysAhead` (giorni prenotabili oltre oggi), `leadMinutes` (preavviso minimo per le fasce di oggi), `holdMinutes` (per quanto la fascia resta riservata), `express` (consegna rapida: minuti, costo, orari), `windows` (fasce con orari, costo, `green`), `full` e `fewLeft` (fasce complete o con ultimi posti: `day` = giorni da oggi, `from` = inizio fascia), `payment` (`testCards`: carte con esito fisso, ogni altra carta valida va a buon fine; `processingMs`: attesa) | schermata Cassa, riepilogo |
 | `scenario.js` | `soldOut`: l'esaurimento durante la spesa. `afterActions` = dopo quante interazioni con il carrello (aggiungere, cambiare quantità, togliere, aprire il carrello; una lista intera vale 1; `0` lo disattiva), `minProducts` = prodotti minimi nel carrello, `delayMs` = attesa dopo l'ultima interazione | `js/components/soldOutScenario.js` |
+
+## `catalog.js` → `departments[]`
+
+L'ordine dell'elenco è l'ordine in pagina.
+
+| Campo | Note |
+|-------|------|
+| `id`, `name`, `image` | Identificativo usato nell'indirizzo (`?reparto=`), nome, icona SVG (`assets/icons/reparti/`) |
+| `subcategories` | `{ id, name }`: pillole sotto i reparti nel catalogo (`&sotto=`) |
+| `only` | Solo Promozioni e Top seller: raccolgono i prodotti di ogni reparto che hanno il campo indicato (`oldPrice`, `topSeller`) |
+| `shelf` | `true` = ha uno scaffale nella home |
 
 ## `catalog.js` → `products[]`
 
@@ -30,7 +41,11 @@ Sono `.js` e non `.json` perché il browser non permette di leggere file JSON ap
 | `id` | testo | Unico, usato da `users.js` |
 | `name` | testo | Nome in scheda; cercato da "Contiene la parola" |
 | `type` / `typePlural` | testo | Cosa *è* il prodotto ("arancia"/"arance"). Un termine uguale a uno dei due → gruppo "Il prodotto". Usato anche nella frase "circa 3 mele". |
-| `department` | testo | Uno dei `departments[].id`; raggruppa la revisione del carrello |
+| `department` | testo | Uno dei `departments[].id` (non Promozioni né Top seller); raggruppa la revisione del carrello |
+| `variantOf` | testo, facoltativo | `id` del prodotto di cui è la versione di un'altra marca: stesso nome e formato, marca e prezzo diversi. Compare nel catalogo e tra i sostituti, non negli scaffali della home |
+| `subcategory` | testo | Uno dei `subcategories[].id` del reparto |
+| `oldPrice` | numero, facoltativo | Prezzo prima dello sconto, più alto di `price`: mette il prodotto in Promozioni |
+| `topSeller` | sì, facoltativo | Mette il prodotto in Top seller |
 | `brand`, `format` | testo | In scheda; offerti come criteri di ricerca |
 | `price` | numero | € a confezione. Per gli sfusi, € al kg (uguale a `unitPrice`) |
 | `unitPrice`, `unit` | numero, `"kg"`/`"l"`/`"pz"` | Prezzo al kg/l, usato per l'ordinamento |

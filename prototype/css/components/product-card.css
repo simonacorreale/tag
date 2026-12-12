@@ -21,6 +21,7 @@
 }
 .card__meta, .card__unit { font-size: var(--font-size-sm); color: var(--color-text-muted); }
 .card__price { font-size: var(--font-size-lg); font-weight: 700; }
+.card__old-price { font-size: var(--font-size-sm); font-weight: 400; color: var(--color-text-muted); }
 .card__actions { display: grid; gap: var(--space-1); margin-top: auto; padding-top: var(--space-3); }
 .card__actions .btn--primary { width: 100%; }
 /* also used by <sc-total-bar> for the disabled-confirm reason */

@@ -7,6 +7,7 @@
   const { estimateText } = App.qtyStepper;
   const { state, addToCart, isSoldOut } = App.store;
   const { announce, say } = App.announcer;
+  const { discount } = App.search;
 
   // pieces chosen on a loose card before adding; survives re-renders
   const pendingPieces = new Map();
@@ -29,6 +30,8 @@
       const reasonId = `reason-${key}`;
       const perUnit = (price) => t('product.perUnit', { price: money(price), unit: product.unit });
 
+      const priceText = (price) => (product.loose ? perUnit(price) : money(price));
+
       this.className = `card${shop ? ' card--shop' : ''}${soldOut ? ' card--soldout' : ''}`;
       this.setAttribute('role', 'article');
       this.setAttribute('aria-labelledby', `name-${key}`);
@@ -39,7 +42,8 @@
       };
 
       const name = h('h3', { class: 'card__name', id: `name-${key}` }, product.name);
-      const price = h('p', { class: 'card__price' }, product.loose ? perUnit(product.price) : money(product.price));
+      const price = h('p', { class: 'card__price' }, priceText(product.price),
+        product.oldPrice && [' ', h('s', { class: 'card__old-price' }, h('span', { class: 'visually-hidden' }, `${t('product.oldPrice')} `), priceText(product.oldPrice))]);
       const meta = h('p', { class: 'card__meta' }, `${product.brand} · ${product.format}`);
       const unit = h('p', { class: 'card__unit' }, perUnit(product.unitPrice));
       const stepper = product.loose && !soldOut && h('sc-qty-stepper', {
@@ -71,6 +75,7 @@
           : h('div', { class: 'card__image', role: 'img', 'aria-label': product.name }, product.image),
         h('div', { class: 'card__body' },
           h('div', { class: 'card__tags' },
+            product.oldPrice && h('sc-status-tag', { kind: 'promo', text: t('product.promo', { n: discount(product) }) }),
             bought && h('sc-status-tag', { kind: 'bought', text: t('product.bought') }),
             soldOut && h('sc-status-tag', { kind: 'soldout', text: t('product.soldOut') })
           ),

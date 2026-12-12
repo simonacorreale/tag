@@ -1,7 +1,7 @@
 'use strict';
 // <sc-summary-screen> — STR-08 / COM-11: paid order (number, when, where, payment) and "Nuova spesa".
 {
-  const { h, t, icon, money, AppElement } = App.dom;
+  const { h, t, icon, picture, uiIcon, money, AppElement } = App.dom;
   const { state, resetSession } = App.store;
   const { cartTotal } = App.cart;
   const { resetList } = App.listScreen;
@@ -18,8 +18,8 @@
       const subtotal = cartTotal(lines);
       this.setRegion('screen screen--sheet');
 
-      const fact = (icon, label, value) => h('div', { class: 'summary-fact' },
-        h('span', { class: 'summary-fact__icon', 'aria-hidden': 'true' }, icon),
+      const fact = (symbol, label, value) => h('div', { class: 'summary-fact' },
+        h('span', { class: 'summary-fact__icon', 'aria-hidden': 'true' }, picture(uiIcon(symbol))),
         h('dt', {}, label), h('dd', {}, value));
 
       return [
@@ -28,9 +28,9 @@
         h('p', { class: 'lead' }, t('summary.intro')),
         h('p', { class: 'summary-number' }, t('summary.number', { number })),
         h('dl', { class: 'summary-facts' },
-          fact('🗓', t('summary.when'), App.checkout.slotText(booking)),
-          fact('📍', t('summary.where'), address),
-          fact(payment.method === 'card' ? '💳' : '🏠', t('summary.payment'),
+          fact('calendario', t('summary.when'), App.checkout.slotText(booking)),
+          fact('indirizzo', t('summary.where'), address),
+          fact(payment.method === 'card' ? 'carta' : 'casa', t('summary.payment'),
             payment.method === 'card' ? t('summary.paidCard', payment) : t('summary.paidCod'))),
         h('ul', { class: 'rows' }, lines.map((line) => h('li', {}, h('sc-cart-row', { line, compact: true })))),
         lines.some((l) => l.product.loose) && h('sc-notice', { text: t('summary.looseNote') }),

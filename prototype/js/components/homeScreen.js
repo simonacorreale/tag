@@ -1,10 +1,11 @@
 'use strict';
 // <sc-home-screen> — styleguide 4.2 Home, same sequence as reference 06:
-// hero slider · "per reparto" showcase · "a modo tuo" band · "Già comprati" shelf · one shelf per department.
+// hero slider · "per reparto" showcase · "Già comprati" shelf · one shelf per department marked `shelf` in data/catalog.js.
 // Not carried over (no data or outside moment B): promo codes, star ratings, diet icons, store picker.
 {
-  const { h, t, AppElement } = App.dom;
+  const { h, t, departmentHref, AppElement } = App.dom;
   const { state, boughtIds, getProduct } = App.store;
+  const { inDepartment } = App.search;
 
   customElements.define('sc-home-screen', class extends AppElement {
     render() {
@@ -25,17 +26,14 @@
         h('section', { class: 'home-section home-section--center', 'aria-labelledby': 'home-departments' },
           h('h2', { id: 'home-departments' }, t('home.departmentsTitle')),
           h('sc-category-nav', { departments, label: t('home.departmentsTitle'), variant: 'showcase' })),
-        h('section', { class: 'home-section home-section--center home-band', 'aria-labelledby': 'home-modes' },
-          h('h2', { id: 'home-modes' }, t('home.modesTitle')),
-          h('sc-shopping-modes', { modes: home.modes })),
         boughtProducts.length > 0 && h('sc-product-shelf', {
           heading: t('home.boughtTitle'), shelfId: 'bought', products: boughtProducts, bought,
         }),
-        departments.map((d) => h('sc-product-shelf', {
+        departments.filter((d) => d.shelf).map((d) => h('sc-product-shelf', {
           heading: d.name,
           shelfId: d.id,
-          link: { label: t('home.viewAll'), ariaLabel: t('home.viewAllLabel', { name: d.name }), href: `#/catalogo?reparto=${d.id}` },
-          products: products.filter((p) => p.department === d.id),
+          link: { label: t('home.viewAll'), ariaLabel: t('home.viewAllLabel', { name: d.name }), href: departmentHref(d.id) },
+          products: products.filter((p) => !p.variantOf && inDepartment(p, d)), // one brand per product: the others are in the catalogue
           bought,
         })),
       ];

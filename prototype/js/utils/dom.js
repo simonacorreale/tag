@@ -20,7 +20,13 @@ window.App = window.App || {};
   }
 
   /** Decorative symbol, hidden from assistive tech: the text next to it says the same. */
-  const icon = (symbol) => h('span', { 'aria-hidden': 'true' }, symbol);
+  const icon = (symbol) => h('span', { 'aria-hidden': 'true' }, picture(symbol));
+
+  /** An .svg path becomes an image as tall as the text around it (css .art); any other symbol stays text. */
+  const picture = (symbol) => (symbol.endsWith('.svg') ? h('img', { class: 'art', src: symbol, alt: '', decoding: 'sync' }) : symbol);
+
+  /** Path of an interface icon, by file name. */
+  const uiIcon = (name) => `assets/icons/interfaccia/${name}.svg`;
 
   /** Modal shell: a native <dialog> that also closes with a click on its backdrop. */
   const createDialog = (attrs) =>
@@ -28,6 +34,9 @@ window.App = window.App || {};
 
   /** Link to the catalogue, searching for query when there is one. */
   const searchHref = (query) => (query ? `#/catalogo?q=${encodeURIComponent(query)}` : '#/catalogo');
+
+  /** Link to the catalogue, filtered by department and, when given, by one of its subcategories. */
+  const departmentHref = (id, subId) => `#/catalogo?reparto=${id}${subId ? `&sotto=${subId}` : ''}`;
 
   /** Text lookup in content data by dotted path, with {placeholder} substitution. */
   function t(path, vars = {}) {
@@ -82,5 +91,5 @@ window.App = window.App || {};
     emit(name, detail) { this.dispatchEvent(new CustomEvent(name, { detail })); }
   }
 
-  App.dom = { h, t, icon, money, toChildren, createDialog, searchHref, focusById, applyStaticText, rerender, AppElement };
+  App.dom = { h, t, icon, picture, uiIcon, money, toChildren, createDialog, searchHref, departmentHref, focusById, applyStaticText, rerender, AppElement };
 }

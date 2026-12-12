@@ -156,44 +156,6 @@
     "next": "Successivo",
     "goTo": "Vai a {n} di {total}",
     "departmentsTitle": "Fai la spesa per reparto",
-    "modesTitle": "Fai la spesa a modo tuo",
-    "modes": [
-      {
-        "image": "📝",
-        "tone": "ok",
-        "title": "Dalla lista",
-        "text": "Una voce per riga, come su un foglio",
-        "href": "#/lista"
-      },
-      {
-        "image": "🔁",
-        "tone": "bought",
-        "title": "Già comprati",
-        "text": "Il prodotto dell'ultima volta",
-        "href": "#/catalogo"
-      },
-      {
-        "image": "⚖️",
-        "tone": "todo",
-        "title": "Sfusi a pezzi",
-        "text": "Peso e prezzo stimati per te",
-        "href": "#/catalogo?reparto=frutta-verdura&sfusi=1"
-      },
-      {
-        "image": "🔎",
-        "tone": "soldout",
-        "title": "Cerca",
-        "text": "Per nome, marca o formato",
-        "href": "#/catalogo?cerca=1"
-      },
-      {
-        "image": "🧺",
-        "tone": "neutral",
-        "title": "Tutto il catalogo",
-        "text": "Reparto per reparto",
-        "href": "#/catalogo"
-      }
-    ],
     "boughtTitle": "Già comprati",
     "viewAll": "Vedi tutti i prodotti",
     "viewAllLabel": "Vedi tutti i prodotti: {name}"
@@ -224,8 +186,11 @@
     "browseAll": "Tutti i prodotti",
     "departmentsLabel": "Reparti",
     "allDepartments": "Tutti",
+    "subcategoriesLabel": "Sottocategorie di {name}",
+    "allSubcategories": "Tutto",
     "looseFilter": "Solo sfusi, a prezzo stimato",
     "looseNote": "Vedi il prezzo stimato sul peso medio: paghi il peso reale.",
+    "showMore": "Mostra altri {n} prodotti",
     "resultsCount": "{n} risultati",
     "noResults": "Nessun prodotto corrisponde a «{q}».",
     "noResultsFiltered": "Nessun prodotto rispetta i criteri scelti. Togli un criterio per vedere più risultati.",
@@ -248,6 +213,8 @@
     "soldOut": "Esaurito",
     "soldOutReason": "Esaurito nel punto di preparazione: non si può ordinare.",
     "bought": "Già comprato",
+    "promo": "−{n}%",
+    "oldPrice": "Prezzo precedente:",
     "available": "Disponibile per la preparazione",
     "perUnit": "{price}/{unit}",
     "alternatives": "Vedi alternative"
@@ -347,8 +314,8 @@
     "change": "Cambia",
     "methodsLabel": "Metodo di pagamento",
     "methods": {
-      "card": { "title": "Carta di credito o debito", "text": "Visa, Mastercard, American Express", "icon": "💳" },
-      "cod": { "title": "Paga alla consegna", "text": "Con carta o contanti al rider", "icon": "🏠" }
+      "card": { "title": "Carta di credito o debito", "text": "Visa, Mastercard, American Express", "icon": "assets/icons/interfaccia/carta.svg" },
+      "cod": { "title": "Paga alla consegna", "text": "Con carta o contanti al rider", "icon": "assets/icons/interfaccia/casa.svg" }
     },
     "cardNumber": "Numero della carta",
     "cardExpiry": "Scadenza (MM/AA)",

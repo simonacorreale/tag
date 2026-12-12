@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" fill="none" stroke="#1a1410" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <title>Sfusi a pezzi: la bilancia</title>
+  <g id="colonna">
+    <path d="M44 22H52V76H44Z" fill="#1f7a43"/>
+    <path d="M44 34L52 29V36L44 41ZM44 52L52 47V54L44 59Z" fill="#f4c430" stroke-width="2"/>
+    <path d="M28 90C28 81 38 76 48 76C58 76 68 81 68 90Z" fill="#d4301f"/>
+  </g>
+  <g id="braccio">
+    <path d="M12 25C24 15 36 21 48 21C60 21 72 15 84 25C72 24 60 29 48 29C36 29 24 24 12 25Z" fill="#f4c430"/>
+    <circle cx="48" cy="14" r="6.5" fill="#f4c430"/>
+    <circle cx="48" cy="14" r="2" fill="#d4301f" stroke-width="1.5"/>
+  </g>
+  <g id="piatti">
+    <path d="M14 27L6 58M14 27L32 58M82 27L64 58M82 27L90 58" stroke-width="2"/>
+    <circle cx="19" cy="48" r="10" fill="#d4301f"/>
+    <path d="M19 39C20 35 23 33 26 33C26 37 23 40 19 39Z" fill="#1f7a43" stroke-width="2"/>
+    <path d="M66 56C64 44 76 38 86 44C90 49 89 54 87 58H67Z" fill="#f4c430"/>
+    <path d="M2 57H36C35 68 28 72 19 72C10 72 3 68 2 57Z" fill="#8ec3ea"/>
+    <path d="M60 57H94C93 68 86 72 77 72C68 72 61 68 60 57Z" fill="#8ec3ea"/>
+  </g>
+  <g id="tratteggio" stroke-width="1.7">
+    <path d="M8 62L10 65M13 62L14 68M19 62L19 69M66 62L68 65M71 62L72 68M77 62L77 69M38 82L36 86M48 80L48 86M58 82L60 86"/>
+  </g>
+</svg>

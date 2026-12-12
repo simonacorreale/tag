@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" fill="none" stroke="#1a1410" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <title>Tutti i reparti: il cestino della spesa</title>
+  <g id="manico">
+    <path d="M16 50C16 8 80 8 80 50" stroke-width="9"/>
+    <path d="M16 50C16 8 80 8 80 50" stroke="#d9921e" stroke-width="5"/>
+  </g>
+  <g id="spesa">
+    <g id="foglia" transform="translate(35 46) rotate(-16)">
+      <path d="M0 0Q5.9 -4.3 6.3 -6.4L4.3 -5.9Q8.4 -11 8.9 -13.2L4.9 -12.7Q7.5 -17.8 7.8 -19.9L3.2 -19.4Q3.7 -24.8 0 -27Q-3.7 -24.8 -3.2 -19.4L-7.8 -19.9Q-7.5 -17.8 -4.9 -12.7L-8.9 -13.2Q-8.4 -11 -4.3 -5.9L-6.3 -6.4Q-5.9 -4.3 0 0Z" fill="#1f7a43"/>
+      <path d="M0 0V-23.2M0 -5.8L4.2 -8.8M0 -5.8L-4.2 -8.8M0 -11.6L4.7 -14.6M0 -11.6L-4.7 -14.6M0 -17.4L3.1 -20.4M0 -17.4L-3.1 -20.4" stroke-width="1.7"/>
+    </g>
+    <circle cx="58" cy="39" r="13" fill="#d4301f"/>
+    <path d="M58 30C55 26 51 26 48 28C52 30 54 32 55 35L58 32L62 35C63 32 65 30 68 28C65 26 61 26 58 30Z" fill="#1f7a43" stroke-width="2"/>
+    <path d="M17 50C14 38 24 31 34 36C42 40 43 50 38 54Z" fill="#f4c430"/>
+  </g>
+  <g id="cesto">
+    <path d="M12 54H84L76 86C75 89 73 90 70 90H26C23 90 21 89 20 86Z" fill="#f4c430"/>
+    <path d="M14 63H82M16.5 72H79.5M18.5 81H77.5" stroke-width="2"/>
+    <path d="M24 54V63M36 54V63M48 54V63M60 54V63M72 54V63M30 63V72M42 63V72M54 63V72M66 63V72M24 72V81M36 72V81M48 72V81M60 72V81M72 72V81M30 81V89M42 81V89M54 81V89M66 81V89" stroke-width="2"/>
+    <path d="M8 47H88V56H8Z" fill="#d4301f"/>
+    <path d="M14 51.5H82" stroke="#f4c430" stroke-width="2" stroke-dasharray="1 5"/>
+  </g>
+</svg>

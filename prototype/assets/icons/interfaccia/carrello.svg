@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" fill="none" stroke="#1a1410" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <title>Carrello</title>
+  <g id="alone" stroke="#fff6dd" stroke-width="13">
+    <path d="M4 14H18L22 28H90L80 64H31L18 14M36 82H74" fill="#fff6dd"/>
+  </g>
+  <g id="carrello" stroke-width="5">
+    <path d="M21 27H91L81 63H32Z" fill="#f4c430"/>
+    <path d="M44 28L48 62M63 28V62M79 28L74 62" stroke-width="4"/>
+    <path d="M4 13H17L34 75H80" stroke-width="6"/>
+    <circle cx="40" cy="85" r="7" fill="#d4301f"/>
+    <circle cx="73" cy="85" r="7" fill="#d4301f"/>
+  </g>
+</svg>

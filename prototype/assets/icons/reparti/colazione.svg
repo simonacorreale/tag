@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" fill="none" stroke="#1a1410" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <title>Colazione e cereali: la moka</title>
+  <g id="vapore">
+    <path d="M14 20C8 15 18 12 13 5M23 17C17 12 27 9 22 2" stroke-width="2.6"/>
+  </g>
+  <g id="manico">
+    <path d="M66 28H81C86 28 88 31 87 35L81 61H73L77 38H67Z" fill="#1a1410" stroke-width="2"/>
+  </g>
+  <g id="sopra">
+    <path d="M27 24H67L61 52H35Z" fill="#fff6dd"/>
+    <path d="M27 24L15 27L29 38Z" fill="#f4c430"/>
+    <path d="M42 24L43 52M55 24L53 52" stroke-width="2"/>
+    <path d="M27 24C30 15 64 15 67 24Z" fill="#d4301f"/>
+    <circle cx="47" cy="12" r="5" fill="#f4c430"/>
+  </g>
+  <g id="cintura">
+    <path d="M32 52H64V60H32Z" fill="#f4c430"/>
+  </g>
+  <g id="sotto">
+    <path d="M33 60H63L72 90H24Z" fill="#fff6dd"/>
+    <path d="M42 60L39 90M54 60L57 90" stroke-width="2"/>
+    <path d="M54 60H63L72 90H57Z" fill="#8ec3ea"/>
+    <path d="M55 24H67L61 52H53Z" fill="#8ec3ea"/>
+  </g>
+  <g id="tratteggio" stroke-width="1.7">
+    <path d="M36 54L36 58M41 54L41 58M46 54L46 58M51 54L51 58M56 54L56 58M60 54L60 58M58 66L64 66M58.5 72L66 72M59 78L68 78M60 84L69 84M57 30L63 30M56 36L62 36M56 42L61 42"/>
+  </g>
+  <g id="chicco">
+    <ellipse cx="15" cy="80" rx="9" ry="12" fill="#96201a" transform="rotate(28 15 80)"/>
+    <path d="M20 70C12 76 20 82 11 90" stroke="#fff6dd" stroke-width="2"/>
+  </g>
+</svg>

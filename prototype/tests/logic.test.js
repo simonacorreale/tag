@@ -27,12 +27,12 @@
     assert(names(g.contains).includes("Cioccolato fondente all'arancia"), 'cioccolato');
   });
 
-  test('COM-04/05: "detersivo" (6) + formato 1,5 l + ordine €/l', () => {
+  test('COM-04/05: "detersivo" (10) + formato 1,5 l + ordine €/l', () => {
     const all = Object.values(groupResults(products, 'detersivo', bought)).flat();
-    assert(all.length === 6, `trovati ${all.length}`);
+    assert(all.length === 10, `trovati ${all.length}`);
     const out = applyCriteria(all, { format: '1,5 l', sort: 'unitAsc' });
     assert(same(out.map((p) => p.unitPrice), [2.6, 3.0, 3.4]), out.map((p) => p.unitPrice));
-    assert(applyCriteria(all, {}).length === 6, 'senza criteri tornano tutti');
+    assert(applyCriteria(all, {}).length === 10, 'senza criteri tornano tutti');
     assert(applyCriteria(products, { loose: true }).every((p) => p.loose) && applyCriteria(products, { loose: true }).length > 0, 'solo sfusi');
   });
 
@@ -54,6 +54,26 @@
     history.forEach((h) => assert(byId(h.productId), h.productId));
     products.filter((p) => p.loose).forEach((p) => assert(p.avgWeightG > 0, p.id));
     assert(products.some((p) => p.soldOut), 'serve almeno un esaurito');
+  });
+
+  test('Reparti: ogni prodotto ha reparto e sottocategoria esistenti, nessuna voce è vuota, le promozioni scontano', () => {
+    const { inDepartment, discount } = App.search;
+    const { departments } = APP_DATA.catalog;
+    assert(departments.length === 15 && departments[0].id === 'promozioni' && departments[1].id === 'top-seller', 'ordine dei reparti');
+    assert(new Set(products.map((p) => p.id)).size === products.length, 'id doppi');
+    products.forEach((p) => {
+      const dept = departments.find((d) => d.id === p.department && !d.only);
+      assert(dept?.subcategories.some((s) => s.id === p.subcategory), `${p.id}: ${p.department}/${p.subcategory}`);
+      if (p.variantOf) {
+        const base = byId(p.variantOf);
+        assert(base && p.name === base.name && p.format === base.format && p.brand !== base.brand, `${p.id}: variante`);
+      }
+      if (p.oldPrice) assert(discount(p) > 0, `${p.id}: sconto`);
+    });
+    departments.forEach((d) => {
+      assert(products.some((p) => inDepartment(p, d)), `vuoto: ${d.id}`);
+      (d.subcategories ?? []).forEach((s) => assert(products.filter((p) => inDepartment(p, d, s.id)).length > 1, `meno di 2 prodotti: ${d.id}/${s.id}`));
+    });
   });
 
   test('Accesso: un errore per campo, poi sessione con i dati dell’account', () => {
@@ -121,8 +141,8 @@
     assert(same([...wash].sort(), ['p27', 'p28', 'p29']), wash.join()); // niente piatti né pavimenti (esaurito)
     assert(wash.at(-1) === 'p29', `prima le altre marche, poi Bianco Puro 3 l: ${wash.join()}`);
     assert(subs('p10').every((id) => byId(id).type === 'latte') && !subs('p10').includes('p12'), 'latte: solo latte disponibile');
-    assert(subs('p01').length === 2 && subs('p01').every((id) => byId(id).type === 'arancia'), 'arance');
-    assert(subs('p25').length === 0, 'caffè: nessuna alternativa');
+    assert(subs('p01').length === 2 && subs('p01').every((id) => byId(id).variantOf === 'p01'), 'arance: lo stesso prodotto di altre marche');
+    assert(same(subs('p33').sort(), ['p33-b', 'p33-c']), 'lime: solo le altre marche');
     assert(carriedQty(byId('p01'), byId('p02'), 5) === 5 && carriedQty(byId('p07'), byId('p08'), 5) === 1, 'quantità');
   });
 

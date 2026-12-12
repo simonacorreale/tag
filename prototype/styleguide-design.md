@@ -30,7 +30,8 @@ The visual language of the prototype. Token values live in `css/variables.css`; 
 
 - **Home screen:** STR-01 lists only Lista · Catalogo · Carrello. The home (requested 2026-11-23) is reached from the brand and is the default route; the main nav is unchanged.
 - **Department filter:** STR-03/04 do not include it. Added as `#/catalogo?reparto=<id>` to make the department tiles work.
-- **Home layout = reference 06 (requested 2026-11-23, "exactly the same page"):** it overrides the exclusions below for the home only — full-width hero slider, "Shop by Lifestyle" band, scrolling shelves with arrows and dots. Still left out: promo codes and discounts, star ratings, diet icons, store picker (no data, outside moment B).
+- **Departments:** the specification has 5. Since 2026-12-12 there are 13 with subcategories (`&sotto=<id>`), plus "Promozioni" and "Top seller", which collect products of every department.
+- **Home layout = reference 06 (requested 2026-11-23, "exactly the same page"):** it overrides the exclusions below for the home only — full-width hero slider, scrolling shelves with arrows and dots. Still left out: promo codes (discounted prices came with "Promozioni" on 2026-12-12), star ratings, diet icons, store picker (no data, outside moment B).
 - **Cart as a drawer:** STR-07 describes a cart screen. Requested 2026-12-10: the cart opens as a side drawer over any screen (3.17), logged in or not; `#/carrello` opens the drawer over the home.
 - **Login before the list:** not in the specification (STR-02 has no login). Requested 2026-11-23: "Lista" shows a gate with one action that opens the header login; logging out empties cart and list.
 - **PRE-04 on home shelves:** the "shop" card variant puts the price before the name, as in reference 06. The catalogue keeps name → price.
@@ -174,6 +175,7 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 └──────────────────────┘
 ```
 
+- **On offer:** tomato tag "↓ −20%" and the previous price struck through after the current one, introduced by "Prezzo precedente" for screen readers.
 - **States:** sold out shows a greyscale image, the ⊘ tag and a disabled button with its reason.
 - **Variant "shop"** (home shelves, reference 06): square white image area, status tag top right, then price (small) → name (1.25rem) → brand · format → stepper → outline "Aggiungi" full width → availability line with a green dot.
 
@@ -234,7 +236,7 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 ### 3.11 Department selector
 
 - **Use:** departments on the home ("showcase") and above the catalogue results ("tiles").
-- **Look:** tiles — 7.5rem tiles, image in a dark-cream square, name below (reference 03). Showcase — big image with shadow, name below, no tile (reference 06). Both scroll in one row on phones.
+- **Look:** tiles — "Tutti" + 15 departments in two rows of 8, image in a dark-cream square, name below (reference 03); up to 64rem one scrolling row that brings the current tile into view. Under the tiles, the subcategories as pills, "Tutto" first. Showcase — big image with shadow, name below, no tile (reference 06). Both scroll in one row on phones. "Promozioni" always comes first among the departments.
 - **States:** hover darker border or underlined name · current department filled green, white text, underlined name · "Tutti" tile in the catalogue.
 
 ### 3.12 Product shelf
@@ -243,11 +245,12 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 - **Look:** `h2` on the left, underlined "Vedi tutti i prodotti" on the right; horizontally scrolling row of "shop" cards, 4 per page (3 on tablets, 2 on phones), snapping to cards; pager below.
 - **States:** pager hidden when everything fits · link omitted when there is no page to open ("Già comprati") · scroll position kept when the cart changes.
 
-### 3.13 Shopping modes
+### 3.13 Drawn icons
 
-- **Use:** the home band that maps reference 06 "Shop by Lifestyle" to the ways the app helps (list, already bought, loose items, search, catalogue).
-- **Look:** full-width dark-cream band, centred `h2`; 6rem pastel circles (state background colours) with an image, title, one muted line.
-- **States:** hover enlarges the circle and underlines the title.
+- **Use:** departments, delivery, payment and header symbols (requested 2026-12-12). They replaced the emoji everywhere except product images. The "Fai la spesa a modo tuo" band that was here was removed the same day.
+- **Look:** inspired by the suits of Neapolitan playing cards — heavy ink outline `#1a1410`, flat red `#d4301f`, yellow `#f4c430`, green `#1f7a43`, blue `#2257a5`, cream `#fff6dd`, engraving-like hatching. Top seller is a cup, Promozioni a coin, Cura della casa a broom drawn like a club.
+- **Files:** one editable SVG each in `assets/icons/reparti/` and `assets/icons/interfaccia/`, 96 × 96, parts in named groups. Interface icons have thicker lines and fewer details, so they read at 18px; those used on green buttons have a cream outline.
+- **Size:** `.art`, 1.25em: it follows the font size of its container. Always decorative (empty `alt`), with a text next to it.
 
 ### 3.14 Account and login page
 
@@ -268,7 +271,7 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 - **Look:** the header address chip is a button with a ▾. It opens a white modal (native `<dialog>`, `--radius-lg`, dark backdrop):
   1. Big bold sans title "Dove ti portiamo la spesa?" + round grey ✕.
   2. Recommended row: green "Consigliato" tag · "Condividi la tua posizione" + one line · light green pill "Condividi".
-  3. Saved addresses separated by hairlines: emoji icon · "Nome - Via, civico" · muted notes for the rider · "✓ In uso" on the current one · round grey ✎ edit button.
+  3. Saved addresses separated by hairlines: drawn icon (3.13) · "Nome - Via, civico" · muted notes for the rider · "✓ In uso" on the current one · round grey ✎ edit button.
   4. Sticky footer, a soft rule above: full-width light green pill "Aggiungi un nuovo indirizzo". The list scrolls under it.
 - **Flow:** a saved address applies at once · ✎ opens the form filled in, "Salva" goes back to the list (if it is the address in use, the header updates too) · "Aggiungi" → street search → house number (required), notes, name → "Consegna qui" saves it on top of the list and uses it · "Condividi" waits ("Cerco…") then opens the form with the simulated position.
 - **States:** search hint under 2 letters · "not in the delivery area" message (yellow) · missing house number written under the field · ← goes back one step · Esc, ✕ or a click on the backdrop closes it and focus returns to the chip · the page under it does not scroll.
@@ -317,10 +320,10 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 
 | Screen | Structure, top to bottom |
 |---|---|
-| Home | Same sequence as reference 06: hero slider (full width) · "Fai la spesa per reparto" showcase · "Fai la spesa a modo tuo" band (full width) · "Già comprati" shelf · one shelf per department. Sections spaced 3rem apart |
+| Home | Same sequence as reference 06: hero slider (full width) · "Fai la spesa per reparto" showcase · "Già comprati" shelf · shelves for Promozioni, Top seller and the departments marked `shelf` in `data/catalog.js`. Sections spaced 3rem apart |
 | "Lista" | Single column, max 32rem: serif `h1` · guiding sentence · text area · primary button · result rows with status |
 | "Accedi" | Centred white sheet, see 3.14 |
-| "Catalogo" | Large pill search · department selector · quick filter for loose items (3.5) · criteria panel · criteria chips · bold result count · groups with `h2` and a card grid |
+| "Catalogo" | Large pill search · department selector · subcategories · quick filter for loose items (3.5) · criteria panel · criteria chips · bold result count · groups with `h2` and a card grid |
 | "Carrello" | Not a screen: side drawer, see 3.17 |
 | "Cassa" | Stepper "Consegna — Pagamento — Fatto" · two columns: step content (3.18 or 3.19) and a sticky white "Il tuo ordine" card (thumbnails, Spesa, Consegna, Totale stimato with a double rule, "Modifica" opens the cart drawer). Tablets and phones: one column, the order card first |
 | "Riepilogo" | Centred white sheet with `--radius-lg` · order number · cream box "Quando / Dove / Pagamento" · compact rows without stepper · Spesa and Consegna lines · total with a double rule above · "Nuova spesa" |
@@ -341,7 +344,7 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 ### 4.4 Footer
 
 - Present on every screen, under the content (requested 2026-12-10). Texts in `data/content.js` → `footer`.
-- Dark-cream band (`--color-surface-alt`, like the home bands), four columns: brand + tagline · "Fai la spesa" (Home, Crea la tua lista, Catalogo, Carrello opening the drawer) · "Reparti" (from `data/catalog.js`) · "Consegna e aiuto" (plain text).
+- Dark-cream band (`--color-surface-alt`, like the home bands), four columns: brand + tagline · "Fai la spesa" (Home, Crea la tua lista, Catalogo, Carrello opening the drawer) · "Reparti" (from `data/catalog.js`, in two columns) · "Consegna e aiuto" (plain text).
 - Green strip: copyright · prototype note · "↑ Torna su" (scrolls up and moves focus to the brand).
 - Current page: bold + underline. Links 44px tall.
 - Tablets: brand on its own row, three columns below. Phones: two columns, help across the full width, strip stacked.
@@ -352,7 +355,7 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 
 ### 5.1 Images
 
-- Today product images are emoji from `data/catalog.js`.
+- Products without a photo show the emoji in `data/catalog.js`.
 - Real photos go in `assets/images/`: product cut out or on a light neutral background, warm light, front or top-down framing, 4:3 ratio.
 - Alt text comes from the data file.
 

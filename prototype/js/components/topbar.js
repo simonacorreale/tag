@@ -4,7 +4,7 @@
 // Phones: menu button + brand + account + cart · address · back + search + round search button; the nav row opens from the menu button.
 // main.js sets `active` and calls update() on every render.
 {
-  const { h, t, icon, money, searchHref, AppElement } = App.dom;
+  const { h, t, icon, picture, uiIcon, money, searchHref, AppElement } = App.dom;
   const { state, cartCount, cartLines } = App.store;
   const { cartTotal } = App.cart;
 
@@ -49,7 +49,7 @@
             'aria-label': t('addressPicker.open', { address: state.address }),
             onclick: () => document.querySelector('sc-address-picker').open(),
           },
-            icon('📍'),
+            icon(uiIcon('indirizzo')),
             h('span', { class: 'topbar__address-text' }, state.address),
             h('span', { class: 'topbar__address-caret', 'aria-hidden': 'true' }, '▾')),
           h('form', { class: 'topbar__search', role: 'search', onsubmit: search },
@@ -59,10 +59,10 @@
             }, icon('←')),
             h('div', { class: 'topbar__search-field' },
               h('label', { class: 'visually-hidden', for: 'header-search' }, t('header.searchLabel')),
-              h('span', { class: 'topbar__search-icon', 'aria-hidden': 'true' }, '⌕'),
+              h('span', { class: 'topbar__search-icon', 'aria-hidden': 'true' }, picture(uiIcon('cerca'))),
               h('input', { id: 'header-search', name: 'q', type: 'search', placeholder: t('header.searchPlaceholder'), autocomplete: 'off' })),
             h('button', { class: 'btn btn--primary topbar__search-submit', type: 'submit' },
-              h('span', { class: 'topbar__search-submit-icon', 'aria-hidden': 'true' }, '⌕'),
+              h('span', { class: 'topbar__search-submit-icon', 'aria-hidden': 'true' }, picture(uiIcon('cerca'))),
               h('span', { class: 'topbar__search-submit-text' }, t('header.searchButton')))),
           h('div', { class: 'topbar__actions' },
             h('sc-account'),
@@ -71,7 +71,7 @@
               'aria-label': t('header.cartLabel', { count, total }),
               onclick: openCart,
             },
-              icon('🛒'),
+              icon(uiIcon('carrello')),
               h('span', { class: 'topbar__cart-total', 'aria-hidden': 'true' }, total),
               icon(`(${count})`)))
         ),

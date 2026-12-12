@@ -5,6 +5,16 @@ window.App = window.App || {};
   const normalize = (s) =>
     s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 
+  /**
+   * Products of a department, or of one of its subcategories.
+   * "Promozioni" and "Top seller" collect products of every department: `only` names the product field that must be set.
+   */
+  const inDepartment = (product, dept, subId = '') =>
+    (dept.only ? Boolean(product[dept.only]) : product.department === dept.id && (!subId || product.subcategory === subId));
+
+  /** Whole-number discount of a product on offer. */
+  const discount = (product) => Math.round((1 - product.price / product.oldPrice) * 100);
+
   /** COM-03: split matches into Già comprati / Il prodotto / Contiene la parola, in that order. */
   function groupResults(products, term, boughtIds) {
     const q = normalize(term);
@@ -41,5 +51,5 @@ window.App = window.App || {};
       });
   }
 
-  App.search = { normalize, groupResults, applyCriteria, transformList };
+  App.search = { normalize, inDepartment, discount, groupResults, applyCriteria, transformList };
 }

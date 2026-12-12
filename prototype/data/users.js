@@ -9,9 +9,9 @@
     "name": "Famiglia Rossi",
     "address": "Via dei Mille, 24",
     "savedAddresses": [
-      { "label": "Casa", "icon": "🏠", "street": "Via dei Mille", "number": "24", "notes": "Citofono Rossi, 3° piano senza ascensore" },
-      { "label": "Lavoro", "icon": "💼", "street": "Via Toledo", "number": "156", "notes": "Portineria al piano terra, chiedere di Giulia" },
-      { "label": "", "icon": "❤️", "street": "Via Foria", "number": "88", "notes": "" }
+      { "label": "Casa", "icon": "assets/icons/interfaccia/casa.svg", "street": "Via dei Mille", "number": "24", "notes": "Citofono Rossi, 3° piano senza ascensore" },
+      { "label": "Lavoro", "icon": "assets/icons/interfaccia/lavoro.svg", "street": "Via Toledo", "number": "156", "notes": "Portineria al piano terra, chiedere di Giulia" },
+      { "label": "", "icon": "assets/icons/interfaccia/preferito.svg", "street": "Via Foria", "number": "88", "notes": "" }
     ],
     "simulatedLocation": { "street": "Via Chiaia", "number": "18" },
     "preparationPoint": "Punto di preparazione",

@@ -46,17 +46,16 @@ a { color: var(--color-primary); }
 .hint { font-size: var(--font-size-sm); color: var(--color-text-muted); }
 .state { padding: var(--space-6); text-align: center; display: grid; gap: var(--space-4); justify-items: center; }
 
+/* drawn icons (assets/icons): sized by the font size of what contains them, like a letter */
+.art { display: inline-block; flex: none; width: 1.25em; height: 1.25em; vertical-align: -0.3em; }
+
 /* 4.2 <sc-home-screen> — reference 06 sequence, wide spacing (reference 01 note: never crowded) */
 .screen--home { gap: calc(var(--space-6) * 1.5); }
 .home-section { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
 .home-section--center > h2 { text-align: center; }
 /* full-width bands inside the centred container; body clips the scrollbar-width overflow of 100vw */
-.screen--home > sc-hero, .home-band { margin-inline: calc(50% - 50vw); }
+.screen--home > sc-hero { margin-inline: calc(50% - 50vw); }
 .screen--home > sc-hero:first-child { margin-top: calc(-1 * var(--space-6)); }
-.home-band {
-  padding: calc(var(--space-6) * 1.5) max(var(--space-4), calc((100vw - var(--container)) / 2 + var(--space-4)));
-  background: var(--color-surface-alt);
-}
 
 /* 4.2 <sc-list-screen> — STR-02 */
 .list-form { display: grid; gap: var(--space-2); max-width: 32rem; }
@@ -65,6 +64,7 @@ a { color: var(--color-primary); }
 
 /* 4.2 <sc-catalog-screen> — STR-03 / PRE-03 */
 .group { display: grid; gap: var(--space-3); padding-top: var(--space-5); border-top: 1px solid var(--color-border); }
+.group__more { justify-self: center; margin-top: var(--space-3); }
 .group__count { font-weight: 400; color: var(--color-text-muted); }
 .results-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .results-count { font-weight: 700; font-size: var(--font-size-lg); }
