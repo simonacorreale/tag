@@ -1,6 +1,6 @@
 'use strict';
 // <sc-topbar> — styleguide 4.1 / STR-01 / PRE-02, layout from reference 06 and the header layout requested on 2026-11-30:
-// brand + address + search with its button + account + cart pill · departments menu + main nav + shortcuts.
+// brand + address + search with its button + account + cart pill · main nav.
 // Phones: menu button + brand + account + cart · address · back + search + round search button; the nav row opens from the menu button.
 // main.js sets `active` and calls update() on every render.
 {
@@ -35,12 +35,6 @@
         this.update();
         document.getElementById('nav-menu-toggle').focus();
       };
-
-      const info = (image, { label, value }, href) => h('a', { class: 'topbar__info', href },
-        h('span', { class: 'topbar__info-image', 'aria-hidden': 'true' }, image),
-        h('span', { class: 'topbar__info-text' },
-          h('span', { class: 'topbar__info-label' }, label),
-          h('span', { class: 'topbar__info-value' }, value)));
 
       return [
         h('div', { class: 'topbar__main' },
@@ -82,21 +76,10 @@
               icon(`(${count})`)))
         ),
 
-        h('div', { class: `topbar__nav${menuOpen ? ' topbar__nav--open' : ''}`, id: 'topbar-nav' },
-          h('nav', { class: 'topbar__nav-main', 'aria-label': t('nav.label') },
-            h('details', { class: 'topbar__menu' },
-              h('summary', {}, t('header.departmentsMenu')),
-              h('ul', { class: 'topbar__menu-list' },
-                state.data.catalog.departments.map((d) => h('li', {},
-                  h('a', { href: `#/catalogo?reparto=${d.id}` },
-                    icon(`${d.image} `), d.name))))),
-            h('ul', { class: 'nav' },
-              h('li', {}, h('a', { href: '#/lista', id: 'nav-list', 'aria-current': current('list') }, t('nav.list'))),
-              h('li', {}, h('a', { href: '#/catalogo', id: 'nav-catalog', 'aria-current': current('catalog') }, t('nav.catalog'))))), // the cart lives in the header pill and the footer, not in the nav
-          h('div', { class: 'topbar__infos', role: 'group', 'aria-label': t('header.secondaryLabel') },
-            info('📝', state.data.content.header.infoList, '#/lista'),
-            info('⚖️', state.data.content.header.infoLoose, '#/catalogo?reparto=frutta-verdura'))
-        ),
+        h('nav', { class: `topbar__nav${menuOpen ? ' topbar__nav--open' : ''}`, id: 'topbar-nav', 'aria-label': t('nav.label') },
+          h('ul', { class: 'nav' },
+            h('li', {}, h('a', { href: '#/lista', id: 'nav-list', 'aria-current': current('list') }, t('nav.list'))),
+            h('li', {}, h('a', { href: '#/catalogo', id: 'nav-catalog', 'aria-current': current('catalog') }, t('nav.catalog'))))), // the cart lives in the header pill and the footer, not in the nav
       ];
     }
   });

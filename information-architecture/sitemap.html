@@ -114,6 +114,7 @@
         title: 'Home', route: '#/', desc: 'Pagina di partenza; ci si arriva anche dal nome nell’header e da qualunque indirizzo sconosciuto.',
         parts: [
           `Hero: ${c.home.slides.map((s) => s.title).join(' · ')}`,
+          `Azioni della hero: ${c.home.heroActions.primary.label} · ${c.home.heroActions.secondary.label}`,
           c.home.departmentsTitle,
           c.home.modesTitle,
           c.home.boughtTitle,
@@ -130,7 +131,7 @@
             children: [
               { title: 'Ricerca', route: '#/catalogo?q=arancia', desc: 'Dalla barra dell’header o del catalogo: risultati divisi in Già comprati, Il prodotto, Contiene la parola.' },
               {
-                title: 'Reparti', route: '#/catalogo?reparto=…', linkable: false, desc: 'Un filtro per ogni reparto del catalogo:',
+                title: 'Reparti', route: '#/catalogo?reparto=…', linkable: false, desc: 'Un filtro per ogni reparto del catalogo. In Frutta e verdura c’è anche “Solo sfusi, a prezzo stimato”.',
                 parts: departments.map((d) => el('a', { href: `${BASE}#/catalogo?reparto=${d.id}` }, `${d.image} ${d.name}`)),
               },
             ],
@@ -156,9 +157,9 @@
       };
 
       const globals = [
-        { title: 'Header', desc: 'In ogni pagina: nome (→ Home), indirizzo, ricerca (→ Catalogo con ?q=), account, carrello, menu Reparti, navigazione Lista · Catalogo · Carrello. Sul telefono la navigazione si apre dal pulsante ☰.' },
+        { title: 'Header', desc: 'In ogni pagina: nome (→ Home), indirizzo, ricerca (→ Catalogo con ?q=), account, carrello, navigazione Crea la tua lista · Catalogo. Sul telefono la navigazione si apre dal pulsante ☰.' },
         { title: 'Account', desc: '“Accedi” nell’header porta alla pagina di accesso; dopo l’accesso diventa il menu con “Esci”. Serve per la Lista; uscire svuota carrello e lista.' },
-        { title: 'Footer', desc: 'In ogni pagina: Fai la spesa (Lista, Catalogo, Carrello), Reparti, Consegna, nota del prototipo e “Torna su”.' },
+        { title: 'Footer', desc: 'In ogni pagina: Fai la spesa (Crea la tua lista, Catalogo, Carrello), Reparti, Consegna, nota del prototipo e “Torna su”.' },
         { title: 'Messaggi', desc: 'Toast di conferma con “Annulla” e annunci per lo screen reader: non sono pagine.' },
       ];
 

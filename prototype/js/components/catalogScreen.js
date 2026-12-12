@@ -1,7 +1,7 @@
 'use strict';
 // <sc-catalog-screen> — STR-03 / STR-04 / COM-03 / COM-04 / COM-05: grouped search and criteria.
 {
-  const { h, t, searchHref, rerender, AppElement } = App.dom;
+  const { h, t, icon, searchHref, rerender, AppElement } = App.dom;
   const { state, boughtIds } = App.store;
   const { groupResults, applyCriteria } = App.search;
   const { say } = App.announcer;
@@ -24,18 +24,26 @@
       }
       const products = state.data.catalog.products.filter((p) => !dept || p.department === dept.id);
       const bought = boughtIds();
+      // "solo sfusi" lives in the address, so links and the back button can carry it
+      const canFilterLoose = !q && Boolean(dept) && products.some((p) => p.loose);
+      const loose = canFilterLoose && this.params.sfusi === '1';
+      const apply = (list) => applyCriteria(list, { ...criteria, loose });
 
       // without a query the catalog shows everything (or the chosen department) in one group
       const raw = q ? groupResults(products, q, bought) : { all: products };
       const all = Object.values(raw).flat();
-      const filtered = Object.fromEntries(Object.entries(raw).map(([k, list]) => [k, applyCriteria(list, criteria)]));
+      const filtered = Object.fromEntries(Object.entries(raw).map(([k, list]) => [k, apply(list)]));
       const count = Object.values(filtered).flat().length;
 
       const setCriterion = (key, value, focusId) => {
         criteria = { ...criteria, [key]: value };
         rerender(focusId);
-        const n = Object.values(raw).flatMap((l) => applyCriteria(l, criteria)).length;
-        say(t('catalog.resultsCount', { n }));
+        say(t('catalog.resultsCount', { n: Object.values(raw).flatMap(apply).length }));
+      };
+      const toggleLoose = () => {
+        history.replaceState(null, '', `#/catalogo?reparto=${dept.id}${loose ? '' : '&sfusi=1'}`);
+        rerender('filter-loose');
+        say(t('catalog.resultsCount', { n: applyCriteria(all, { ...criteria, loose: !loose }).length }));
       };
       const options = (key) => [...new Set(all.map((p) => p[key]))].sort();
 
@@ -62,6 +70,10 @@
           departments, label: t('catalog.departmentsLabel'), allLabel: t('catalog.allDepartments'),
           active: q ? null : dept?.id ?? '',
         }),
+        canFilterLoose && h('div', { class: 'quick-filter' },
+          h('button', { class: 'quick-filter__toggle', type: 'button', id: 'filter-loose', 'aria-pressed': String(loose), onclick: toggleLoose },
+            icon(loose ? '✓' : '⚖️'), t('catalog.looseFilter')),
+          loose && h('p', { class: 'quick-filter__note' }, t('catalog.looseNote'))),
         all.length > 0 && h('sc-criteria-panel', {
           criteria, brands: options('brand'), formats: options('format'), open: panelOpen,
           'oncriteria-change': (e) => setCriterion(e.detail.key, e.detail.value, `crit-${e.detail.key}`),

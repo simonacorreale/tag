@@ -21,9 +21,9 @@ window.App = window.App || {};
     return groups;
   }
 
-  /** COM-04/05: criteria = { brand, format, sort } — empty values mean "not active". */
-  function applyCriteria(list, { brand, format, sort }) {
-    let out = list.filter((p) => (!brand || p.brand === brand) && (!format || p.format === format));
+  /** COM-04/05: criteria = { brand, format, sort, loose } — empty values mean "not active". */
+  function applyCriteria(list, { brand, format, sort, loose }) {
+    let out = list.filter((p) => (!brand || p.brand === brand) && (!format || p.format === format) && (!loose || p.loose));
     if (sort === 'unitAsc') out = [...out].sort((a, b) => a.unitPrice - b.unitPrice);
     return out;
   }

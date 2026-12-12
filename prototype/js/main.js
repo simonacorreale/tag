@@ -46,7 +46,8 @@
     topbar.update();
     footer.active = nav;
     footer.update();
-    if (focus === 'heading') document.getElementById('screen-title')?.focus();
+    // "Cerca prodotto" links (?cerca=1) land straight in the search field
+    if (focus === 'heading') focusById(params.cerca ? 'search-input' : 'screen-title');
     else focusById(keepId);
     document.title = `${t(`nav.${nav}`)} · ${t('app.title')}`;
   }

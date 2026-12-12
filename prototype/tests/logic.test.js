@@ -33,6 +33,7 @@
     const out = applyCriteria(all, { format: '1,5 l', sort: 'unitAsc' });
     assert(same(out.map((p) => p.unitPrice), [2.6, 3.0, 3.4]), out.map((p) => p.unitPrice));
     assert(applyCriteria(all, {}).length === 6, 'senza criteri tornano tutti');
+    assert(applyCriteria(products, { loose: true }).every((p) => p.loose) && applyCriteria(products, { loose: true }).length > 0, 'solo sfusi');
   });
 
   test('COM-07: 3 mele × 180 g a 2,50 €/kg', () => {
@@ -95,10 +96,12 @@
   });
 
   test('Pagamento: controllo del numero, scadenza, CVC, esito delle carte di prova', () => {
-    const { luhn, validateCard, cardResult, formatCardNumber, formatExpiry, cardBrand } = App.delivery;
+    const { isCompleteCardNumber, validateCard, cardResult, formatCardNumber, formatExpiry, cardBrand } = App.delivery;
     const cfg = APP_DATA.delivery;
     const now = new Date(2026, 11, 10);
-    assert(luhn('4242 4242 4242 4242') && !luhn('4242 4242 4242 4241'), 'luhn');
+    assert(isCompleteCardNumber('1234 5678 9012 3456') && isCompleteCardNumber('3712 3456 7890 1234'), '16 cifre qualsiasi');
+    assert(!isCompleteCardNumber('1234 5678 9012 345') && isCompleteCardNumber('371234567890123'), '15 cifre solo American Express');
+    assert(validateCard({ number: '1234', expiry: '12/28', cvc: '123', name: 'Giulia Rossi' }, now).number === 'numberInvalid', 'numero incompleto');
     assert(formatCardNumber('4242424242424242') === '4242 4242 4242 4242' && formatExpiry('1228') === '12/28', 'formato');
     assert(cardBrand('4242') === 'Visa' && cardBrand('5555') === 'Mastercard', 'circuito');
     const ok = { number: '4242 4242 4242 4242', expiry: '12/28', cvc: '123', name: 'Giulia Rossi' };

@@ -1,4 +1,4 @@
-/* <sc-hero> — styleguide 3.10: basket in the centre, title and action over it on a dark green veil; pager below. */
+/* <sc-hero> — styleguide 3.10: basket in the centre, title and two actions over it on a dark green veil; pager below. */
 sc-hero { display: block; }
 .hero__stage {
   --hero-height: clamp(21rem, 50svh, 30rem); /* never the whole screen: the departments below must show */
@@ -6,32 +6,40 @@ sc-hero { display: block; }
   background: var(--color-highlight); overflow: hidden;
 }
 /* sized on the height of the band; the offset balances the transparent margin left for the shadow */
-.hero__image { position: absolute; top: 50%; left: 50%; height: calc(var(--hero-height) * 1.16); width: auto; max-width: none; transform: translate(-50%, -46.5%); }
+.hero__image { position: absolute; top: 50%; left: 50%; height: calc(var(--hero-height) * 0.96); width: auto; max-width: none; transform: translate(-50%, -46.5%); }
 
 .hero__content {
-  position: relative; display: grid; justify-items: center; gap: var(--space-4);
+  position: relative; display: grid; justify-items: center; gap: var(--space-3);
   width: min(40rem, 100%); padding: var(--space-6) var(--space-5);
   color: var(--color-primary-text); text-align: center; text-shadow: 0 1px 12px rgb(9 26 16 / 0.7);
 }
-/* veil: dark behind the words, fading out before the rim so the products stay visible around it */
+/* veil: even behind all the words, blurred at the edges so it fades out before the rim and the products show around it */
 .hero__content::before {
   content: ""; position: absolute; top: 50%; left: 50%; z-index: -1; transform: translate(-50%, -50%);
-  width: calc(var(--hero-height) * 1.56); height: calc(var(--hero-height) * 0.84); /* the inside of the basket */
-  background: radial-gradient(closest-side, rgb(9 26 16 / 0.9) 0%, rgb(9 26 16 / 0.84) 50%, rgb(9 26 16 / 0.45) 78%, rgb(9 26 16 / 0) 100%);
+  width: calc(var(--hero-height) * 1.14); height: calc(var(--hero-height) * 0.42);
+  background: rgb(9 26 16 / 0.8); border-radius: var(--radius-lg); filter: blur(1.25rem);
 }
 .hero__content { isolation: isolate; }
 .hero__text { display: grid; gap: var(--space-1); }
 .hero__eyebrow { font-weight: 600; }
-.hero h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.1; text-wrap: balance; }
+.hero h1 { font-size: min(calc(var(--hero-height) * 0.106), 3.5rem); line-height: 1.1; text-wrap: balance; }
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
 /* ochre: the green primary would disappear on the veil */
 .hero__action {
-  min-height: var(--cta-height); padding-inline: var(--space-6); text-transform: uppercase; letter-spacing: 0.04em; text-shadow: none;
+  min-height: var(--cta-height); padding-inline: var(--space-5); text-transform: uppercase; letter-spacing: 0.04em; text-shadow: none;
   background: var(--color-highlight); border-color: var(--color-highlight); color: var(--color-highlight-text); box-shadow: 0 4px 16px rgb(9 26 16 / 0.5);
 }
 .hero__action:hover { background: var(--color-surface); border-color: var(--color-surface); }
+/* secondary: outline only, so the list stays the first choice */
+.hero__action--secondary { background: rgb(9 26 16 / 0.75); border-color: var(--color-primary-text); color: var(--color-primary-text); }
+.hero__action--secondary:hover { background: var(--color-surface); color: var(--color-text); }
 .hero__action:focus-visible { outline-color: var(--color-primary-text); } /* the blue ring is too dark on the veil */
 
 /* 4.3 phones: the basket is cropped at the sides, the words take two lines */
 @media (max-width: 37.5rem) {
   .hero__stage { --hero-height: clamp(19rem, 44svh, 24rem); }
+  .hero h1 { font-size: 2.25rem; }
+  .hero__content::before { height: calc(var(--hero-height) * 0.56); }
+  .hero__actions { display: grid; gap: var(--space-2); } /* one under the other, same width */
+  .hero__action { min-height: var(--tap-size); }
 }

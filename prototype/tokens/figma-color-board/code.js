@@ -798,8 +798,6 @@ const RECIPES = {
     await single(ct, 'Top bar', async (c) => {
       box(c, { gap: 0, fill: 'surface', w: 1024, minW: 360 });
       sideStroke(c, 'border', 'Bottom');
-      const strip = add(c, F('Avviso', { dir: 'H', justify: 'CENTER', pad: [1, 4], fill: 'primary' }), 'FILL');
-      add(strip, await text('Consegna gratuita sopra i 50 € · scegli tu le sostituzioni', 'Meta/Default', 'primary-text', { name: 'Avviso', center: true }), 'FILL');
       const main = add(c, F('Riga principale', { dir: 'H', gap: 4, pad: [3, 4], align: 'CENTER' }), 'FILL');
       const la = logoAsset();
     if (la) {
@@ -814,10 +812,10 @@ const RECIPES = {
       add(cart, inst(badge));
       const nav = add(c, F('Navigazione', { dir: 'H', gap: 1, pad: [1, 4], align: 'CENTER', wrap: true }), 'FILL');
       sideStroke(nav, 'border', 'Top');
-      add(nav, inst(navItem, { State: 'Current', Label: 'Lista' }));
+      add(nav, inst(navItem, { State: 'Current', Label: 'Crea la tua lista' }));
       add(nav, inst(navItem, { Label: 'Catalogo' }));
       add(nav, inst(navItem, { Label: 'Carrello', Badge: true }));
-    }, { props: [['TEXT', 'Avviso', 'Consegna gratuita sopra i 50 € · scegli tu le sostituzioni'], ['TEXT', 'Totale carrello', '€ 42,30']], desc: spec.comment, css: { '': '.topbar', Avviso: '.topbar__notice', 'Riga principale': '.topbar__main', Marchio: '.brand', Navigazione: '.topbar__nav' } });
+    }, { props: [['TEXT', 'Totale carrello', '€ 42,30']], desc: spec.comment, css: { '': '.topbar', 'Riga principale': '.topbar__main', Marchio: '.brand', Navigazione: '.topbar__nav' } });
   }
 };
 

@@ -194,6 +194,7 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 - **Use:** active search criteria (PRE-07).
 - **Look:** bordered pill, text and `×`, 44px touch area. Horizontally scrollable row on mobile.
 - **States:** hover switches to a white background; removing a chip restores the results.
+- **Quick filter:** "Solo sfusi, a prezzo stimato", a toggle pill under the department selector, only in departments with loose items ("Frutta e verdura"). On: green fill, check mark and a line on the estimated price. Kept in the address as `&sfusi=1`.
 
 ### 3.6 Cart row
 
@@ -224,7 +225,8 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 ### 3.10 Hero
 
 - **Use:** opening of the home; the current slide title is the screen `h1`.
-- **Look:** (requested 2026-12-12, from reference 04, without its offer labels) full-width ochre band (`--color-highlight`) with a horizontal forest-green basket full of Azzicco products in the centre. Over the basket, centred: eyebrow, serif `h1` up to 3.5rem and one uppercase ochre action, all on a dark green veil that fades before the rim. Pager below. The basket is the same on every slide.
+- **Look:** (requested 2026-12-12, from reference 04, without its offer labels) full-width ochre band (`--color-highlight`) with a horizontal forest-green basket full of Azzicco products in the centre. Over the basket, centred: eyebrow, serif `h1` up to 3.5rem and two uppercase actions, all on a dark green veil that fades before the rim. Pager below. Basket and actions are the same on every slide.
+- **Actions:** primary "Scrivi la tua lista", ochre, to the list · secondary "Cerca prodotto", white outline, to the catalogue with the cursor in the search field (`?cerca=1`). Side by side; one under the other on phones.
 - **Height:** half of the screen, 21–30rem (44% and 19–24rem on phones), so the departments below always show. On phones the basket is cropped at the sides.
 - **Image:** `assets/brand/hero/cestino.webp`, transparent, so the band colour is set in CSS. Built from the catalogue photos; every package carries the logo, apple and orange have a sticker with the brand mark.
 - **States:** three slides from `data/content.js`, changed only by the user (no autoplay) · current dot wide and dark.
@@ -289,7 +291,7 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 
 - **Use:** step 2 of the checkout. Nothing is charged and nothing leaves the page; card fields have `autocomplete="off"` so the browser never stores them.
 - **Look:** delivery recap with "Cambia" · two method cards with a radio (card, pay on delivery); the chosen one is green with a 2px border · card form in a white box: number (grouped by 4, brand shown on the right), expiry MM/AA, CVC, holder · full-width "🔒 Paga 12,94 €" (or "Conferma l'ordine" on delivery).
-- **Flow:** validation (Luhn check, expiry, CVC, name) → "Pagamento in corso…" → card declined (test card) → red message and back to the form · accepted → summary. A slot no longer held sends the customer back to step 1.
+- **Flow:** validation (card number with 16 digits, any invented one; 15 for American Express, expiry, CVC, name) → "Pagamento in corso…" → card declined (test card) → red message and back to the form · accepted → summary. A slot no longer held sends the customer back to step 1.
 
 ### 3.20 Substitute picker
 
@@ -305,10 +307,11 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 ### 4.1 Top bar
 
 - Present on every screen, white, two rows (reference 06; its notice strip was removed on 2026-12-12), sticky:
-  1. Header layout requested on 2026-11-30: brand (serif, link to the home) · address chip (📍 delivery address, grey pill, opens the address picker 3.16) · pill search over the catalogue with a green "Cerca" button · account (3.14) · cart pill with total and count, opening the cart drawer (3.17). The "La tua lista" button is gone: row 2 already has "Lista".
-  2. "Reparti" dropdown · pill navigation "Lista" · "Catalogo" · "Carrello" with the tomato count badge (PRE-02), a button that opens the cart drawer · two shortcuts on the right (label + bold value).
+  1. Header layout requested on 2026-11-30: brand (serif, link to the home) · address chip (📍 delivery address, grey pill, opens the address picker 3.16) · pill search over the catalogue with a green "Cerca" button · account (3.14) · cart pill with total and count, opening the cart drawer (3.17). The "La tua lista" button is gone: row 2 already has "Crea la tua lista".
+  2. Pill navigation "Crea la tua lista" · "Catalogo". The "Reparti" dropdown and the loose-items shortcut were removed on 2026-12-12: departments are in the catalogue, loose items are a filter there (3.5).
 - Current item: light green background, bold, underline.
-- Phones, three lines: ☰ menu button (grey circle) · brand · account · cart (icon and count, total in the label) / address chip / ← back (not on the home) · search · round green search button. Row 2 opens under the menu button and closes on navigation; the shortcuts are hidden (they repeat the navigation).
+- Tablets (up to 72rem), three lines: brand · address (cut with an ellipsis when long) · account · cart / search on its own full-width line / row 2 as on desktop. Up to 48rem the cart pill shows only icon and count, with the total in the label.
+- Phones, three lines: ☰ menu button (grey circle) · brand · account · cart (icon and count, total in the label) / address chip / ← back (not on the home) · search · round green search button. Row 2 opens under the menu button and closes on navigation.
 
 ### 4.2 Screens
 
@@ -317,7 +320,7 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 | Home | Same sequence as reference 06: hero slider (full width) · "Fai la spesa per reparto" showcase · "Fai la spesa a modo tuo" band (full width) · "Già comprati" shelf · one shelf per department. Sections spaced 3rem apart |
 | "Lista" | Single column, max 32rem: serif `h1` · guiding sentence · text area · primary button · result rows with status |
 | "Accedi" | Centred white sheet, see 3.14 |
-| "Catalogo" | Large pill search · department selector · criteria panel · criteria chips · bold result count · groups with `h2` and a card grid |
+| "Catalogo" | Large pill search · department selector · quick filter for loose items (3.5) · criteria panel · criteria chips · bold result count · groups with `h2` and a card grid |
 | "Carrello" | Not a screen: side drawer, see 3.17 |
 | "Cassa" | Stepper "Consegna — Pagamento — Fatto" · two columns: step content (3.18 or 3.19) and a sticky white "Il tuo ordine" card (thumbnails, Spesa, Consegna, Totale stimato with a double rule, "Modifica" opens the cart drawer). Tablets and phones: one column, the order card first |
 | "Riepilogo" | Centred white sheet with `--radius-lg` · order number · cream box "Quando / Dove / Pagamento" · compact rows without stepper · Spesa and Consegna lines · total with a double rule above · "Nuova spesa" |
@@ -338,7 +341,7 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 ### 4.4 Footer
 
 - Present on every screen, under the content (requested 2026-12-10). Texts in `data/content.js` → `footer`.
-- Dark-cream band (`--color-surface-alt`, like the home bands), four columns: brand + tagline · "Fai la spesa" (Home, Lista, Catalogo, Carrello opening the drawer) · "Reparti" (from `data/catalog.js`) · "Consegna e aiuto" (plain text).
+- Dark-cream band (`--color-surface-alt`, like the home bands), four columns: brand + tagline · "Fai la spesa" (Home, Crea la tua lista, Catalogo, Carrello opening the drawer) · "Reparti" (from `data/catalog.js`) · "Consegna e aiuto" (plain text).
 - Green strip: copyright · prototype note · "↑ Torna su" (scrolls up and moves focus to the brand).
 - Current page: bold + underline. Links 44px tall.
 - Tablets: brand on its own row, three columns below. Phones: two columns, help across the full width, strip stacked.

@@ -44,17 +44,10 @@ window.App = window.App || {};
   // --- card payment (no real charge) ---
   const digits = (s) => String(s).replace(/\D/g, '');
 
-  /** Luhn checksum, the check digit every real card number carries. */
-  function luhn(number) {
+  /** Any invented number is fine as long as it is complete: 16 digits, or 15 for American Express. */
+  function isCompleteCardNumber(number) {
     const d = digits(number);
-    if (d.length < 13 || d.length > 19) return false;
-    let sum = 0;
-    for (let i = 0; i < d.length; i++) {
-      let n = Number(d[d.length - 1 - i]);
-      if (i % 2 === 1) { n *= 2; if (n > 9) n -= 9; }
-      sum += n;
-    }
-    return sum % 10 === 0;
+    return d.length === 16 || (d.length === 15 && cardBrand(d) === 'American Express');
   }
 
   function cardBrand(number) {
@@ -65,8 +58,8 @@ window.App = window.App || {};
     return 'Carta';
   }
 
-  /** "4242424242424242" → "4242 4242 4242 4242" (max 19 digits). */
-  const formatCardNumber = (value) => digits(value).slice(0, 19).replace(/(\d{4})(?=\d)/g, '$1 ');
+  /** "4242424242424242" → "4242 4242 4242 4242" (max 16 digits). */
+  const formatCardNumber = (value) => digits(value).slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 ');
 
   /** "1228" → "12/28". */
   function formatExpiry(value) {
@@ -78,7 +71,7 @@ window.App = window.App || {};
   function validateCard({ number, expiry, cvc, name }, now) {
     const errors = {};
     if (!digits(number)) errors.number = 'numberEmpty';
-    else if (!luhn(number)) errors.number = 'numberInvalid';
+    else if (!isCompleteCardNumber(number)) errors.number = 'numberInvalid';
     const [mm, yy] = expiry.split('/').map((p) => Number(p));
     if (!expiry.trim()) errors.expiry = 'expiryEmpty';
     else if (!/^\d{2}\/\d{2}$/.test(expiry.trim()) || mm < 1 || mm > 12) errors.expiry = 'expiryInvalid';
@@ -88,11 +81,11 @@ window.App = window.App || {};
     return errors;
   }
 
-  /** Outcome the fake bank gives for a card: a listed test card keeps its result, any other valid card goes through. */
+  /** Outcome the fake bank gives for a card: a listed test card keeps its result, any other complete number goes through. */
   function cardResult(number, cfg) {
     const card = cfg.payment.testCards.find((c) => digits(c.number) === digits(number));
     return card ? card.result : 'ok';
   }
 
-  App.delivery = { days, slotsFor, bookable, dayFrom, expressAvailable, luhn, cardBrand, formatCardNumber, formatExpiry, validateCard, cardResult, digits };
+  App.delivery = { days, slotsFor, bookable, dayFrom, expressAvailable, isCompleteCardNumber, cardBrand, formatCardNumber, formatExpiry, validateCard, cardResult, digits };
 }

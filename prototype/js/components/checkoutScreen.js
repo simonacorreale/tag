@@ -214,7 +214,7 @@
       return [
         Object.keys(errors).length > 0 && h('p', { class: 'field-error', role: 'alert' }, t('checkout.errorsSummary')),
         h('div', { class: 'card-form' },
-          this.renderCardField('number', t('checkout.cardNumber'), numeric('1234 5678 9012 3456', 23), { format: D.formatCardNumber }),
+          this.renderCardField('number', t('checkout.cardNumber'), numeric('1234 5678 9012 3456', 19), { format: D.formatCardNumber }),
           this.renderCardField('expiry', t('checkout.cardExpiry'), numeric('MM/AA', 5), { format: D.formatExpiry }),
           this.renderCardField('cvc', t('checkout.cardCvc'), numeric('123', 4), { format: (v) => D.digits(v).slice(0, 4), hint: t('checkout.cardCvcHint') }),
           this.renderCardField('name', t('checkout.cardName'), { placeholder: 'Giulia Rossi', disabled: busy })),

@@ -9,7 +9,7 @@
   "nav": {
     "label": "Navigazione principale",
     "home": "Home",
-    "list": "Lista",
+    "list": "Crea la tua lista",
     "catalog": "Catalogo",
     "cart": "Carrello",
     "checkout": "Cassa",
@@ -120,17 +120,7 @@
     "searchButton": "Cerca",
     "menu": "Menu",
     "back": "Indietro",
-    "cartLabel": "Carrello: {count} prodotti, totale {total}",
-    "departmentsMenu": "Reparti",
-    "secondaryLabel": "Navigazione secondaria",
-    "infoList": {
-      "label": "Hai una lista?",
-      "value": "Trasformala"
-    },
-    "infoLoose": {
-      "label": "Frutta e verdura sfuse",
-      "value": "Prezzo stimato"
-    }
+    "cartLabel": "Carrello: {count} prodotti, totale {total}"
   },
   "home": {
     "slidesLabel": "In evidenza",
@@ -138,24 +128,28 @@
       "src": "assets/brand/hero/cestino.webp",
       "alt": "Cestino della spesa verde con prodotti Azzicco: latte, olio, pane, pasta, caffè, uova, pomodorini, passata e frutta fresca"
     },
+    "heroActions": {
+      "primary": {
+        "label": "Scrivi la tua lista",
+        "href": "#/lista"
+      },
+      "secondary": {
+        "label": "Cerca prodotto",
+        "href": "#/catalogo?cerca=1"
+      }
+    },
     "slides": [
       {
         "eyebrow": "La spesa della tua famiglia",
-        "title": "Dalla lista al carrello",
-        "action": "Scrivi la lista",
-        "href": "#/lista"
+        "title": "Dalla lista al carrello"
       },
       {
         "eyebrow": "Quello che compri sempre",
-        "title": "Già comprati, in un clic",
-        "action": "Vedi i già comprati",
-        "href": "#/catalogo"
+        "title": "Già comprati, in un clic"
       },
       {
         "eyebrow": "Sfusi a pezzi",
-        "title": "Peso e prezzo, stimati",
-        "action": "Scegli frutta e verdura",
-        "href": "#/catalogo?reparto=frutta-verdura"
+        "title": "Peso e prezzo, stimati"
       }
     ],
     "prev": "Precedente",
@@ -183,14 +177,14 @@
         "tone": "todo",
         "title": "Sfusi a pezzi",
         "text": "Peso e prezzo stimati per te",
-        "href": "#/catalogo?reparto=frutta-verdura"
+        "href": "#/catalogo?reparto=frutta-verdura&sfusi=1"
       },
       {
         "image": "🔎",
         "tone": "soldout",
         "title": "Cerca",
         "text": "Per nome, marca o formato",
-        "href": "#/catalogo"
+        "href": "#/catalogo?cerca=1"
       },
       {
         "image": "🧺",
@@ -230,6 +224,8 @@
     "browseAll": "Tutti i prodotti",
     "departmentsLabel": "Reparti",
     "allDepartments": "Tutti",
+    "looseFilter": "Solo sfusi, a prezzo stimato",
+    "looseNote": "Vedi il prezzo stimato sul peso medio: paghi il peso reale.",
     "resultsCount": "{n} risultati",
     "noResults": "Nessun prodotto corrisponde a «{q}».",
     "noResultsFiltered": "Nessun prodotto rispetta i criteri scelti. Togli un criterio per vedere più risultati.",
@@ -361,7 +357,7 @@
     "cardName": "Intestatario",
     "errors": {
       "numberEmpty": "Scrivi il numero della carta.",
-      "numberInvalid": "Questo numero di carta non è valido: controlla le cifre.",
+      "numberInvalid": "Il numero della carta ha 16 cifre (15 per American Express).",
       "expiryEmpty": "Scrivi la scadenza.",
       "expiryInvalid": "Scrivi la scadenza come MM/AA, ad esempio 08/28.",
       "expiryPast": "Questa carta è scaduta.",

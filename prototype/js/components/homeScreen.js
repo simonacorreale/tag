@@ -18,6 +18,7 @@
       return [
         h('sc-hero', {
           slides: home.slides,
+          actions: home.heroActions,
           label: t('home.slidesLabel'),
           image: home.heroImage,
         }),

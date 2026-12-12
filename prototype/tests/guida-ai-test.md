@@ -16,10 +16,10 @@ Nell'interfaccia non c'è più nessun suggerimento di prova: questi dati li dai 
 |---|---|
 | Account già pronto | `giulia.rossi@esempio.it` · password `spesa2026` |
 | Lista della spesa | latte, pane, mele, limoni |
-| Carta che funziona | 4242 4242 4242 4242 · scadenza futura, per esempio 12/28 · CVC 123 · intestatario Giulia Rossi |
-| Carta rifiutata dalla banca | 4000 0000 0000 0002 · stessi altri dati |
+| Carta che funziona | 16 cifre a caso, per esempio 1234 5678 9012 3456 · scadenza futura, per esempio 12/28 · CVC 123 · intestatario Giulia Rossi |
+| Carta rifiutata dalla banca | 4000 0000 0000 0002 (solo questo numero) · stessi altri dati |
 
-> **Non far usare dati personali veri.** Niente esce dalla pagina e nessun importo viene addebitato, ma il modulo accetta qualsiasi numero di carta valido. Chiedi di usare solo i dati del foglio, anche per la registrazione.
+> **Non far usare dati personali veri.** Niente esce dalla pagina e nessun importo viene addebitato, e il numero della carta può essere inventato: bastano 16 cifre. Chiedi di non scrivere mai quello vero e di usare i dati del foglio anche per la registrazione.
 
 ### Cosa succede da solo durante la spesa
 
@@ -86,7 +86,7 @@ La persona svolge i compiti pensando ad alta voce; tu osservi e non aiuti.
 
 **Chiedi:** "Quanto pagherai di preciso?" La risposta corretta è che il prezzo è stimato e segue il peso reale.
 
-**Osserva:** se ragiona in pezzi o in grammi · se legge l'etichetta "circa" · se si fida della stima.
+**Osserva:** se ragiona in pezzi o in grammi · se legge l'etichetta "circa" · se si fida della stima · se nel reparto "Frutta e verdura" nota il filtro "Solo sfusi, a prezzo stimato" e cosa si aspetta che faccia.
 
 ### 4. Primo clic
 
@@ -94,10 +94,11 @@ Mostra la home, dai un compito e registra solo il primo clic.
 
 | Compito | Primo clic atteso |
 |---|---|
-| "Hai già scritto la lista della spesa: da dove inizi?" | "Lista" nel menu, "Scrivi la lista" o "Trasformala" |
+| "Hai già scritto la lista della spesa: da dove inizi?" | "Crea la tua lista" nel menu o "Scrivi la tua lista" nella home |
 | "Vuoi ricomprare quello che prendi sempre." | "Già comprati" |
 | "Vuoi cambiare l'indirizzo di consegna." | L'indirizzo nell'header |
-| "Vuoi solo frutta e verdura." | Il reparto |
+| "Cerchi un prodotto preciso, il caffè." | "Cerca prodotto" nella home o la ricerca in alto |
+| "Vuoi solo frutta e verdura." | Il reparto nella home o "Catalogo" |
 
 ### 5. Cinque secondi
 
