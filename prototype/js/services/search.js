@@ -3,7 +3,7 @@
 window.App = window.App || {};
 {
   const normalize = (s) =>
-    s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+    s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 
   /** COM-03: split matches into Già comprati / Il prodotto / Contiene la parola, in that order. */
   function groupResults(products, term, boughtIds) {

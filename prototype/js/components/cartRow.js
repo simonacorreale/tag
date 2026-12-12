@@ -2,11 +2,11 @@
 // <sc-cart-row> — styleguide 3.6 / STR-07 / COM-08 / PRE-09: one line per product.
 // compact = summary line: no stepper, no remove.
 {
-  const { h, t, money, focusById, AppElement } = App.dom;
+  const { h, t, icon, money, AppElement } = App.dom;
   const { cartLines, setQty, removeFromCart } = App.store;
   const { cartTotal, linePrice } = App.cart;
   const { estimateText } = App.qtyStepper;
-  const { announce, say } = App.announcer;
+  const { announceRemoval, say } = App.announcer;
 
   customElements.define('sc-cart-row', class extends AppElement {
     line = null; // { product, qty, soldOut }
@@ -31,9 +31,7 @@
       const remove = () => {
         const undo = removeFromCart(product.id);
         document.getElementById('screen-title')?.focus(); // the row is gone; keep focus in the screen
-        announce(t('cart.removed', { name: product.name }), {
-          run: () => { undo(); focusById(`remove-${product.id}`); announce(t('cart.restored', { name: product.name })); },
-        });
+        announceRemoval(product, undo);
       };
 
       return [
@@ -46,7 +44,7 @@
           soldOut && customElements.get('sc-substitute-picker').optionsFor(product).length > 0 && h('button', {
             class: 'btn btn--soft row__substitute', type: 'button', id: `substitute-open-${product.id}`, 'aria-haspopup': 'dialog',
             onclick: () => document.querySelector('sc-substitute-picker').open(product.id, { mode: 'replace' }),
-          }, h('span', { 'aria-hidden': 'true' }, '⇄ '), t('cart.substitute')),
+          }, icon('⇄ '), t('cart.substitute')),
           product.loose && !soldOut && h('span', { class: 'row__note' }, t('cart.looseNote'))
         ),
         h('sc-qty-stepper', {
@@ -64,7 +62,7 @@
           class: 'btn btn--icon btn--remove', type: 'button', id: `remove-${product.id}`,
           'aria-label': t('cart.remove', { name: product.name }),
           onclick: remove,
-        }, h('span', { 'aria-hidden': 'true' }, '×')),
+        }, icon('×')),
       ];
     }
   });

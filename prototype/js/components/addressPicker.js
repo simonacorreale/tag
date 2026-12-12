@@ -5,19 +5,18 @@
 // The modal is a native <dialog> (focus trap, Esc, backdrop). It lives outside the top bar, so app re-renders never close it.
 // Simulated: streets and texts in data/content.js, saved addresses and the "current position" in data/users.js.
 {
-  const { h, t, AppElement } = App.dom;
+  const { h, t, icon, toChildren, createDialog, focusById, AppElement } = App.dom;
   const { state, setAddress, saveAddress, addressText } = App.store;
+  const { normalize } = App.search;
   const { announce, say } = App.announcer;
 
   const MIN_CHARS = 2;
   const LOCATING_MS = 900; // simulated wait for the browser position
-  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  // preventScroll: the <dialog> sits at the end of <body>, a plain focus() would scroll the page down to it
-  const focus = (id) => document.getElementById(id)?.focus({ preventScroll: true });
+  const focus = (id) => focusById(id, { preventScroll: true });
   /** Streets of the delivery area containing the query (accents and case ignored); null below MIN_CHARS. */
   const matchesFor = (text) => {
-    const q = norm(text.trim());
-    return q.length >= MIN_CHARS ? state.data.content.addressPicker.streets.filter((s) => norm(s).includes(q)) : null;
+    const q = normalize(text);
+    return q.length >= MIN_CHARS ? state.data.content.addressPicker.streets.filter((s) => normalize(s).includes(q)) : null;
   };
   const title = (a) => (a.label ? `${a.label} - ${addressText(a)}` : addressText(a));
 
@@ -59,14 +58,13 @@
     // the <dialog> is created once and never moved: taking it out of the page, even to put it back, ends its modal state
     update() {
       if (!this.dialog) {
-        this.dialog = h('dialog', {
+        this.dialog = createDialog({
           class: 'address-modal', 'aria-labelledby': 'address-title',
           onclose: () => focus('address-toggle'),
-          onclick: (e) => { if (e.target === e.currentTarget) this.close(); }, // click on the backdrop
         });
         this.append(this.dialog);
       }
-      this.dialog.replaceChildren(...[this.render()].flat().filter(Boolean));
+      this.dialog.replaceChildren(...toChildren(this.render()));
     }
 
     render() {
@@ -78,12 +76,12 @@
       const head = h('div', { class: 'address-modal__head' },
         step !== 'list' && h('button', {
           class: 'btn btn--icon address-modal__round', type: 'button', id: 'address-back', 'aria-label': t('addressPicker.back'), onclick: back,
-        }, h('span', { 'aria-hidden': 'true' }, '←')),
+        }, icon('←')),
         h('h2', { id: 'address-title' }, t(`addressPicker.${titles[step]}`)),
         h('button', {
           class: 'btn btn--icon address-modal__round', type: 'button', id: 'address-close', 'aria-label': t('addressPicker.close'),
           onclick: () => this.close(),
-        }, h('span', { 'aria-hidden': 'true' }, '✕')));
+        }, icon('✕')));
 
       if (step === 'list') {
         return [head,
@@ -134,12 +132,12 @@
               h('span', { class: 'address-row__text' },
                 h('span', { class: 'address-row__title' }, title(a)),
                 a.notes && h('span', { class: 'address-row__detail' }, a.notes),
-                current && h('span', { class: 'address-row__current' }, h('span', { 'aria-hidden': 'true' }, '✓ '), t('addressPicker.current')))),
+                current && h('span', { class: 'address-row__current' }, icon('✓ '), t('addressPicker.current')))),
             h('button', {
               class: 'btn btn--icon address-modal__round', type: 'button', id: `address-edit-${i}`,
               'aria-label': t('addressPicker.edit', { address: title(a) }),
               onclick: () => { draft = { ...a }; editIndex = i; this.go('details', 'address-number'); },
-            }, h('span', { 'aria-hidden': 'true' }, '✎')));
+            }, icon('✎')));
         }));
     }
 
@@ -208,7 +206,7 @@
 
       return h('form', { class: 'address-modal__form', novalidate: true, onsubmit: submit },
         h('p', { class: 'address-modal__street' },
-          h('span', { 'aria-hidden': 'true' }, '📍 '),
+          icon('📍 '),
           h('strong', {}, draft.street), `, ${state.data.content.addressPicker.city} · `,
           h('button', {
             class: 'btn btn--link', type: 'button', id: 'address-change',

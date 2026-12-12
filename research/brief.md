@@ -10,7 +10,7 @@ tags: [brief, grocery-delivery, basket-building, substitutions, order-receiving]
 confidence: low
 grade: tertiary
 status: complete
-related: [index.md, plan.md, raw/raw-docs/desk/2026-10-10-desk-research-findings.md, raw/raw-docs/interview/2026-10-10-interview-script.md]
+related: [index.md, plan.md, raw/sources/desk/2026-10-10-desk-research-findings.md, raw/sources/interview/2026-10-10-interview-script.md]
 ---
 
 # Redesigning grocery delivery

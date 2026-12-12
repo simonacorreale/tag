@@ -2,7 +2,7 @@
 title: "Evidence — Competitor practice"
 date: 2026-10-10
 activity: desk-research
-source: "web sources, see raw-docs/desk/competitors/sources.md"
+source: "web sources, see sources/desk/competitors/sources.md"
 author: "Simona Correale"
 channel: web
 method: desk research
@@ -10,7 +10,7 @@ tags: [desk-research, evidence, competitors, grocery-delivery, substitutions, de
 confidence: medium
 grade: tertiary
 status: draft
-related: [raw/raw-docs/desk/2026-10-10-desk-research-findings.md, raw/raw-docs/desk/competitors/2026-10-10-desk-research-sources.md, raw/raw-docs/desk/competitors/2026-10-10-desk-research-esselunga-a-casa.md, raw/raw-docs/desk/competitors/2026-10-10-desk-research-coop-easycoop.md, raw/raw-docs/desk/competitors/2026-10-10-desk-research-everli.md, raw/raw-docs/desk/competitors/2026-10-10-desk-research-tesco-ocado.md]
+related: [raw/sources/desk/2026-10-10-desk-research-findings.md, raw/sources/desk/competitors/2026-10-10-desk-research-sources.md, raw/sources/desk/competitors/2026-10-10-desk-research-esselunga-a-casa.md, raw/sources/desk/competitors/2026-10-10-desk-research-coop-easycoop.md, raw/sources/desk/competitors/2026-10-10-desk-research-everli.md, raw/sources/desk/competitors/2026-10-10-desk-research-tesco-ocado.md]
 ---
 
 # Evidence — Competitor practice

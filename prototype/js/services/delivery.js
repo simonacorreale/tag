@@ -1,5 +1,5 @@
 'use strict';
-// Pure logic for booking a delivery slot and for the simulated card payment (no DOM, no state: tested in tests/).
+// Pure logic for booking a delivery slot and for the card payment, which charges nothing (no DOM, no state: tested in tests/).
 // Every function takes the config from data/delivery.js and the current time, so results are reproducible.
 window.App = window.App || {};
 {
@@ -41,7 +41,7 @@ window.App = window.App || {};
     return m >= toMinutes(cfg.express.from) && m <= toMinutes(cfg.express.to);
   }
 
-  // --- simulated card payment ---
+  // --- card payment (no real charge) ---
   const digits = (s) => String(s).replace(/\D/g, '');
 
   /** Luhn checksum, the check digit every real card number carries. */
@@ -94,5 +94,5 @@ window.App = window.App || {};
     return card ? card.result : 'ok';
   }
 
-  App.delivery = { toMinutes, days, slotsFor, bookable, dayFrom, expressAvailable, luhn, cardBrand, formatCardNumber, formatExpiry, validateCard, cardResult, digits };
+  App.delivery = { days, slotsFor, bookable, dayFrom, expressAvailable, luhn, cardBrand, formatCardNumber, formatExpiry, validateCard, cardResult, digits };
 }

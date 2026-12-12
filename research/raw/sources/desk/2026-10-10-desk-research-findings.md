@@ -2,7 +2,7 @@
 title: "Desk research — Redesigning grocery delivery"
 date: 2026-10-10
 activity: desk-research
-source: "web sources, see raw-docs/desk/competitors/sources.md"
+source: "web sources, see sources/desk/competitors/sources.md"
 author: "Simona Correale"
 channel: web
 method: desk research
@@ -10,7 +10,7 @@ tags: [desk-research, grocery-delivery, substitutions, order-receiving, delivery
 confidence: medium
 grade: tertiary
 status: complete
-related: [index.md, brief.md, plan.md, raw/raw-docs/interview/2026-10-10-interview-script.md, notes/2026-10-10-interview-note-federica-franco-p1.md, raw/raw-docs/desk/competitors/2026-10-10-desk-research-competitor-evidence.md, raw/raw-docs/desk/competitors/2026-10-10-desk-research-sources.md]
+related: [index.md, brief.md, plan.md, raw/sources/interview/2026-10-10-interview-script.md, notes/2026-10-10-interview-note-federica-franco-p1.md, raw/sources/desk/competitors/2026-10-10-desk-research-competitor-evidence.md, raw/sources/desk/competitors/2026-10-10-desk-research-sources.md]
 ---
 
 # Desk research — Redesigning grocery delivery
@@ -93,10 +93,10 @@ These are hypotheses to test in the [interviews](../interview/2026-10-10-intervi
 ## Signals
 
 - Shared pain point, substitutions: `notes/2026-10-10-interview-note-federica-franco-p1.md` reports the same pattern as D11 and D12 from one shopper, who accepts most substitutes, protects a few items, and judges a substitute by its brand.
-- Shared pain point, substitutions: `raw/raw-docs/interview/2026-10-10-interview-script.md` builds its hypotheses H1 to H4 on D7, D9, D11, D12, D18 and D19, and its synthesis reports how the first interview answers them.
+- Shared pain point, substitutions: `raw/sources/interview/2026-10-10-interview-script.md` builds its hypotheses H1 to H4 on D7, D9, D11, D12, D18 and D19, and its synthesis reports how the first interview answers them.
 - Shared pain point, stock accuracy: D8 (near real-time stock data) matches the fix P1 asks for in `notes/2026-10-10-interview-note-federica-franco-p1.md`, an app whose stock follows the store.
-- Contradiction with `notes/2026-10-10-interview-note-federica-franco-p1.md` and `raw/raw-docs/interview/2026-10-10-interview-script.md`: the competitor table says Esselunga a Casa offers an upfront choice to accept substitutions or not; P1 says the tick box authorising substitutions was mandatory, with no way to refuse. Both versions are kept. The table gives no source; P1 is recalling a past version of the app.
-- Contradiction with `notes/2026-10-10-interview-note-federica-franco-p1.md` and `raw/raw-docs/interview/2026-10-10-interview-script.md`: the competitor table says Esselunga a Casa controls freshness from a central warehouse; P1 says the order is picked from the nearest store. Both versions are kept.
+- Contradiction with `notes/2026-10-10-interview-note-federica-franco-p1.md` and `raw/sources/interview/2026-10-10-interview-script.md`: the competitor table says Esselunga a Casa offers an upfront choice to accept substitutions or not; P1 says the tick box authorising substitutions was mandatory, with no way to refuse. Both versions are kept. The table gives no source; P1 is recalling a past version of the app.
+- Contradiction with `notes/2026-10-10-interview-note-federica-franco-p1.md` and `raw/sources/interview/2026-10-10-interview-script.md`: the competitor table says Esselunga a Casa controls freshness from a central warehouse; P1 says the order is picked from the nearest store. Both versions are kept.
 
 ## Gaps
 

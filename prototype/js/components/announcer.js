@@ -1,7 +1,7 @@
 'use strict';
 // STR-09 / COM-12: messages announced to assistive tech without moving focus.
 {
-  const { h, t } = App.dom;
+  const { h, t, focusById } = App.dom;
   let timer;
 
   /** Visible <sc-toast>, optionally with an action (e.g. Annulla). */
@@ -17,6 +17,13 @@
     timer = setTimeout(() => region.replaceChildren(), action ? 8000 : 4000);
   }
 
+  /** "Product removed" with an undo that puts the row back and returns focus to it (COM-08). */
+  function announceRemoval({ id, name }, undo) {
+    announce(t('cart.removed', { name }), {
+      run: () => { undo(); focusById(`remove-${id}`); announce(t('cart.restored', { name })); },
+    });
+  }
+
   /** Screen-reader-only status (quantity estimates, result counts). */
   function say(message) {
     const region = document.getElementById('sr-status');
@@ -24,5 +31,5 @@
     requestAnimationFrame(() => (region.textContent = message));
   }
 
-  App.announcer = { announce, say };
+  App.announcer = { announce, announceRemoval, say };
 }

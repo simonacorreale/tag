@@ -183,7 +183,7 @@
           "alpha": 1,
           "hex": "#E8A83E"
         },
-        "$description": "Badge stima 'circa' nello stepper  [primitivo: ochre/400]"
+        "$description": "Badge stima 'circa' nello stepper; fondo della hero  [primitivo: ochre/400]"
       },
       "highlight-text": {
         "$type": "color",
@@ -353,35 +353,7 @@
           "alpha": 1,
           "hex": "#7A4B00"
         },
-        "$description": "? Da scegliere: testo; etichetta PROVA  [primitivo: ochre/800]"
-      },
-      "test-bg": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            1,
-            0.9843,
-            0.9176
-          ],
-          "alpha": 1,
-          "hex": "#FFFBEA"
-        },
-        "$description": "Sfondo test tool  [primitivo: ochre/50]"
-      },
-      "test-border": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.7255,
-            0.5412,
-            0
-          ],
-          "alpha": 1,
-          "hex": "#B98A00"
-        },
-        "$description": "Bordo tratteggiato test tool  [primitivo: ochre/600]"
+        "$description": "? Da scegliere: testo  [primitivo: ochre/800]"
       },
       "disabled-bg": {
         "$type": "color",

@@ -2,7 +2,7 @@
 title: "Competitor — Esselunga a Casa"
 date: 2026-10-10
 activity: desk-research
-source: "desk research, see raw-docs/desk/competitors/sources.md; interviews P1, P2"
+source: "desk research, see sources/desk/competitors/sources.md; interviews P1, P2"
 author: "Simona Correale"
 channel: web
 method: desk research
@@ -10,7 +10,7 @@ tags: [desk-research, competitor, esselunga, direct-chain, grocery-delivery, sub
 confidence: low
 grade: tertiary
 status: draft
-related: [raw/raw-docs/desk/2026-10-10-desk-research-findings.md, raw/raw-docs/desk/competitors/2026-10-10-desk-research-competitor-evidence.md, raw/raw-docs/interview/2026-10-10-interview-script.md, notes/2026-10-10-interview-note-federica-franco-p1.md, notes/2026-10-25-interview-note-luca-volpi-p2.md]
+related: [raw/sources/desk/2026-10-10-desk-research-findings.md, raw/sources/desk/competitors/2026-10-10-desk-research-competitor-evidence.md, raw/sources/interview/2026-10-10-interview-script.md, notes/2026-10-10-interview-note-federica-franco-p1.md, notes/2026-10-25-interview-note-luca-volpi-p2.md]
 ---
 
 # Competitor — Esselunga a Casa

@@ -1,6 +1,6 @@
 # Dati
 
-Ogni testo e contenuto del prototipo viene da questi file. Modifica un file, ricarica la pagina e l'interfaccia si aggiorna ovunque quel dato è usato. Sono tutti **dati di prova**: non vengono dalla ricerca (vedi `prompt/prototype_specification.md` §7, "Test data").
+Ogni testo e contenuto del prototipo viene da questi file. Modifica un file, ricarica la pagina e l'interfaccia si aggiorna ovunque quel dato è usato. Sono tutti **dati di prova**: non vengono dalla ricerca (vedi `specifications/prototype_specification.md` §7, "Test data").
 
 ## Formato
 
@@ -19,8 +19,9 @@ Sono `.js` e non `.json` perché il browser non permette di leggere file JSON ap
 |------|----------|----------|
 | `content.js` | Tutte le etichette, i messaggi e i titoli. I segnaposto `{name}` si riempiono a runtime. | `t('percorso.chiave')` in JS, `data-text="percorso.chiave"` in `index.html` |
 | `catalog.js` | `departments` (reparti) e `products` | catalogo, schede, carrello |
-| `users.js` | `account` (login simulato: nome, email, password di prova) e la famiglia: `address` (indirizzo di consegna iniziale), `savedAddresses` (indirizzi salvati nella modale: `label`, `icon`, `street`, `number`, `notes`), `simulatedLocation` (via e civico restituiti da "Condividi la posizione"), `history` (storico acquisti) e `sampleList` | header (indirizzo), schermata Lista, gruppo "Già comprati" |
-| `delivery.js` | Prenotazione della consegna e pagamento simulato: `daysAhead` (giorni prenotabili oltre oggi), `leadMinutes` (preavviso minimo per le fasce di oggi), `holdMinutes` (per quanto la fascia resta riservata), `express` (consegna rapida: minuti, costo, orari), `windows` (fasce con orari, costo, `green`), `full` e `fewLeft` (fasce complete o con ultimi posti: `day` = giorni da oggi, `from` = inizio fascia), `payment` (carte di prova con esito, codice della banca, attese simulate) | schermata Cassa, riepilogo |
+| `users.js` | `account` (account già pronto: nome, email, password) e la famiglia: `address` (indirizzo di consegna iniziale), `savedAddresses` (indirizzi salvati nella modale: `label`, `icon`, `street`, `number`, `notes`), `simulatedLocation` (via e civico restituiti da "Condividi la posizione") e `history` (storico acquisti) | header (indirizzo), schermata Lista, gruppo "Già comprati" |
+| `delivery.js` | Prenotazione della consegna e pagamento: `daysAhead` (giorni prenotabili oltre oggi), `leadMinutes` (preavviso minimo per le fasce di oggi), `holdMinutes` (per quanto la fascia resta riservata), `express` (consegna rapida: minuti, costo, orari), `windows` (fasce con orari, costo, `green`), `full` e `fewLeft` (fasce complete o con ultimi posti: `day` = giorni da oggi, `from` = inizio fascia), `payment` (`testCards`: carte con esito fisso, ogni altra carta valida va a buon fine; `processingMs`: attesa) | schermata Cassa, riepilogo |
+| `scenario.js` | `soldOut`: l'esaurimento durante la spesa. `afterActions` = dopo quante interazioni con il carrello (aggiungere, cambiare quantità, togliere, aprire il carrello; una lista intera vale 1; `0` lo disattiva), `minProducts` = prodotti minimi nel carrello, `delayMs` = attesa dopo l'ultima interazione | `js/components/soldOutScenario.js` |
 
 ## `catalog.js` → `products[]`
 
@@ -44,7 +45,6 @@ Sono `.js` e non `.json` perché il browser non permette di leggere file JSON ap
 | Campo | Note |
 |-------|------|
 | `history[]` | `{ listItem, productId, qty }` — una riga di lista uguale a `listItem` (maiuscole e accenti ignorati) diventa `qty` × quel prodotto |
-| `sampleList[]` | Le voci inserite da "Usa la lista di esempio" |
 
 ## Aggiungere
 

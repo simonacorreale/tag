@@ -1,7 +1,7 @@
 'use strict';
 // <sc-catalog-screen> — STR-03 / STR-04 / COM-03 / COM-04 / COM-05: grouped search and criteria.
 {
-  const { h, t, rerender, AppElement } = App.dom;
+  const { h, t, searchHref, rerender, AppElement } = App.dom;
   const { state, boughtIds } = App.store;
   const { groupResults, applyCriteria } = App.search;
   const { say } = App.announcer;
@@ -50,15 +50,13 @@
       const groupTitle = (key) => (key === 'all' ? dept?.name ?? t('catalog.browseAll') : t(`catalog.groups.${key}`));
       const order = q ? GROUPS : ['all'];
 
-      this.className = 'screen';
-      this.setAttribute('role', 'region');
-      this.setAttribute('aria-labelledby', 'screen-title');
+      this.setRegion('screen');
 
       return [
         h('h1', { id: 'screen-title', tabindex: '-1' }, t('catalog.title')),
         h('sc-search-bar', {
           query: q,
-          'onsearch-submit': (e) => (location.hash = e.detail ? `#/catalogo?q=${encodeURIComponent(e.detail)}` : '#/catalogo'),
+          'onsearch-submit': (e) => (location.hash = searchHref(e.detail)),
         }),
         h('sc-category-nav', {
           departments, label: t('catalog.departmentsLabel'), allLabel: t('catalog.allDepartments'),

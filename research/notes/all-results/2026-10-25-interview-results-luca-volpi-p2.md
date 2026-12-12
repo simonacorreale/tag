@@ -10,12 +10,12 @@ tags: [interview, grocery-delivery, p2, basket-building, search, ai-assistant, s
 confidence: medium
 grade: secondary
 status: complete
-related: [index.md, plan.md, raw/raw-docs/interview/2026-10-10-interview-script.md, notes/2026-10-25-interview-note-luca-volpi-p2.md, raw/raw-docs/interview/luca-volpi/2026-10-25-interview-transcript-luca-volpi-p2.md]
+related: [index.md, plan.md, raw/sources/interview/2026-10-10-interview-script.md, notes/2026-10-25-interview-note-luca-volpi-p2.md, raw/sources/interview/luca-volpi/2026-10-25-interview-transcript-luca-volpi-p2.md]
 ---
 
 # Interview results — P2 Luca Volpi
 
-What the interview with P2 Luca Volpi shows, moment by moment. Built from two files only: the note `notes/2026-10-25-interview-note-luca-volpi-p2.md` and the transcript `raw/raw-docs/interview/luca-volpi/2026-10-25-interview-transcript-luca-volpi-p2.md`.
+What the interview with P2 Luca Volpi shows, moment by moment. Built from two files only: the note `notes/2026-10-25-interview-note-luca-volpi-p2.md` and the transcript `raw/sources/interview/luca-volpi/2026-10-25-interview-transcript-luca-volpi-p2.md`.
 
 Every result names the guide question it comes from (Q1 to Q22). There is one recording only. Quotes are English translations of the Italian transcript.
 
@@ -90,7 +90,7 @@ Questions are those of `plan.md`.
 | RQ3 | What makes a substitution acceptable? | Not asked. He is not brand-loyal and names no protected product (B4, S5). |
 | RQ4 | How do people choose a window and what goes wrong on delivery day? | Around family commitments. The problem is committing to be home in advance, not the delivery itself (R1, R2, R5). |
 | RQ5 | How do people judge freshness? | By comparison: fresher than store shelves and than other services (R4). |
-| RQ6 | How do services handle the three moments? | Not an interview question. See `raw/raw-docs/desk/competitors/2026-10-10-desk-research-competitor-evidence.md`. |
+| RQ6 | How do services handle the three moments? | Not an interview question. See `raw/sources/desk/competitors/2026-10-10-desk-research-competitor-evidence.md`. |
 
 ## Hypotheses
 

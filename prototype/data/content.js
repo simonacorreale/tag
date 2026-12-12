@@ -13,32 +13,45 @@
     "catalog": "Catalogo",
     "cart": "Carrello",
     "checkout": "Cassa",
+    "login": "Accedi"
   },
   "auth": {
-    "login": "Accedi",
-    "panelLabel": "Accedi al tuo account",
-    "step": "Passo {n} di 2",
-    "emailTitle": "Qual è la tua email?",
-    "emailLabel": "Email",
-    "continue": "Continua",
-    "passwordTitle": "Inserisci la password",
-    "passwordLabel": "Password",
-    "changeEmail": "Cambia email",
-    "submit": "Accedi",
-    "loading": "Accesso in corso…",
-    "demoHint": "Account di prova: {email} · {password}",
-    "close": "Chiudi",
+    "modesLabel": "Accedi o crea un account",
+    "login": {
+      "tab": "Accedi",
+      "title": "Accedi al tuo account",
+      "intro": "Ritrovi i prodotti che compri di solito e fai la spesa dalla tua lista.",
+      "submit": "Accedi",
+      "loading": "Accesso in corso…",
+      "done": "Ciao {name}, accesso effettuato."
+    },
+    "register": {
+      "tab": "Crea un account",
+      "title": "Crea il tuo account",
+      "intro": "Bastano nome, email e password.",
+      "submit": "Crea account",
+      "loading": "Creazione in corso…",
+      "done": "Ciao {name}, il tuo account è pronto."
+    },
+    "fields": {
+      "name": "Nome",
+      "email": "Email",
+      "password": "Password"
+    },
+    "passwordHint": "Almeno 8 caratteri.",
     "errors": {
+      "nameEmpty": "Scrivi il tuo nome.",
       "emailEmpty": "Scrivi la tua email.",
       "emailInvalid": "Questa email non sembra valida: controlla la chiocciola e il dominio.",
-      "emailUnknown": "Non c’è un account con questa email.",
+      "emailUnknown": "Non c’è un account con questa email. Controllala o crea un account.",
+      "emailTaken": "C’è già un account con questa email: accedi o usane un’altra.",
       "passwordEmpty": "Scrivi la password.",
-      "password": "Password non corretta. Riprova."
+      "passwordShort": "La password deve avere almeno 8 caratteri.",
+      "passwordWrong": "Password non corretta. Riprova."
     },
     "greeting": "Ciao, {name}",
     "accountMenu": "Il tuo account",
     "logout": "Esci",
-    "welcome": "Ciao {name}, accesso effettuato.",
     "loggedOut": "Hai chiuso la sessione.",
     "gateText": "Per trasformare la lista in carrello usiamo gli acquisti della tua famiglia: accedi al tuo account per continuare.",
     "gateAction": "Accedi per scrivere la lista"
@@ -102,13 +115,11 @@
     "backToTop": "Torna su"
   },
   "header": {
-    "notice": "Scrivi la lista come su un foglio: quello che hai già comprato torna da solo",
     "searchLabel": "Cerca nel catalogo",
     "searchPlaceholder": "Cerca un prodotto…",
     "searchButton": "Cerca",
     "menu": "Menu",
     "back": "Indietro",
-    "addressLabel": "Indirizzo di consegna",
     "cartLabel": "Carrello: {count} prodotti, totale {total}",
     "departmentsMenu": "Reparti",
     "secondaryLabel": "Navigazione secondaria",
@@ -123,6 +134,10 @@
   },
   "home": {
     "slidesLabel": "In evidenza",
+    "heroImage": {
+      "src": "assets/brand/hero/cestino.webp",
+      "alt": "Cestino della spesa verde con prodotti Azzicco: latte, olio, pane, pasta, caffè, uova, pomodorini, passata e frutta fresca"
+    },
     "slides": [
       {
         "eyebrow": "La spesa della tua famiglia",
@@ -195,7 +210,6 @@
     "fieldLabel": "Voci della lista",
     "fieldHint": "Una voce per riga, per esempio: latte",
     "submit": "Trasforma in carrello",
-    "useSample": "Usa la lista di esempio",
     "resultsTitle": "Esito",
     "added": "aggiunto",
     "toChoose": "da scegliere",
@@ -301,18 +315,12 @@
     "total": "Totale",
     "confirm": "Prenota la consegna",
     "confirmDisabled": "Serve almeno un prodotto disponibile per confermare.",
-    "testTool": {
-      "label": "Prova",
-      "description": "Strumento di prova: simula un prodotto che si esaurisce dopo essere stato messo nel carrello.",
-      "action": "Simula esaurimento",
-      "done": "{name} ora è esaurito.",
-      "nothing": "Nessun prodotto disponibile da esaurire."
-    }
+    "soldOutNow": "{name} è appena terminato: lo abbiamo escluso dal totale.",
+    "soldOutOpen": "Vedi carrello"
   },
   "checkout": {
     "stepsLabel": "Passaggi dell'ordine",
     "steps": ["Consegna", "Pagamento", "Fatto"],
-    "stepStatus": "Passo {n} di {total}",
     "deliveryTitle": "Quando ti portiamo la spesa?",
     "deliveryIntro": "Scegli una fascia oraria: te la teniamo da parte per {minutes} minuti mentre completi il pagamento.",
     "addressLabel": "Consegna a",
@@ -361,22 +369,12 @@
       "cvcInvalid": "Il CVC ha 3 cifre (4 per American Express).",
       "nameEmpty": "Scrivi il nome come appare sulla carta.",
       "declined": "La banca ha rifiutato il pagamento: nessun addebito. Prova con un'altra carta o paga alla consegna.",
-      "otp": "Il codice non è corretto. Riprova.",
       "expired": "La fascia non è più riservata: scegline un'altra."
     },
     "errorsSummary": "Controlla i campi evidenziati.",
-    "testTitle": "Pagamento simulato",
-    "testText": "Nessun addebito e nessun dato esce dalla pagina. Carte di prova (scadenza futura, CVC qualsiasi):",
-    "testOtp": "Codice della banca: {otp}",
     "pay": "Paga {total}",
     "placeCod": "Conferma l'ordine",
     "processing": "Pagamento in corso…",
-    "otpTitle": "Conferma con la tua banca",
-    "otpText": "Abbiamo inviato un codice di 6 cifre al numero {phone} per autorizzare {total} su {card}.",
-    "otpLabel": "Codice di verifica",
-    "otpConfirm": "Autorizza",
-    "otpVerifying": "Verifica in corso…",
-    "otpCancel": "Annulla e torna alla carta",
     "asideTitle": "Il tuo ordine",
     "asideItems": "{count} prodotti",
     "editCart": "Modifica",
@@ -401,13 +399,7 @@
     "deliveryFee": "Consegna",
     "looseNote": "I prodotti sfusi hanno un prezzo stimato: il prezzo finale segue il peso reale.",
     "total": "Totale stimato",
-    "newOrder": "Nuova spesa",
-    "confirmed": "Ordine confermato."
-  },
-  "states": {
-    "loading": "Caricamento…",
-    "error": "Impossibile caricare i dati del prototipo.",
-    "retry": "Riprova"
+    "newOrder": "Nuova spesa"
   },
   "format": {
     "locale": "it-IT",

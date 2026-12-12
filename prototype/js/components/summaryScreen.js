@@ -1,7 +1,7 @@
 'use strict';
 // <sc-summary-screen> — STR-08 / COM-11: paid order (number, when, where, payment) and "Nuova spesa".
 {
-  const { h, t, money, AppElement } = App.dom;
+  const { h, t, icon, money, AppElement } = App.dom;
   const { state, resetSession } = App.store;
   const { cartTotal } = App.cart;
   const { resetList } = App.listScreen;
@@ -16,9 +16,7 @@
 
       const { lines, booking, payment, address, number } = order;
       const subtotal = cartTotal(lines);
-      this.className = 'screen screen--sheet';
-      this.setAttribute('role', 'region');
-      this.setAttribute('aria-labelledby', 'screen-title');
+      this.setRegion('screen screen--sheet');
 
       const fact = (icon, label, value) => h('div', { class: 'summary-fact' },
         h('span', { class: 'summary-fact__icon', 'aria-hidden': 'true' }, icon),
@@ -26,7 +24,7 @@
 
       return [
         h('h1', { id: 'screen-title', tabindex: '-1' },
-          h('span', { 'aria-hidden': 'true' }, '✓ '), t('summary.title')),
+          icon('✓ '), t('summary.title')),
         h('p', { class: 'lead' }, t('summary.intro')),
         h('p', { class: 'summary-number' }, t('summary.number', { number })),
         h('dl', { class: 'summary-facts' },

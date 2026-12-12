@@ -10,7 +10,7 @@ tags: [interview, interview-transcript, grocery-delivery, p1, raw]
 confidence: medium
 grade: primary
 status: needs-review
-related: [index.md, plan.md, raw/raw-docs/interview/2026-10-10-interview-script.md, notes/2026-10-10-interview-note-federica-franco-p1.md]
+related: [index.md, plan.md, raw/sources/interview/2026-10-10-interview-script.md, notes/2026-10-10-interview-note-federica-franco-p1.md]
 ---
 
 # Interview transcript — Federica (P1)

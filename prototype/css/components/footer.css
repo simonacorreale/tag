@@ -1,4 +1,4 @@
-/* <sc-footer> — styleguide 4.4: dark-cream band (like the home bands) + green strip (like the header notice). */
+/* <sc-footer> — styleguide 4.4: dark-cream band (like the home bands) + green strip. */
 sc-footer { display: block; }
 .footer {
   --row-pad: max(var(--space-4), calc((100% - var(--container)) / 2 + var(--space-4))); /* align rows to the container */

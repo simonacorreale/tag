@@ -21,9 +21,7 @@
 
     render() {
       const titleId = `shelf-${this.shelfId}`;
-      this.className = 'shelf';
-      this.setAttribute('role', 'region');
-      this.setAttribute('aria-labelledby', titleId);
+      this.setRegion('shelf', titleId);
 
       let timer;
       this.track = h('div', {

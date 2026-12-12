@@ -37,9 +37,6 @@
       { "number": "4242 4242 4242 4242", "result": "ok", "note": "va a buon fine" },
       { "number": "4000 0000 0000 0002", "result": "declined", "note": "rifiutata dalla banca" }
     ],
-    "otp": "123456",
-    "phoneHint": "••• ••• ••89",
-    "processingMs": 1200,
-    "verifyingMs": 800
+    "processingMs": 1200
   }
 };

@@ -2,7 +2,7 @@
 title: "Desk research results — Everli"
 date: 2026-10-10
 activity: desk-research
-source: "raw-docs/desk/competitors/everli.md, raw-docs/desk/competitors/evidence.md, raw-docs/desk/desk.md"
+source: "sources/desk/competitors/everli.md, sources/desk/competitors/evidence.md, sources/desk/desk.md"
 author: "Simona Correale"
 channel: web
 method: desk research
@@ -10,12 +10,12 @@ tags: [desk-research, results, competitor, everli, marketplace, personal-shopper
 confidence: low
 grade: secondary
 status: complete
-related: [notes/all-results/2026-10-10-desk-research-results.md, raw/raw-docs/desk/competitors/2026-10-10-desk-research-everli.md, raw/raw-docs/desk/competitors/2026-10-10-desk-research-competitor-evidence.md]
+related: [notes/all-results/2026-10-10-desk-research-results.md, raw/sources/desk/competitors/2026-10-10-desk-research-everli.md, raw/sources/desk/competitors/2026-10-10-desk-research-competitor-evidence.md]
 ---
 
 # Desk research results — Everli
 
-Marketplace: a personal shopper buys in the store of a partner chain. Built from `raw/raw-docs/desk/competitors/2026-10-10-desk-research-everli.md`, the competitor table in `raw/raw-docs/desk/competitors/2026-10-10-desk-research-competitor-evidence.md` and finding D20 in `raw/raw-docs/desk/2026-10-10-desk-research-findings.md`.
+Marketplace: a personal shopper buys in the store of a partner chain. Built from `raw/sources/desk/competitors/2026-10-10-desk-research-everli.md`, the competitor table in `raw/sources/desk/competitors/2026-10-10-desk-research-competitor-evidence.md` and finding D20 in `raw/sources/desk/2026-10-10-desk-research-findings.md`.
 
 ## Main result
 

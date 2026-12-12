@@ -241,19 +241,6 @@
       }
     },
     "ochre": {
-      "50": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            1,
-            0.9843,
-            0.9176
-          ],
-          "alpha": 1,
-          "hex": "#FFFBEA"
-        }
-      },
       "100": {
         "$type": "color",
         "$value": {
@@ -278,19 +265,6 @@
           ],
           "alpha": 1,
           "hex": "#E8A83E"
-        }
-      },
-      "600": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.7255,
-            0.5412,
-            0
-          ],
-          "alpha": 1,
-          "hex": "#B98A00"
         }
       },
       "800": {
@@ -429,7 +403,7 @@
       "highlight": {
         "$type": "color",
         "$value": "{primitive.ochre.400}",
-        "$description": "Badge stima 'circa' nello stepper"
+        "$description": "Badge stima 'circa' nello stepper; fondo della hero"
       },
       "highlight-text": {
         "$type": "color",
@@ -491,17 +465,7 @@
       "todo-text": {
         "$type": "color",
         "$value": "{primitive.ochre.800}",
-        "$description": "? Da scegliere: testo; etichetta PROVA"
-      },
-      "test-bg": {
-        "$type": "color",
-        "$value": "{primitive.ochre.50}",
-        "$description": "Sfondo test tool"
-      },
-      "test-border": {
-        "$type": "color",
-        "$value": "{primitive.ochre.600}",
-        "$description": "Bordo tratteggiato test tool"
+        "$description": "? Da scegliere: testo"
       },
       "disabled-bg": {
         "$type": "color",

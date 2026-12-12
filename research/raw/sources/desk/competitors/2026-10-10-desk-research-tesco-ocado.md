@@ -2,7 +2,7 @@
 title: "Competitor — Tesco / Ocado"
 date: 2026-10-10
 activity: desk-research
-source: "desk research, see raw-docs/desk/competitors/sources.md"
+source: "desk research, see sources/desk/competitors/sources.md"
 author: "Simona Correale"
 channel: web
 method: desk research
@@ -10,7 +10,7 @@ tags: [desk-research, competitor, tesco, ocado, international-reference, uk, gro
 confidence: medium
 grade: tertiary
 status: draft
-related: [raw/raw-docs/desk/2026-10-10-desk-research-findings.md, raw/raw-docs/desk/competitors/2026-10-10-desk-research-competitor-evidence.md, raw/raw-docs/interview/2026-10-10-interview-script.md]
+related: [raw/sources/desk/2026-10-10-desk-research-findings.md, raw/sources/desk/competitors/2026-10-10-desk-research-competitor-evidence.md, raw/sources/interview/2026-10-10-interview-script.md]
 ---
 
 # Competitor — Tesco / Ocado

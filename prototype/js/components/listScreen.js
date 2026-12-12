@@ -12,7 +12,7 @@
 
   customElements.define('sc-list-screen', class extends AppElement {
     render() {
-      const { history, sampleList } = state.data.users.household;
+      const { history } = state.data.users.household;
 
       const submit = (e) => {
         e.preventDefault();
@@ -37,21 +37,16 @@
       });
       textarea.value = draft;
 
-      this.className = 'screen';
-      this.setAttribute('role', 'region');
-      this.setAttribute('aria-labelledby', 'screen-title');
+      this.setRegion('screen');
 
       const header = [
         h('h1', { id: 'screen-title', tabindex: '-1' }, t('list.title')),
         h('p', { class: 'lead' }, t('list.intro')),
       ];
 
-      // the list uses the household history, so it needs the (simulated) account
+      // the list uses the household history, so it needs the account
       if (!state.user) {
-        return [header, h('sc-empty-state', {
-          text: t('auth.gateText'), actionLabel: t('auth.gateAction'), actionId: 'list-login',
-          'onempty-action': () => document.querySelector('sc-account').openPanel(),
-        })];
+        return [header, h('sc-empty-state', { text: t('auth.gateText'), actionLabel: t('auth.gateAction'), actionHref: '#/accedi' })];
       }
 
       return [
@@ -61,13 +56,7 @@
           h('p', { class: 'hint', id: 'list-hint' }, t('list.fieldHint')),
           textarea,
           error && h('p', { class: 'field-error', id: 'list-error', role: 'alert' }, t('list.empty')),
-          h('div', { class: 'button-row' },
-            h('button', { class: 'btn btn--primary', type: 'submit', id: 'list-submit' }, t('list.submit')),
-            h('button', {
-              class: 'btn', type: 'button', id: 'list-sample',
-              onclick: () => { draft = sampleList.join('\n'); error = false; rerender('list-input'); },
-            }, t('list.useSample'))
-          )
+          h('button', { class: 'btn btn--primary', type: 'submit', id: 'list-submit' }, t('list.submit'))
         ),
         results && h('section', { class: 'list-results', 'aria-labelledby': 'list-results-title' },
           h('h2', { id: 'list-results-title', tabindex: '-1' }, t('list.resultsTitle')),

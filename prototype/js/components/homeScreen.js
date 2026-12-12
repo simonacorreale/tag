@@ -13,15 +13,13 @@
       const bought = boughtIds();
       const boughtProducts = [...bought].map(getProduct).filter(Boolean);
 
-      this.className = 'screen screen--home';
-      this.setAttribute('role', 'region');
-      this.setAttribute('aria-labelledby', 'screen-title');
+      this.setRegion('screen screen--home');
 
       return [
         h('sc-hero', {
           slides: home.slides,
           label: t('home.slidesLabel'),
-          images: products.map((p) => p.image).filter((img, i, all) => all.indexOf(img) === i).slice(0, 21),
+          image: home.heroImage,
         }),
         h('section', { class: 'home-section home-section--center', 'aria-labelledby': 'home-departments' },
           h('h2', { id: 'home-departments' }, t('home.departmentsTitle')),

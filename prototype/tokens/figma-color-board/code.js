@@ -174,7 +174,7 @@ function typeSpecs() {
     { name: 'Meta/Default', font: I('Regular'), sv: 'sm', d: 'Unità, note, "circa"' },
     { name: 'Meta/Strong', font: I('Semi Bold'), sv: 'sm', d: 'Tag, chip, etichette campo' },
     { name: 'Meta/Bold', font: I('Bold'), sv: 'sm', d: 'Badge conteggio' },
-    { name: 'Label/Uppercase', font: I('Bold'), sv: 'sm', upper: true, tracking: 6, d: 'Reparto sopra le righe, PROVA' },
+    { name: 'Label/Uppercase', font: I('Bold'), sv: 'sm', upper: true, tracking: 6, d: 'Reparto sopra le righe' },
     { name: 'Caption', font: I('Regular'), size: 12, d: 'Disponibilità, documentazione' },
     { name: 'Icon/Large', font: I('Regular'), sv: 'lg', lh: 100, d: 'Simboli − + ×' }
   ];
@@ -611,7 +611,6 @@ const DEPS = {
   'product-card': ['status-tag', 'qty-stepper', 'button'],
   row: ['status-tag', 'qty-stepper'],
   'total-bar': ['button'],
-  'test-tool': ['button'],
   'empty-state': ['button']
 };
 
@@ -764,16 +763,6 @@ const RECIPES = {
       add(c, await text('La tua lista è vuota.', 'Body/Default', 'text', { name: 'Messaggio', center: true }), 'FILL');
       add(c, inst(button, { Label: 'Vai al catalogo' })).name = 'Azione';
     }, { props: [['TEXT', 'Messaggio', 'La tua lista è vuota.'], ['BOOLEAN', 'Azione', true]], desc: spec.comment, css: { '': '.empty' } });
-  },
-
-  async 'test-tool'(ct, spec) {
-    const button = await dep('button', 'Button');
-    await single(ct, 'Test tool', async (c) => {
-      box(c, { gap: 2, pad: 4, radius: 'md', fill: 'test-bg', stroke: 'test-border', sw: 2, dash: [6, 4], w: 400, minW: 240 });
-      add(c, await text('Prova', 'Label/Uppercase', 'todo-text', { name: 'Etichetta' }));
-      add(c, await text('Simula che un prodotto del carrello sia esaurito.', 'Meta/Default', 'text', { name: 'Descrizione' }), 'FILL');
-      add(c, inst(button, { Type: 'Secondary', Label: 'Simula esaurimento' }));
-    }, { props: [['TEXT', 'Descrizione', 'Simula che un prodotto del carrello sia esaurito.']], desc: spec.comment, css: { '': '.testtool', Etichetta: '.testtool__label', Descrizione: '.testtool__desc' } });
   },
 
   async 'total-bar'(ct, spec) {

@@ -2,7 +2,7 @@
 title: "Desk research results — Tesco / Ocado"
 date: 2026-10-10
 activity: desk-research
-source: "raw-docs/desk/competitors/tesco-ocado.md, raw-docs/desk/competitors/evidence.md, raw-docs/desk/desk.md"
+source: "sources/desk/competitors/tesco-ocado.md, sources/desk/competitors/evidence.md, sources/desk/desk.md"
 author: "Simona Correale"
 channel: web
 method: desk research
@@ -10,12 +10,12 @@ tags: [desk-research, results, competitor, tesco, ocado, international-reference
 confidence: medium
 grade: secondary
 status: complete
-related: [notes/all-results/2026-10-10-desk-research-results.md, raw/raw-docs/desk/competitors/2026-10-10-desk-research-tesco-ocado.md, raw/raw-docs/desk/competitors/2026-10-10-desk-research-competitor-evidence.md]
+related: [notes/all-results/2026-10-10-desk-research-results.md, raw/sources/desk/competitors/2026-10-10-desk-research-tesco-ocado.md, raw/sources/desk/competitors/2026-10-10-desk-research-competitor-evidence.md]
 ---
 
 # Desk research results — Tesco / Ocado
 
-International reference (UK), not available in Italy. Built from `raw/raw-docs/desk/competitors/2026-10-10-desk-research-tesco-ocado.md`, the competitor table in `raw/raw-docs/desk/competitors/2026-10-10-desk-research-competitor-evidence.md` and findings D14, D16, D17, D18 in `raw/raw-docs/desk/2026-10-10-desk-research-findings.md`.
+International reference (UK), not available in Italy. Built from `raw/sources/desk/competitors/2026-10-10-desk-research-tesco-ocado.md`, the competitor table in `raw/sources/desk/competitors/2026-10-10-desk-research-competitor-evidence.md` and findings D14, D16, D17, D18 in `raw/sources/desk/2026-10-10-desk-research-findings.md`.
 
 ## Main result
 

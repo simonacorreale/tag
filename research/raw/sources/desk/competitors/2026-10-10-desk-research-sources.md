@@ -10,7 +10,7 @@ tags: [desk-research, sources]
 confidence: medium
 grade: tertiary
 status: complete
-related: [raw/raw-docs/desk/2026-10-10-desk-research-findings.md, raw/raw-docs/desk/competitors/2026-10-10-desk-research-competitor-evidence.md]
+related: [raw/sources/desk/2026-10-10-desk-research-findings.md, raw/sources/desk/competitors/2026-10-10-desk-research-competitor-evidence.md]
 ---
 
 # Sources — Desk research

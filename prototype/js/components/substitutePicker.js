@@ -4,12 +4,12 @@
 // mode 'add' (sold-out card in the catalogue): the choice is added to the cart.
 // Native <dialog> created once (never moved: that ends its modal state); it can open above the cart drawer.
 {
-  const { h, t, money, focusById, AppElement } = App.dom;
+  const { h, t, icon, money, toChildren, createDialog, searchHref, focusById, AppElement } = App.dom;
   const { state, getProduct, isSoldOut, boughtIds, replaceInCart, removeFromCart, addToCart } = App.store;
   const { substitutes, carriedQty } = App.cart;
-  const { announce } = App.announcer;
+  const { announce, announceRemoval } = App.announcer;
 
-  const focus = (id) => document.getElementById(id)?.focus({ preventScroll: true });
+  const focus = (id) => focusById(id, { preventScroll: true });
 
   let productId = null;
   let mode = 'replace'; // replace | add
@@ -40,14 +40,13 @@
 
     update() {
       if (!this.dialog) {
-        this.dialog = h('dialog', {
+        this.dialog = createDialog({
           class: 'address-modal substitute-modal', 'aria-labelledby': 'substitute-title', 'aria-describedby': 'substitute-intro',
           onclose: () => { if (openerId && !focusById(openerId)) focus('cart-close'); },
-          onclick: (e) => { if (e.target === e.currentTarget) this.close(); },
         });
         this.append(this.dialog);
       }
-      this.dialog.replaceChildren(...[this.render()].flat().filter(Boolean));
+      this.dialog.replaceChildren(...toChildren(this.render()));
     }
 
     choose(alt) {
@@ -84,7 +83,7 @@
         if (d === 0) return h('span', { class: 'compare__diff' }, t('substitute.diffSame', { unit: p.unit }));
         const key = d < 0 ? 'diffLess' : 'diffMore';
         return h('span', { class: `compare__diff compare__diff--${d < 0 ? 'less' : 'more'}` },
-          h('span', { 'aria-hidden': 'true' }, d < 0 ? '▼ ' : '▲ '), t(`substitute.${key}`, { diff: money(Math.abs(d)), unit: p.unit }));
+          icon(d < 0 ? '▼ ' : '▲ '), t(`substitute.${key}`, { diff: money(Math.abs(d)), unit: p.unit }));
       };
 
       // every column has the same 8 rows, so the values line up across products (CSS subgrid)
@@ -95,7 +94,7 @@
             original
               ? h('sc-status-tag', { kind: 'soldout', text: t('substitute.soldOut') })
               : [
-                  p.unitPrice === cheapest && options.length > 1 && h('span', { class: 'compare__tag compare__tag--cheap' }, h('span', { 'aria-hidden': 'true' }, '€'), t('substitute.cheapest')),
+                  p.unitPrice === cheapest && options.length > 1 && h('span', { class: 'compare__tag compare__tag--cheap' }, icon('€'), t('substitute.cheapest')),
                   bought.has(p.id) && h('sc-status-tag', { kind: 'bought', text: t('substitute.bought') }),
                 ])),
         h('p', { class: 'compare__eyebrow' }, original ? t(mode === 'add' ? 'substitute.originalAdd' : 'substitute.original')
@@ -120,9 +119,7 @@
       const removeOriginal = () => {
         const undo = removeFromCart(product.id);
         this.close('cart-close');
-        announce(t('cart.removed', { name: product.name }), {
-          run: () => { undo(); focusById(`remove-${product.id}`); announce(t('cart.restored', { name: product.name })); },
-        });
+        announceRemoval(product, undo);
       };
 
       return [
@@ -131,7 +128,7 @@
           h('button', {
             class: 'btn btn--icon address-modal__round', type: 'button', id: 'substitute-close', 'aria-label': t('substitute.close'),
             onclick: () => this.close(),
-          }, h('span', { 'aria-hidden': 'true' }, '✕'))),
+          }, icon('✕'))),
         h('div', { class: 'address-modal__scroll' },
           h('p', { class: 'lead', id: 'substitute-intro' }, t('substitute.intro')),
           options.length
@@ -139,7 +136,7 @@
                 column(product, true), options.map((p) => column(p, false)))
             : h('div', { class: 'address-modal__empty' },
                 h('p', {}, t('substitute.none')),
-                h('a', { href: `#/catalogo?q=${encodeURIComponent(product.type)}` }, t('substitute.search', { q: product.type })))),
+                h('a', { href: searchHref(product.type) }, t('substitute.search', { q: product.type })))),
         mode === 'replace' && h('div', { class: 'address-modal__foot substitute-modal__foot' },
           h('button', { class: 'btn', type: 'button', id: 'substitute-remove', onclick: removeOriginal }, t('substitute.remove'))),
       ];

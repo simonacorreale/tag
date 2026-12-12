@@ -73,7 +73,7 @@ research/
   notes/           ← derived, structured notes (one file per source)
     all-results/     ← processed research findings (desk and interview results)
   raw/             ← unprocessed material: recordings, spontaneous notes, screenshots
-    raw-docs/        ← original raw documents and source materials
+    sources/        ← original raw documents and source materials
       desk/          ← raw desk research materials
       interview/     ← interview scripts and raw transcripts
 

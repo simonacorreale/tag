@@ -10,7 +10,7 @@ tags: [interview, interview-transcript, grocery-delivery, p2, raw]
 confidence: medium
 grade: primary
 status: needs-review
-related: [index.md, plan.md, raw/raw-docs/interview/2026-10-10-interview-script.md, notes/2026-10-25-interview-note-luca-volpi-p2.md]
+related: [index.md, plan.md, raw/sources/interview/2026-10-10-interview-script.md, notes/2026-10-25-interview-note-luca-volpi-p2.md]
 ---
 
 Allora, in realtà ti faccio una serie di domande, ne sono 20, di base per capire un pochino come tu fai la spesa a livello di servizi che utilizzi, come le utilizzi e per chi tu fai la spesa o come le utilizzi. Allora, la prima domanda è per chi fai la spesa abitualmente? Faccio la spesa per me, per mia moglie e per i miei due figli, quindi per la mia famiglia di quattro persone. Come fai in genere la tua spesa principale e quale parte della spesa acquisti online, se c'è una suddivisione? Allora, io non sono molto regolare nelle abitudini, quindi non ho un processo come quello che per esempio raccontava Lucia di tutte le settimane la stessa spesa, lo stesso giorno.

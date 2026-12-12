@@ -26,7 +26,6 @@
       { "listItem": "acqua", "productId": "p22", "qty": 2 },
       { "listItem": "caffè", "productId": "p25", "qty": 1 },
       { "listItem": "detersivo", "productId": "p27", "qty": 1 }
-    ],
-    "sampleList": ["latte", "pane", "mele", "limoni"]
+    ]
   }
 };

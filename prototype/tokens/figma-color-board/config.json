@@ -22,10 +22,8 @@
     "#fbe6e4": "red/50",
     "#b8432f": "red/600",
     "#9b2318": "red/800",
-    "#fffbea": "ochre/50",
     "#fff3d6": "ochre/100",
     "#e8a83e": "ochre/400",
-    "#b98a00": "ochre/600",
     "#7a4b00": "ochre/800",
     "#2b1d0e": "ochre/950"
   },
@@ -47,7 +45,7 @@
     "primary-text": "Testo su primary",
     "accent": "Solo badge conteggio carrello e contatore 'da scegliere'. Mai sui pulsanti",
     "accent-text": "Testo su accent",
-    "highlight": "Badge stima 'circa' nello stepper",
+    "highlight": "Badge stima 'circa' nello stepper; fondo della hero",
     "highlight-text": "Testo su highlight",
     "focus": "Anello di focus 3px",
     "toast-link": "Link 'Annulla' dentro il toast scuro",
@@ -59,9 +57,7 @@
     "soldout-bg": "⊘ Esaurito: tag, riga esaurita, notice avviso, hover 'rimuovi'",
     "soldout-text": "⊘ Esaurito: testo; bordo e messaggio errori form",
     "todo-bg": "? Da scegliere: tag, cerchio modalità",
-    "todo-text": "? Da scegliere: testo; etichetta PROVA",
-    "test-bg": "Sfondo test tool",
-    "test-border": "Bordo tratteggiato test tool",
+    "todo-text": "? Da scegliere: testo",
     "disabled-bg": "Pulsanti disabilitati",
     "disabled-text": "Testo e icone disabilitate"
   }

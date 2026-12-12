@@ -8,6 +8,7 @@
     home: { tag: 'sc-home-screen', nav: 'home' },
     lista: { tag: 'sc-list-screen', nav: 'list' },
     catalogo: { tag: 'sc-catalog-screen', nav: 'catalog' },
+    accedi: { tag: 'sc-login-screen', nav: 'login' },
     cassa: { tag: 'sc-checkout-screen', nav: 'checkout' },
     riepilogo: { tag: 'sc-summary-screen', nav: 'checkout' },
   };

@@ -91,5 +91,6 @@ Deliver a functional, interactive and data-driven front-end prototype with a cle
   - data files are `data/*.js`: a JSON object assigned to `window.APP_DATA` (one registration line, then pure JSON). Edit only the values;
   - JavaScript uses classic `<script>` tags in dependency order, sharing one `window.App` namespace.
 - `assets/` is not created yet: product images are emoji from `data/catalog.js` and fonts are system fonts. Add the folder when real images, icons or fonts arrive.
+- `data/scenario.js` holds the events that happen during a test session (a product selling out).
 - `data/catalog.js` was added next to `content.js` and `users.js` for products and departments.
 - The start-up error text lives in `index.html` (`#view` data attribute), because the content data itself may be what fails to load.

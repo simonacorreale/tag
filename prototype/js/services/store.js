@@ -2,22 +2,39 @@
 // Client-side app state. Lives only in memory: a reload starts a new session.
 window.App = window.App || {};
 {
+  const MIN_PASSWORD = 8;
   const listeners = new Set();
 
   const state = {
-    data: null,                  // { content, catalog, users, delivery } from data/*.js
+    data: null,                  // { content, catalog, users, delivery, scenario } from data/*.js
     cart: new Map(),             // productId -> qty, in insertion order
-    simulatedSoldOut: new Set(), // STR-10 / COM-10
+    sessionSoldOut: new Set(),   // products that sold out during the session (COM-10)
     lastOrder: null,             // paid order shown in the summary: { number, lines, booking, payment, address }
     booking: null,               // delivery slot held during checkout: { key, offset, from, to, fee, express, heldUntil }
-    user: null,                  // simulated session: { name, email } once logged in
+    accounts: [],                // { name, email, password }: the one in data/users.js plus those created in this session
+    user: null,                  // { name, email } once logged in
     address: '',                 // delivery address shown in the header, changed from the address picker
     savedAddresses: [],          // copy of data/users.js savedAddresses, edited in the address picker (this session only)
   };
 
   const notify = () => listeners.forEach((fn) => fn());
   const getProduct = (id) => state.data.catalog.products.find((p) => p.id === id);
-  const isSoldOut = (p) => p.soldOut || state.simulatedSoldOut.has(p.id);
+  const isSoldOut = (p) => p.soldOut || state.sessionSoldOut.has(p.id);
+
+  // accounts live in memory only: no real authentication (prototype)
+  const sameEmail = (a, b) => a.toLowerCase() === b.toLowerCase();
+  const findAccount = (email) => state.accounts.find((a) => sameEmail(a.email, email));
+  const emailError = (email) => {
+    if (!email) return 'emailEmpty';
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? null : 'emailInvalid';
+  };
+  /** Keeps only the fields that have an error. */
+  const onlyErrors = (errors) => Object.fromEntries(Object.entries(errors).filter(([, error]) => error));
+
+  function startSession({ name, email }) {
+    state.user = { name, email };
+    notify();
+  }
 
   function cartLines() {
     return [...state.cart].map(([id, qty]) => {
@@ -39,9 +56,10 @@ window.App = window.App || {};
     /** Data files register themselves in window.APP_DATA; a missing one is a load error. */
     loadData() {
       const data = window.APP_DATA || {};
-      const missing = ['content', 'catalog', 'users', 'delivery'].filter((k) => !data[k]);
+      const missing = ['content', 'catalog', 'users', 'delivery', 'scenario'].filter((k) => !data[k]);
       if (missing.length) throw new Error(`Dati mancanti: ${missing.join(', ')}`);
       state.data = data;
+      state.accounts = [data.users.account];
       state.address = data.users.household.address;
       state.savedAddresses = data.users.household.savedAddresses.map((a) => ({ ...a }));
     },
@@ -105,12 +123,9 @@ window.App = window.App || {};
       };
     },
 
-    simulateSoldOut() {
-      const line = cartLines().find((l) => !l.soldOut);
-      if (!line) return null;
-      state.simulatedSoldOut.add(line.product.id);
+    markSoldOut(id) {
+      state.sessionSoldOut.add(id);
       notify();
-      return line.product;
     },
 
     /** Holds a delivery slot (or express delivery) for holdMinutes while the customer pays. */
@@ -119,7 +134,7 @@ window.App = window.App || {};
       notify();
     },
 
-    /** Simulated payment succeeded: freezes the order for the summary and empties the cart. */
+    /** Payment accepted: freezes the order for the summary and empties the cart. */
     placeOrder(payment) {
       state.lastOrder = {
         number: `AZ-${String(Math.floor(Math.random() * 90000) + 10000)}`,
@@ -133,23 +148,30 @@ window.App = window.App || {};
       notify();
     },
 
-    // Simulated login: checks against the test account in data/users.js. No real authentication (prototype only).
-    /** Returns null when the email belongs to the account, otherwise an error key. */
-    checkEmail(email) {
-      if (!email) return 'emailEmpty';
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'emailInvalid';
-      return email.toLowerCase() === state.data.users.account.email.toLowerCase() ? null : 'emailUnknown';
+    /** Starts the session, or returns the errors as { field: errorKey }; empty object on success. */
+    login({ email, password }) {
+      const address = email.trim();
+      const errors = onlyErrors({ email: emailError(address), password: password ? null : 'passwordEmpty' });
+      if (Object.keys(errors).length) return errors;
+      const account = findAccount(address);
+      if (!account) return { email: 'emailUnknown' };
+      if (account.password !== password) return { password: 'passwordWrong' };
+      startSession(account); // canonical casing, not what was typed
+      return {};
     },
 
-    /** Returns null on success (and starts the session), otherwise an error key. */
-    login(email, password) {
-      const { account } = state.data.users;
-      const error = App.store.checkEmail(email)
-        || (!password ? 'passwordEmpty' : password !== account.password ? 'password' : null);
-      if (error) return error;
-      state.user = { name: account.name, email: account.email }; // canonical casing, not what was typed
-      notify();
-      return null;
+    /** Creates an account and starts its session; same return value as login(). */
+    register({ name, email, password }) {
+      const account = { name: name.trim(), email: email.trim(), password };
+      const errors = onlyErrors({
+        name: account.name ? null : 'nameEmpty',
+        email: emailError(account.email) ?? (findAccount(account.email) ? 'emailTaken' : null),
+        password: !password ? 'passwordEmpty' : password.length < MIN_PASSWORD ? 'passwordShort' : null,
+      });
+      if (Object.keys(errors).length) return errors;
+      state.accounts.push(account);
+      startSession(account);
+      return {};
     },
 
     /** Ends the session and drops the household's cart and order with it. */
@@ -160,7 +182,7 @@ window.App = window.App || {};
 
     resetSession() {
       state.cart.clear();
-      state.simulatedSoldOut.clear();
+      state.sessionSoldOut.clear();
       state.lastOrder = null;
       state.booking = null;
       notify();

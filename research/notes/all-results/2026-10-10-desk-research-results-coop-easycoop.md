@@ -2,7 +2,7 @@
 title: "Desk research results — Coop / EasyCoop"
 date: 2026-10-10
 activity: desk-research
-source: "raw-docs/desk/competitors/coop-easycoop.md, raw-docs/desk/competitors/evidence.md, raw-docs/desk/desk.md, interview results P2"
+source: "sources/desk/competitors/coop-easycoop.md, sources/desk/competitors/evidence.md, sources/desk/desk.md, interview results P2"
 author: "Simona Correale"
 channel: web
 method: desk research
@@ -10,12 +10,12 @@ tags: [desk-research, results, competitor, coop, easycoop, direct-chain, substit
 confidence: low
 grade: secondary
 status: complete
-related: [notes/all-results/2026-10-10-desk-research-results.md, raw/raw-docs/desk/competitors/2026-10-10-desk-research-coop-easycoop.md, raw/raw-docs/desk/competitors/2026-10-10-desk-research-competitor-evidence.md, notes/all-results/2026-10-25-interview-results-luca-volpi-p2.md]
+related: [notes/all-results/2026-10-10-desk-research-results.md, raw/sources/desk/competitors/2026-10-10-desk-research-coop-easycoop.md, raw/sources/desk/competitors/2026-10-10-desk-research-competitor-evidence.md, notes/all-results/2026-10-25-interview-results-luca-volpi-p2.md]
 ---
 
 # Desk research results — Coop / EasyCoop
 
-Second chain with its own online service. Built from `raw/raw-docs/desk/competitors/2026-10-10-desk-research-coop-easycoop.md`, the competitor table in `raw/raw-docs/desk/competitors/2026-10-10-desk-research-competitor-evidence.md`, findings D20 and D21 in `raw/raw-docs/desk/2026-10-10-desk-research-findings.md`, and the results of P2.
+Second chain with its own online service. Built from `raw/sources/desk/competitors/2026-10-10-desk-research-coop-easycoop.md`, the competitor table in `raw/sources/desk/competitors/2026-10-10-desk-research-competitor-evidence.md`, findings D20 and D21 in `raw/sources/desk/2026-10-10-desk-research-findings.md`, and the results of P2.
 
 ## Main result
 

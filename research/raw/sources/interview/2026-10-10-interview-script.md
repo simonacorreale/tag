@@ -10,7 +10,7 @@ tags: [interview, interview-guide, grocery-delivery, basket-building, substituti
 confidence: low
 grade: secondary
 status: draft
-related: [index.md, brief.md, plan.md, raw/raw-docs/desk/2026-10-10-desk-research-findings.md, notes/2026-10-10-interview-note-federica-franco-p1.md, raw/raw-docs/interview/federica-franco/2026-10-10-interview-transcript-federica-franco-p1.md]
+related: [index.md, brief.md, plan.md, raw/sources/desk/2026-10-10-desk-research-findings.md, notes/2026-10-10-interview-note-federica-franco-p1.md, raw/sources/interview/federica-franco/2026-10-10-interview-transcript-federica-franco-p1.md]
 ---
 
 # Interviews — Redesigning grocery delivery
@@ -162,6 +162,6 @@ These rest on one participant who is recalling a past habit. They agree with the
 ## Signals
 
 - Shared pain point, substitutions: `notes/2026-10-10-interview-note-federica-franco-p1.md` is the full record of the P1 interview that every row of the synthesis above rests on.
-- Shared pain point, substitutions: `raw/raw-docs/desk/2026-10-10-desk-research-findings.md` supplies findings D7, D9, D11, D12, D18 and D19, on which hypotheses H1 to H4 are built.
-- Contradiction with `raw/raw-docs/desk/2026-10-10-desk-research-findings.md`: the synthesis says substitution consent at Esselunga is one mandatory tick box with no way to refuse; the desk competitor table says Esselunga a Casa offers an upfront choice to accept substitutions or not. Both versions are kept.
-- Contradiction with `raw/raw-docs/desk/2026-10-10-desk-research-findings.md`: insight 4 assumes the order is picked from a store; the desk competitor table says Esselunga a Casa controls freshness from a central warehouse. Both versions are kept.
+- Shared pain point, substitutions: `raw/sources/desk/2026-10-10-desk-research-findings.md` supplies findings D7, D9, D11, D12, D18 and D19, on which hypotheses H1 to H4 are built.
+- Contradiction with `raw/sources/desk/2026-10-10-desk-research-findings.md`: the synthesis says substitution consent at Esselunga is one mandatory tick box with no way to refuse; the desk competitor table says Esselunga a Casa offers an upfront choice to accept substitutions or not. Both versions are kept.
+- Contradiction with `raw/sources/desk/2026-10-10-desk-research-findings.md`: insight 4 assumes the order is picked from a store; the desk competitor table says Esselunga a Casa controls freshness from a central warehouse. Both versions are kept.

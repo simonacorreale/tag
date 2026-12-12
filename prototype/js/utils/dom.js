@@ -3,6 +3,9 @@ window.App = window.App || {};
 {
   const { state } = App.store;
 
+  /** Flattens nested children and drops the empty ones (`condition && h(...)`). */
+  const toChildren = (children) => [children].flat(Infinity).filter((c) => c != null && c !== false);
+
   /** Small element factory: h('button', { class: 'btn', onclick }, 'Text'). */
   function h(tag, attrs = {}, ...children) {
     const el = document.createElement(tag);
@@ -12,9 +15,19 @@ window.App = window.App || {};
       else if (key in el && key !== 'list') el[key] = value;
       else el.setAttribute(key, value === true ? '' : value);
     }
-    el.append(...children.flat().filter((c) => c != null && c !== false));
+    el.append(...toChildren(children));
     return el;
   }
+
+  /** Decorative symbol, hidden from assistive tech: the text next to it says the same. */
+  const icon = (symbol) => h('span', { 'aria-hidden': 'true' }, symbol);
+
+  /** Modal shell: a native <dialog> that also closes with a click on its backdrop. */
+  const createDialog = (attrs) =>
+    h('dialog', { ...attrs, onclick: (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); } });
+
+  /** Link to the catalogue, searching for query when there is one. */
+  const searchHref = (query) => (query ? `#/catalogo?q=${encodeURIComponent(query)}` : '#/catalogo');
 
   /** Text lookup in content data by dotted path, with {placeholder} substitution. */
   function t(path, vars = {}) {
@@ -28,12 +41,15 @@ window.App = window.App || {};
     return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(n);
   }
 
-  /** Restores focus after a re-render. A stepper "−" disabled at 1 hands focus to its "+". */
-  function focusById(id) {
+  /**
+   * Restores focus after a re-render. A stepper "−" disabled at 1 hands focus to its "+".
+   * Dialogs pass { preventScroll: true }: they sit at the end of <body>, a plain focus() would scroll the page down.
+   */
+  function focusById(id, options) {
     let el = id ? document.getElementById(id) : null;
     if (el?.disabled) el = document.getElementById(id.replace(/-dec$/, '-inc'));
-    el?.focus();
-    return Boolean(el);
+    el?.focus(options);
+    return Boolean(el) && document.activeElement === el;
   }
 
   /** Fills static [data-text] / [data-label] hooks in index.html from content data. */
@@ -54,11 +70,17 @@ window.App = window.App || {};
     // elements written in index.html upgrade before the data loads; main.js updates them afterwards
     connectedCallback() { if (state.data) this.update(); }
     update() {
-      this.replaceChildren(...[this.render()].flat(Infinity).filter((c) => c != null && c !== false));
+      this.replaceChildren(...toChildren(this.render()));
       if (this.isConnected) this.rendered?.(); // optional hook: children are in the page, sizes can be measured
+    }
+    /** Makes the component a labelled region; screens use their title. */
+    setRegion(className, titleId = 'screen-title') {
+      this.className = className;
+      this.setAttribute('role', 'region');
+      this.setAttribute('aria-labelledby', titleId);
     }
     emit(name, detail) { this.dispatchEvent(new CustomEvent(name, { detail })); }
   }
 
-  App.dom = { h, t, money, focusById, applyStaticText, rerender, AppElement };
+  App.dom = { h, t, icon, money, toChildren, createDialog, searchHref, focusById, applyStaticText, rerender, AppElement };
 }

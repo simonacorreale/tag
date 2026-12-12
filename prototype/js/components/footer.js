@@ -2,11 +2,11 @@
 // <sc-footer> — styleguide 4.4: same footer on every screen. Brand + tagline · shopping links · departments · delivery help,
 // then a green strip with copyright, prototype note and "Torna su". main.js sets `active` and calls update() on every render.
 {
-  const { h, t, AppElement } = App.dom;
+  const { h, t, icon, AppElement } = App.dom;
   const { state } = App.store;
 
   customElements.define('sc-footer', class extends AppElement {
-    active = ''; // home | list | catalog | cart, as in the top bar
+    active = ''; // home | list | catalog | checkout, as in the top bar
 
     render() {
       this.className = 'footer';
@@ -45,7 +45,7 @@
           h('button', {
             class: 'btn btn--link footer__top', type: 'button',
             onclick: () => { window.scrollTo({ top: 0 }); document.getElementById('nav-home')?.focus(); },
-          }, h('span', { 'aria-hidden': 'true' }, '↑ '), t('footer.backToTop'))),
+          }, icon('↑ '), t('footer.backToTop'))),
       ];
     }
   });

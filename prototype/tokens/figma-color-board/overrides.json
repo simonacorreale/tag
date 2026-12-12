@@ -20,16 +20,5 @@
       1
     ],
     "dashed": false
-  },
-  "test-tool|Test tool|Test tool|": {
-    "stroke": "color/state/test-border",
-    "strokeWeight": 2,
-    "sides": [
-      2,
-      2,
-      2,
-      2
-    ],
-    "dashed": false
   }
 }

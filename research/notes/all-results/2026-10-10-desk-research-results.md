@@ -10,14 +10,14 @@ tags: [desk-research, results, grocery-delivery, basket-building, substitutions,
 confidence: medium
 grade: secondary
 status: complete
-related: [index.md, plan.md, raw/raw-docs/desk/2026-10-10-desk-research-findings.md, raw/raw-docs/desk/competitors/2026-10-10-desk-research-competitor-evidence.md, raw/raw-docs/desk/competitors/2026-10-10-desk-research-sources.md, notes/all-results/2026-10-10-interview-results-federica-franco-p1.md, notes/all-results/2026-10-25-interview-results-luca-volpi-p2.md]
+related: [index.md, plan.md, raw/sources/desk/2026-10-10-desk-research-findings.md, raw/sources/desk/competitors/2026-10-10-desk-research-competitor-evidence.md, raw/sources/desk/competitors/2026-10-10-desk-research-sources.md, notes/all-results/2026-10-10-interview-results-federica-franco-p1.md, notes/all-results/2026-10-25-interview-results-luca-volpi-p2.md]
 ---
 
 # Desk research results
 
-What the desk research shows, moment by moment, and how it compares with the first two interviews. Built from `raw/raw-docs/desk/2026-10-10-desk-research-findings.md` (findings D1 to D22), `raw/raw-docs/desk/competitors/2026-10-10-desk-research-competitor-evidence.md` (competitor table), the four competitor files in `raw-docs/desk/competitors/` and the interview results of P1 and P2.
+What the desk research shows, moment by moment, and how it compares with the first two interviews. Built from `raw/sources/desk/2026-10-10-desk-research-findings.md` (findings D1 to D22), `raw/sources/desk/competitors/2026-10-10-desk-research-competitor-evidence.md` (competitor table), the four competitor files in `sources/desk/competitors/` and the interview results of P1 and P2.
 
-Every result names the findings it comes from (D1, D2, ...). Sources (S1, S2, ...) are in `raw/raw-docs/desk/competitors/2026-10-10-desk-research-sources.md`.
+Every result names the findings it comes from (D1, D2, ...). Sources (S1, S2, ...) are in `raw/sources/desk/competitors/2026-10-10-desk-research-sources.md`.
 
 Results for each competitor are in separate files: [Esselunga a Casa](2026-10-10-desk-research-results-esselunga-a-casa.md), [Coop / EasyCoop](2026-10-10-desk-research-results-coop-easycoop.md), [Everli](2026-10-10-desk-research-results-everli.md), [Tesco / Ocado](2026-10-10-desk-research-results-tesco-ocado.md).
 

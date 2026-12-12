@@ -46,7 +46,7 @@ The visual language of the prototype. Token values live in `css/variables.css`; 
 | [03 Food delivery app](reference/03-app-food-delivery-arancio.md) | Soft corners, pill quantity selector, full-width CTA | Cart readable at a glance |
 | [04 Red basket poster](reference/04-poster-cestino-rosso.md) | One warm accent (tomato red) | Draws the eye to counters |
 | [05 Restaurant web](reference/05-web-ristorante-schede-colore.md) | Strikethrough price, ochre touches, top-down photos | Estimated or changed prices stand out |
-| [06 Grocery homepage](reference/06-web-grocery-homepage.md) | Whole home page and the three-row header | Requested as the exact layout (1.3) |
+| [06 Grocery homepage](reference/06-web-grocery-homepage.md) | Whole home page and the header | Requested as the exact layout (1.3) |
 
 **Excluded:** promotional banners and discounts ("25% OFF", promo codes), star ratings, lifestyle/diet filters, store picker and delivery estimates, carousels, calligraphic italics, full-colour cards in the grid (they break PRE-04), dark photos behind text.
 
@@ -304,12 +304,11 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 
 ### 4.1 Top bar
 
-- Present on every screen, white, three rows (reference 06), not sticky:
-  1. Notice strip: forest green, white text, one sentence.
-  2. Header layout requested on 2026-11-30: brand (serif, link to the home) · address chip (📍 delivery address, grey pill, opens the address picker 3.16) · pill search over the catalogue with a green "Cerca" button · account (3.14) · cart pill with total and count, opening the cart drawer (3.17). The "La tua lista" button is gone: row 3 already has "Lista".
-  3. "Reparti" dropdown · pill navigation "Lista" · "Catalogo" · "Carrello" with the tomato count badge (PRE-02), a button that opens the cart drawer · two shortcuts on the right (label + bold value).
+- Present on every screen, white, two rows (reference 06; its notice strip was removed on 2026-12-12), sticky:
+  1. Header layout requested on 2026-11-30: brand (serif, link to the home) · address chip (📍 delivery address, grey pill, opens the address picker 3.16) · pill search over the catalogue with a green "Cerca" button · account (3.14) · cart pill with total and count, opening the cart drawer (3.17). The "La tua lista" button is gone: row 2 already has "Lista".
+  2. "Reparti" dropdown · pill navigation "Lista" · "Catalogo" · "Carrello" with the tomato count badge (PRE-02), a button that opens the cart drawer · two shortcuts on the right (label + bold value).
 - Current item: light green background, bold, underline.
-- Phones, three lines: ☰ menu button (grey circle) · brand · account · cart (icon and count, total in the label) / address chip / ← back (not on the home) · search · round green search button. Row 3 opens under the menu button and closes on navigation; the shortcuts are hidden (they repeat the navigation).
+- Phones, three lines: ☰ menu button (grey circle) · brand · account · cart (icon and count, total in the label) / address chip / ← back (not on the home) · search · round green search button. Row 2 opens under the menu button and closes on navigation; the shortcuts are hidden (they repeat the navigation).
 
 ### 4.2 Screens
 
@@ -340,7 +339,7 @@ Every component is described with the same three fields: **Use**, **Look**, **St
 
 - Present on every screen, under the content (requested 2026-12-10). Texts in `data/content.js` → `footer`.
 - Dark-cream band (`--color-surface-alt`, like the home bands), four columns: brand + tagline · "Fai la spesa" (Home, Lista, Catalogo, Carrello opening the drawer) · "Reparti" (from `data/catalog.js`) · "Consegna e aiuto" (plain text).
-- Green strip (like the header notice): copyright · prototype note · "↑ Torna su" (scrolls up and moves focus to the brand).
+- Green strip: copyright · prototype note · "↑ Torna su" (scrolls up and moves focus to the brand).
 - Current page: bold + underline. Links 44px tall.
 - Tablets: brand on its own row, three columns below. Phones: two columns, help across the full width, strip stacked.
 

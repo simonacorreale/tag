@@ -3,7 +3,7 @@
 // variant 'catalog' (default): name → price → details. variant 'shop' (home shelves, reference 06):
 // price → name → description, outline button, availability line, status badge top right.
 {
-  const { h, t, money, focusById, AppElement } = App.dom;
+  const { h, t, icon, money, focusById, AppElement } = App.dom;
   const { estimateText } = App.qtyStepper;
   const { state, addToCart, isSoldOut } = App.store;
   const { announce, say } = App.announcer;
@@ -87,7 +87,7 @@
             soldOut && customElements.get('sc-substitute-picker').optionsFor(product).length > 0 && h('button', {
               class: 'btn btn--soft', type: 'button', id: `alternatives-${key}`, 'aria-haspopup': 'dialog',
               onclick: () => document.querySelector('sc-substitute-picker').open(product.id, { mode: 'add' }),
-            }, h('span', { 'aria-hidden': 'true' }, '⇄ '), t('product.alternatives')),
+            }, icon('⇄ '), t('product.alternatives')),
             shop && !soldOut && h('p', { class: 'card__availability' }, t('product.available')),
             inCart && !soldOut && h('p', { class: 'card__incart' }, t('product.inCart', { qty: inCart }))
           )

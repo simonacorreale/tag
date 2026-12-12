@@ -10,7 +10,7 @@ tags: [interview, interview-note, grocery-delivery, p2, basket-building, search,
 confidence: high
 grade: primary
 status: complete
-related: [index.md, plan.md, raw/raw-docs/desk/2026-10-10-desk-research-findings.md, raw/raw-docs/interview/2026-10-10-interview-script.md, raw/raw-docs/interview/luca-volpi/2026-10-25-interview-transcript-luca-volpi-p2.md]
+related: [index.md, plan.md, raw/sources/desk/2026-10-10-desk-research-findings.md, raw/sources/interview/2026-10-10-interview-script.md, raw/sources/interview/luca-volpi/2026-10-25-interview-transcript-luca-volpi-p2.md]
 ---
 
 # Interview notes — P2 Luca Volpi
@@ -86,7 +86,7 @@ related: [index.md, plan.md, raw/raw-docs/desk/2026-10-10-desk-research-findings
 - Shared pain point, delivery windows: both P1 and P2 must commit days ahead to a window. P1 solves it by ordering early; P2 cannot plan his presence at home and asks for unattended delivery.
 - Shared observation, freshness: P1 and P2 are both satisfied with Esselunga fresh products. P2 attributes it to stock not being on display, which fits the desk competitor table's claim that Esselunga a Casa controls freshness from a central warehouse.
 - New theme: P2 built his basket with a general-purpose AI assistant from a shared household list, a weekly menu and the promotions leaflet. Not covered by the guide or by hypotheses H1 to H4.
-- Source: this note derives from the transcript `raw/raw-docs/interview/luca-volpi/2026-10-25-interview-transcript-luca-volpi-p2.md`.
+- Source: this note derives from the transcript `raw/sources/interview/luca-volpi/2026-10-25-interview-transcript-luca-volpi-p2.md`.
 
 ## Interview record
 
@@ -160,7 +160,7 @@ related: [index.md, plan.md, raw/raw-docs/desk/2026-10-10-desk-research-findings
 
 #### P2 — Answers mapped to the guide
 
-Answers are English translations of what the participant said in Italian. Speech-to-text errors in the source are corrected (for example "S Lunga", "Selunga" and "S.Lunga" to Esselunga, "essere lungo a casa" to Esselunga a Casa, "acqua e sapone" to Acqua & Sapone) and the interviewer's side comments are removed. Nothing is added. Passages that could not be understood are marked [unclear]. For the exact original wording, see [interview-transcript-p2.md](../raw/raw-docs/interview/luca-volpi/2026-10-25-interview-transcript-luca-volpi-p2.md).
+Answers are English translations of what the participant said in Italian. Speech-to-text errors in the source are corrected (for example "S Lunga", "Selunga" and "S.Lunga" to Esselunga, "essere lungo a casa" to Esselunga a Casa, "acqua e sapone" to Acqua & Sapone) and the interviewer's side comments are removed. Nothing is added. Passages that could not be understood are marked [unclear]. For the exact original wording, see [interview-transcript-p2.md](../raw/sources/interview/luca-volpi/2026-10-25-interview-transcript-luca-volpi-p2.md).
 
 **Opening.** The interviewer explained there would be about 20 questions on which services he uses, how and for whom. Consent to record is not audible in the recording.
 
