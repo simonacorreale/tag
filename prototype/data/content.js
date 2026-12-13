@@ -239,7 +239,7 @@
     "sameBrand": "Stessa marca",
     "qtyCarried": "Quantità: {qty}",
     "qtyReset": "Quantità: 1 (si vende in modo diverso)",
-    "choose": "Sostituisci con questo",
+    "choose": "Sostituisci",
     "chooseLabel": "Sostituisci {old} con {name}",
     "add": "Aggiungi",
     "addLabel": "Aggiungi {name} al carrello",

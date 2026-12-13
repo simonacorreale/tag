@@ -1,19 +1,18 @@
 /* <sc-substitute-picker> — styleguide 3.20: sold-out product compared side by side with similar ones.
-   Reuses the address modal shell (3.16), wider; each product is a column, the 8 rows line up across columns (subgrid). */
+   Reuses the address modal shell (3.16), wider; each product is a column, the 8 rows line up across columns (subgrid).
+   Up to 64rem the columns would not fit: products become rows in a vertical list, nothing scrolls sideways. */
 .substitute-modal { /* as wide as its columns, between the address modal and 64rem */
   width: fit-content; min-width: min(34rem, calc(100vw - 2 * var(--space-4))); max-width: min(64rem, calc(100vw - 2 * var(--space-4)));
 }
 .substitute-modal .lead { max-width: 34rem; }
 
 .compare {
-  display: grid; grid-auto-flow: column; grid-auto-columns: 14rem; justify-content: start; /* fixed width: two products do not stretch to fill the modal */
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(11rem, 14rem); justify-content: start; /* two products do not stretch, five shrink to fit the modal */
   grid-template-rows: repeat(8, auto); column-gap: var(--space-3);
-  overflow-x: auto; padding-bottom: var(--space-2); scroll-snap-type: x proximity;
 }
 .compare__col {
   grid-row: span 8; display: grid; grid-template-rows: subgrid; row-gap: var(--space-1);
   padding: var(--space-3); background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: var(--radius-md);
-  scroll-snap-align: start;
 }
 /* the sold-out product: dashed, greyed, never a choice (PRE-06) */
 .compare__col--original { border-style: dashed; background: var(--color-disabled-bg); }
@@ -35,10 +34,50 @@
 .compare__diff--less { background: var(--color-ok-bg); color: var(--color-ok-text); }
 .compare__diff--more { background: var(--color-todo-bg); color: var(--color-todo-text); }
 .compare__action { display: grid; gap: var(--space-2); align-content: end; padding-top: var(--space-2); }
-.compare__action .btn { width: 100%; }
+.compare__action .btn { width: 100%; padding-inline: var(--space-4); }
 .compare__qty { font-size: var(--font-size-sm); color: var(--color-text-muted); }
 
 .substitute-modal__foot { display: flex; justify-content: flex-end; }
+
+@media (max-width: 64rem) {
+  .substitute-modal { width: min(42rem, calc(100vw - 2 * var(--space-4))); min-width: 0; }
+  .compare { display: grid; grid-auto-flow: row; grid-auto-columns: auto; grid-template: none; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-3); }
+  .compare__col {
+    grid-row: auto; grid-template-rows: none; gap: 0 var(--space-4); align-items: start;
+    grid-template-columns: 7rem minmax(0, 1fr) auto;
+    grid-template-areas: "image tags action" "image eyebrow action" "image name action" "image meta action" "image price action" "image unit action" "image diff action";
+  }
+  .compare__col > span:empty, .compare__tags:empty { display: none; }
+  .compare__head { display: contents; } /* photo and tags become cells of the row */
+  .compare__img { grid-area: image; height: 7rem; }
+  .compare__tags { grid-area: tags; position: static; margin-bottom: var(--space-1); }
+  .compare__eyebrow { grid-area: eyebrow; min-height: 0; }
+  .compare__name { grid-area: name; }
+  .compare__meta { grid-area: meta; }
+  .compare__price { grid-area: price; }
+  .compare__unit { grid-area: unit; }
+  .compare__diff { grid-area: diff; margin-top: var(--space-1); }
+  .compare__action { grid-area: action; align-self: center; justify-items: center; padding-top: 0; }
+  /* the sold-out product is only the term of comparison: compact, so the alternatives show at once */
+  .compare .compare__col--original {
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    grid-template-areas: "image eyebrow tags" "image name price" "image meta unit";
+  }
+  .compare__col--original .compare__img { height: 4.5rem; }
+  .compare__col--original :is(.compare__tags, .compare__price, .compare__unit) { justify-self: end; }
+}
+
+/* phones: the action goes under the product, full width */
+@media (max-width: 37.5rem) {
+  .substitute-modal { width: 100vw; max-width: none; } /* bottom sheet, as 3.16 */
+  .compare__col {
+    column-gap: var(--space-3); grid-template-columns: 5.5rem minmax(0, 1fr);
+    grid-template-areas: "image tags" "image eyebrow" "image name" "image meta" "image price" "image unit" "image diff" "action action";
+  }
+  .compare__img { height: 5.5rem; }
+  .compare__action { align-self: auto; justify-items: stretch; margin-top: var(--space-3); }
+  .substitute-modal__foot .btn { width: 100%; }
+}
 
 /* "Scegli un sostituto" / "Vedi alternative": soft green pill, like the secondary actions of 3.16 */
 .btn--soft { background: var(--color-ok-bg); border-color: var(--color-ok-bg); color: var(--color-ok-text); font-weight: 700; }

@@ -78,6 +78,14 @@ html:has(.address-modal[open]) { overflow: hidden; }
   .address-row__title { font-size: var(--font-size-md); }
 }
 
+/* phones held sideways: little height, so the list gets as much of it as possible */
+@media (max-height: 30rem) {
+  .address-modal { max-height: calc(100dvh - var(--space-4)); }
+  .address-modal__head { padding-block: var(--space-3) var(--space-2); }
+  .address-modal__scroll { padding-bottom: var(--space-3); }
+  .address-modal__foot { padding-block: var(--space-2); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .address-modal[open] { animation: address-modal-in var(--duration-toast) ease-out; }
   @keyframes address-modal-in { from { opacity: 0; transform: translateY(0.75rem); } }

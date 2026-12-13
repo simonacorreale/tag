@@ -86,7 +86,8 @@
           icon(d < 0 ? '▼ ' : '▲ '), t(`substitute.${key}`, { diff: money(Math.abs(d)), unit: p.unit }));
       };
 
-      // every column has the same 8 rows, so the values line up across products (CSS subgrid)
+      // every column has the same 8 rows, so the values line up across products (CSS subgrid); tablets and phones: one row per product
+      // empty spans keep the rows in step; loose products already show the price per kg
       const column = (p, original) => h('li', { class: `compare__col${original ? ' compare__col--original' : ''}`, 'aria-labelledby': `cmp-name-${p.id}` },
         h('div', { class: 'compare__head' },
           thumb(p),
@@ -103,7 +104,7 @@
         h('h3', { class: 'compare__name', id: `cmp-name-${p.id}` }, p.name),
         h('p', { class: 'compare__meta' }, `${p.brand} · ${p.format}`),
         h('p', { class: 'compare__price' }, priceText(p)),
-        h('p', { class: 'compare__unit' }, t('substitute.pricePerUnit', { price: money(p.unitPrice), unit: p.unit })),
+        p.loose ? h('span', {}) : h('p', { class: 'compare__unit' }, t('substitute.pricePerUnit', { price: money(p.unitPrice), unit: p.unit })),
         original ? h('span', {}) : diff(p),
         original
           ? h('span', {})
