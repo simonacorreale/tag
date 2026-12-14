@@ -79,11 +79,6 @@
                 h('span', { class: 'cart-min-order__icon' }, 'ⓘ'),
                 h('span', {}, `Minimo d'ordine per la consegna: ${App.dom.money(minOrder)}`)),
               h('div', { class: 'cart-drawer__empty-actions' },
-                h('a', {
-                  class: 'btn',
-                  href: '#/lista',
-                  onclick: () => this.close(),
-                }, 'Crea la tua lista'),
                 h('button', {
                   class: 'btn btn--primary',
                   type: 'button',

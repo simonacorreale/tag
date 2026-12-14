@@ -28,15 +28,6 @@
           h('span', {}, t('cart.total')),
           h('strong', {}, money(this.total))),
         h('div', { class: 'totalbar__action' },
-          h('a', {
-            class: 'btn totalbar__btn totalbar__btn--secondary',
-            href: '#/lista',
-            id: 'totalbar-create-list',
-            onclick: () => {
-              const drawer = this.closest('sc-cart-drawer') || document.querySelector('sc-cart-drawer');
-              if (drawer && typeof drawer.close === 'function') drawer.close();
-            },
-          }, 'Crea la tua lista'),
           h('button', {
             class: 'btn btn--primary totalbar__btn', type: 'button', id: 'confirm',
             disabled: !isAllowed,

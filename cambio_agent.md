@@ -114,6 +114,15 @@
 * **File chiave coinvolti:**
   - `prototype/tests/guida-ai-test.md`
 
+### 3.8 Rimozione Pulsante "Crea la tua lista" dal Carrello
+* **Cosa è stato modificato:**
+  - Rimosso il pulsante secondario *"Crea la tua lista"* dal riepilogo del carrello laterale (sidecart), dal cassetto a scorrimento (`cartDrawer`) e dalla barra totale (`totalBar`).
+  - L'azione rimane unicamente presente nella navigazione principale dell'header (`topbar.js`), evitando distrazioni durante il processo di finalizzazione dell'ordine e lasciando *"Prenota la consegna"* come CTA primaria unica nel carrello.
+* **File chiave coinvolti:**
+  - `prototype/js/components/totalBar.js`
+  - `prototype/js/components/catalogScreen.js`
+  - `prototype/js/components/cartDrawer.js`
+
 ---
 
 ## 4. Architettura dei File del Progetto

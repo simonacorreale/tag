@@ -182,11 +182,6 @@
               h('span', { class: 'cart-min-order__icon' }, 'ⓘ'),
               h('span', {}, `Minimo d'ordine per la consegna: ${money(minOrder)}`))),
           h('div', { class: 'sidecart__actions sidecart__empty-actions' },
-            h('a', {
-              class: 'btn sidecart__btn sidecart__btn--secondary',
-              href: '#/lista',
-              id: 'sidecart-create-list',
-            }, 'Crea la tua lista'),
             h('button', {
               class: 'btn btn--primary sidecart__btn sidecart__checkout-btn sidecart__checkout-btn--disabled',
               type: 'button',
@@ -212,11 +207,6 @@
             h('span', { class: 'sidecart__total-label' }, t('cart.total')),
             h('strong', { class: 'sidecart__total-amount' }, money(total))),
           h('div', { class: 'sidecart__actions' },
-            h('a', {
-              class: 'btn sidecart__btn sidecart__btn--secondary',
-              href: '#/lista',
-              id: 'sidecart-create-list',
-            }, 'Crea la tua lista'),
             h('button', {
               class: `btn btn--primary sidecart__btn sidecart__checkout-btn ${!canCheckout ? 'sidecart__checkout-btn--disabled' : ''}`,
               type: 'button',
