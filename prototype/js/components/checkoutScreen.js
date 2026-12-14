@@ -171,7 +171,17 @@
           h('button', {
             class: 'btn btn--primary', type: 'button', id: 'to-payment', disabled: !booking,
             'aria-describedby': booking ? null : 'to-payment-reason',
-            onclick: () => { resetPayment(); location.hash = '#/cassa?passo=pagamento'; },
+            onclick: () => {
+              const proceed = () => {
+                resetPayment();
+                location.hash = '#/cassa?passo=pagamento';
+              };
+              if (App.cart?.confirmSoldOutIfNeeded) {
+                App.cart.confirmSoldOutIfNeeded(proceed, 'to-payment');
+              } else {
+                proceed();
+              }
+            },
           }, t('checkout.continue')),
           !booking && h('p', { class: 'card__reason', id: 'to-payment-reason' }, t('checkout.continueDisabled'))),
       ];
@@ -256,6 +266,16 @@
 
     submitPayment(e) {
       e.preventDefault();
+      if (App.cart?.confirmSoldOutIfNeeded && !this.soldOutConfirmed) {
+        const lines = cartLines ? cartLines() : [];
+        if (lines.some((l) => l.soldOut)) {
+          App.cart.confirmSoldOutIfNeeded(() => {
+            this.soldOutConfirmed = true;
+            this.submitPayment(e);
+          }, 'pay');
+          return;
+        }
+      }
       const cfg = state.data.delivery;
       notice = null;
       if (!state.booking.express && Date.now() > state.booking.heldUntil) {

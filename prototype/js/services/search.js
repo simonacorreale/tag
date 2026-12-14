@@ -31,10 +31,49 @@ window.App = window.App || {};
     return groups;
   }
 
+  const FORMAT_CATEGORIES = {
+    piccolo: 'Piccolo / Monodose (≤ 250 g/ml)',
+    standard: 'Standard (250 g – 1 kg / 1 l)',
+    grande: 'Grande / Scorta (> 1 kg o 1 l)',
+    multipack: 'Multipack / Più pezzi',
+    sfuso: 'Sfuso al peso',
+  };
+
+  /** Classifies a product's format into simplified, intuitive macro-categories. */
+  function getFormatCategory(p) {
+    const f = (p?.format || '').toLowerCase().trim();
+    if (p?.loose || f.includes('sfus') || f === 'a pezzi') return 'sfuso';
+    if (f.includes('pezzi') || f.includes('rotoli') || f.includes('bustine') || f.includes('pastiglie') || f.includes('uova') || f.includes('×')) {
+      return 'multipack';
+    }
+    const m = f.match(/([\d,.]+)\s*(kg|g|l|ml)/);
+    if (m) {
+      let val = parseFloat(m[1].replace(',', '.'));
+      const unit = m[2];
+      if (unit === 'kg' || unit === 'l') val *= 1000;
+      if (val <= 250) return 'piccolo';
+      if (val <= 1000) return 'standard';
+      return 'grande';
+    }
+    return 'standard';
+  }
+
   /** COM-04/05: criteria = { brand, format, sort, loose } — empty values mean "not active". */
   function applyCriteria(list, { brand, format, sort, loose }) {
-    let out = list.filter((p) => (!brand || p.brand === brand) && (!format || p.format === format) && (!loose || p.loose));
-    if (sort === 'unitAsc') out = [...out].sort((a, b) => a.unitPrice - b.unitPrice);
+    let out = list.filter((p) => {
+      if (brand && p.brand !== brand) return false;
+      if (loose && !p.loose) return false;
+      if (format) {
+        // match exact format string (e.g. '1,5 l' in spec tests) OR macro-category (e.g. 'grande')
+        if (p.format !== format && getFormatCategory(p) !== format) return false;
+      }
+      return true;
+    });
+
+    if (sort === 'priceAsc') out = [...out].sort((a, b) => a.price - b.price);
+    else if (sort === 'priceDesc') out = [...out].sort((a, b) => b.price - a.price);
+    else if (sort === 'unitAsc') out = [...out].sort((a, b) => a.unitPrice - b.unitPrice);
+
     return out;
   }
 
@@ -51,5 +90,5 @@ window.App = window.App || {};
       });
   }
 
-  App.search = { normalize, inDepartment, discount, groupResults, applyCriteria, transformList };
+  App.search = { normalize, inDepartment, discount, groupResults, applyCriteria, transformList, getFormatCategory, FORMAT_CATEGORIES };
 }

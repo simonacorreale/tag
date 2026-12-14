@@ -37,7 +37,19 @@
 .compare__action .btn { width: 100%; padding-inline: var(--space-4); }
 .compare__qty { font-size: var(--font-size-sm); color: var(--color-text-muted); }
 
-.substitute-modal__foot { display: flex; justify-content: flex-end; }
+.substitute-modal__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.substitute-modal__foot-hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+}
 
 @media (max-width: 64rem) {
   .substitute-modal { width: min(42rem, calc(100vw - 2 * var(--space-4))); min-width: 0; }

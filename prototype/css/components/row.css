@@ -19,3 +19,93 @@
 .row--soldout { background: var(--color-soldout-bg); border-style: dashed; border-color: var(--color-soldout-text); }
 .row--soldout .row__price { text-decoration: line-through; }
 .btn--remove:hover { background: var(--color-soldout-bg); color: var(--color-soldout-text); }
+
+/* Missing item from user list */
+.row--missing {
+  border-left: 3px solid var(--color-todo-text);
+  background: var(--color-surface);
+}
+
+.row__header-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.row__missing-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  padding: var(--space-3);
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--color-border);
+}
+
+.row__missing-hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.row__missing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.row__soldout-hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-soldout-text);
+  font-style: italic;
+  margin: var(--space-1) 0 0;
+  line-height: 1.35;
+}
+
+.btn--remove-action {
+  background: transparent;
+  color: #a83232;
+  border: 1px solid rgba(168, 50, 50, 0.35);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  padding: 0.3rem var(--space-3);
+  border-radius: var(--radius-pill);
+  min-height: 2.125rem;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast);
+}
+
+.btn--remove-action:hover {
+  background: rgba(168, 50, 50, 0.08);
+  border-color: #a83232;
+  color: #8c2626;
+}
+
+.btn--outline {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border-strong);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  padding: 0.3rem var(--space-3);
+  border-radius: var(--radius-pill);
+  min-height: 2.125rem;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast);
+}
+
+.btn--outline:hover {
+  background: var(--color-surface-alt);
+  color: var(--color-primary);
+  text-decoration: none;
+}

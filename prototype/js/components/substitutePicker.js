@@ -137,9 +137,18 @@
                 column(product, true), options.map((p) => column(p, false)))
             : h('div', { class: 'address-modal__empty' },
                 h('p', {}, t('substitute.none')),
-                h('a', { href: searchHref(product.type) }, t('substitute.search', { q: product.type })))),
+                h('p', { class: 'hint', style: 'margin: var(--space-2) 0 var(--space-3);' },
+                  'Se nessuna alternativa viene selezionata, procedere con la rimozione del prodotto.'),
+                h('a', { class: 'btn btn--outline', href: searchHref(product.type) }, t('substitute.search', { q: product.type })),
+                h('button', {
+                  class: 'btn btn--remove-action',
+                  type: 'button',
+                  style: 'margin-top: var(--space-3);',
+                  onclick: removeOriginal,
+                }, 'Procedi con la rimozione del prodotto'))),
         mode === 'replace' && h('div', { class: 'address-modal__foot substitute-modal__foot' },
-          h('button', { class: 'btn', type: 'button', id: 'substitute-remove', onclick: removeOriginal }, t('substitute.remove'))),
+          h('p', { class: 'substitute-modal__foot-hint' }, 'Se nessuna alternativa viene selezionata:'),
+          h('button', { class: 'btn btn--remove-action', type: 'button', id: 'substitute-remove', onclick: removeOriginal }, 'Procedi con la rimozione del prodotto')),
       ];
     }
   });

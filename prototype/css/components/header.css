@@ -1,15 +1,31 @@
 /* <sc-topbar> — styleguide 4.1 / STR-01 / PRE-02, layout from reference 06:
    brand + address + search + actions · main nav.
    Stays at the top while the page scrolls (requested 2026-12-10); main.js publishes its height as --topbar-h. */
-sc-topbar { display: block; }
+sc-topbar {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
 .topbar {
   position: sticky; top: 0; z-index: 30;
   --row-pad: max(var(--space-4), calc((100% - var(--container)) / 2 + var(--space-4))); /* align rows to the container */
   background: var(--color-surface); border-bottom: 1px solid var(--color-border);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 /* row 1: brand, address, search + button, account, cart (header layout of 2026-11-30) */
-.topbar__main { display: flex; align-items: center; gap: var(--space-5); padding: var(--space-3) var(--row-pad); }
+.topbar__main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-3) var(--row-pad);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
 .topbar__burger, .topbar__back, .topbar__search-submit-icon { display: none; } /* phones only */
 .brand { font-family: var(--font-display); font-size: var(--font-size-xl); line-height: 1; color: var(--color-text); text-decoration: none; white-space: nowrap; }
 .brand:hover { text-decoration: underline; text-underline-offset: 4px; }

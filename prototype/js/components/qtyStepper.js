@@ -16,9 +16,10 @@
     qty = 1;
     idPrefix = '';
     disabled = false;
+    showEstimate = true;
 
     render() {
-      const { product, qty, idPrefix, disabled } = this;
+      const { product, qty, idPrefix, disabled, showEstimate } = this;
       const loose = product.loose;
       this.className = 'stepper';
       return [
@@ -40,7 +41,7 @@
             onclick: () => this.emit('qty-change', qty + 1),
           }, '+')
         ),
-        loose && h('p', { class: 'stepper__estimate' }, estimateText(product, qty)),
+        loose && showEstimate && h('p', { class: 'stepper__estimate' }, estimateText(product, qty)),
       ];
     }
   });

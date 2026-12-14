@@ -4,7 +4,7 @@
   const { h, t, icon, uiIcon, money, searchHref, departmentHref, rerender, AppElement } = App.dom;
   const { state, boughtIds, cartLines, cartCount } = App.store;
   const { cartTotal } = App.cart;
-  const { groupResults, applyCriteria, inDepartment } = App.search;
+  const { groupResults, applyCriteria, inDepartment, getFormatCategory, FORMAT_CATEGORIES } = App.search;
   const { say } = App.announcer;
 
   const GROUPS = ['bought', 'product', 'contains'];
@@ -53,12 +53,32 @@
       };
       const options = (key) => [...new Set(all.map((p) => p[key]))].sort();
 
+      const formatOptions = () => {
+        const available = new Set(all.map(getFormatCategory));
+        return Object.entries(FORMAT_CATEGORIES)
+          .filter(([cat]) => available.has(cat));
+      };
+
+      const chipLabel = (key, value) => {
+        if (key === 'sort') {
+          if (value === 'priceAsc') return t('catalog.criteria.sortPriceAsc');
+          if (value === 'priceDesc') return t('catalog.criteria.sortPriceDesc');
+          if (value === 'unitAsc') return t('catalog.criteria.sortUnitAsc');
+          return `${t('catalog.criteria.sort')}: ${value}`;
+        }
+        if (key === 'format') {
+          const catLabel = FORMAT_CATEGORIES[value];
+          return `${t('catalog.criteria.format')}: ${catLabel ?? value}`;
+        }
+        return `${t(`catalog.criteria.${key}`)}: ${value}`;
+      };
+
       const chips = Object.entries(criteria).filter(([, v]) => v).map(([key, value]) =>
         h('li', {}, h('sc-chip', {
-          label: key === 'sort' ? t('catalog.criteria.sortUnitAsc') : `${t(`catalog.criteria.${key}`)}: ${value}`,
+          label: chipLabel(key, value),
           removeLabel: t('catalog.criteria.remove'),
           chipId: `chip-${key}`,
-          'onchip-remove': () => setCriterion(key, '', 'crit-brand'),
+          'onchip-remove': () => setCriterion(key, '', `crit-${key}`),
         })));
 
       const groupTitle = (key) => (key === 'all' ? sub?.name ?? dept?.name ?? t('catalog.browseAll') : t(`catalog.groups.${key}`));
@@ -86,7 +106,7 @@
             icon(loose ? '✓' : uiIcon('sfusi')), t('catalog.looseFilter')),
           loose && h('p', { class: 'quick-filter__note' }, t('catalog.looseNote'))),
         all.length > 0 && h('sc-criteria-panel', {
-          criteria, brands: options('brand'), formats: options('format'), open: panelOpen,
+          criteria, brands: options('brand'), formats: formatOptions(), open: panelOpen,
           'oncriteria-change': (e) => setCriterion(e.detail.key, e.detail.value, `crit-${e.detail.key}`),
           'onpanel-toggle': (e) => (panelOpen = e.detail),
         }),
@@ -169,14 +189,14 @@
             basketIcon(),
             h('p', { class: 'sidecart__empty-text' }, 'Il carrello è vuoto'),
             h('p', { class: 'sidecart__empty-hint' }, 'Ricorda che puoi anche procedere con la scrittura della tua lista della spesa a mano libera.')),
-          h('div', { class: 'sidecart__empty-actions' },
+          h('div', { class: 'sidecart__actions sidecart__empty-actions' },
             h('a', {
-              class: 'btn sidecart__empty-btn sidecart__empty-btn--secondary',
+              class: 'btn sidecart__btn sidecart__btn--secondary',
               href: '#/lista',
               id: 'sidecart-create-list',
             }, 'Crea la tua lista'),
             h('button', {
-              class: 'btn btn--primary sidecart__empty-btn sidecart__checkout-btn--disabled',
+              class: 'btn btn--primary sidecart__btn sidecart__checkout-btn sidecart__checkout-btn--disabled',
               type: 'button',
               disabled: true,
               id: 'sidecart-book-delivery',
@@ -196,13 +216,32 @@
           h('div', { class: 'sidecart__total-row' },
             h('span', { class: 'sidecart__total-label' }, t('cart.total')),
             h('strong', { class: 'sidecart__total-amount' }, money(total))),
-          h('button', {
-            class: 'btn btn--primary sidecart__checkout-btn',
-            type: 'button',
-            id: 'sidecart-confirm',
-            disabled: !lines.some((l) => !l.soldOut),
-            onclick: () => { location.hash = '#/cassa'; },
-          }, 'Prenota la consegna')));
+          h('div', { class: 'sidecart__actions' },
+            h('a', {
+              class: 'btn sidecart__btn sidecart__btn--secondary',
+              href: '#/lista',
+              id: 'sidecart-create-list',
+            }, 'Crea la tua lista'),
+            h('button', {
+              class: 'btn btn--primary sidecart__btn sidecart__checkout-btn',
+              type: 'button',
+              id: 'sidecart-confirm',
+              disabled: !lines.some((l) => !l.soldOut),
+              onclick: () => {
+                const proceed = () => {
+                  if (!state.user) {
+                    location.hash = '#/accedi?modo=registrazione&next=%23%2Fcassa';
+                  } else {
+                    location.hash = '#/cassa';
+                  }
+                };
+                if (App.cart?.confirmSoldOutIfNeeded) {
+                  App.cart.confirmSoldOutIfNeeded(proceed, 'sidecart-confirm');
+                } else {
+                  proceed();
+                }
+              },
+            }, 'Prenota la consegna'))));
     }
   });
 }

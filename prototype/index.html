@@ -42,6 +42,7 @@
   <link rel="stylesheet" href="css/components/substitute-picker.css">
   <link rel="stylesheet" href="css/components/faq.css">
   <link rel="stylesheet" href="css/components/catalog-sidecart.css">
+  <link rel="stylesheet" href="css/components/sold-out-dialog.css">
 </head>
 <body>
   <a class="skip-link" href="#view" data-text="app.skipLink"></a>
@@ -64,6 +65,9 @@
 
   <!-- 3.20: compare a sold-out product with similar ones; opens above the cart drawer -->
   <sc-substitute-picker></sc-substitute-picker>
+
+  <!-- confirmation dialog when proceeding to checkout with sold-out items -->
+  <sc-sold-out-dialog></sc-sold-out-dialog>
 
   <!-- STR-09: visible messages + screen-reader-only status -->
   <div id="toast" class="toast-region" role="status" aria-live="polite"></div>
@@ -105,6 +109,7 @@
   <script src="js/components/listScreen.js"></script>
   <script src="js/components/catalogScreen.js"></script>
   <script src="js/components/cartDrawer.js"></script>
+  <script src="js/components/soldOutDialog.js"></script>
   <script src="js/components/soldOutScenario.js"></script>
   <script src="js/components/checkoutScreen.js"></script>
   <script src="js/components/summaryScreen.js"></script>

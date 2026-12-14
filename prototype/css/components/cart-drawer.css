@@ -63,8 +63,70 @@ html:has(.cart-drawer[open]) { overflow: hidden; }
 }
 
 /* the total bar sits at the bottom of the drawer instead of the page */
-.cart-drawer .totalbar { position: static; padding: var(--space-4) var(--space-5); border-radius: 0; }
-.cart-drawer .totalbar__action, .cart-drawer .totalbar .btn--primary { width: 100%; justify-items: stretch; }
+.cart-drawer .totalbar {
+  position: static;
+  padding: var(--space-4) var(--space-5);
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-shadow: none;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.cart-drawer .totalbar__total {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  width: 100%;
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+.cart-drawer .totalbar__action {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+.cart-drawer .totalbar__action .btn {
+  width: 100%;
+  min-height: var(--tap-size);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border-radius: var(--radius-pill) !important;
+  font-weight: 600;
+  font-size: var(--font-size-md);
+  box-sizing: border-box;
+}
+.cart-drawer .totalbar__btn--secondary,
+.cart-drawer__empty-actions .btn:not(.btn--primary) {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border-strong);
+}
+.cart-drawer .totalbar__btn--secondary:hover,
+.cart-drawer__empty-actions .btn:not(.btn--primary):hover {
+  background: var(--color-surface-alt);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+.cart-drawer .totalbar .btn--primary,
+.cart-drawer__empty-actions .btn--primary {
+  width: 100%;
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill) !important;
+}
+.cart-drawer .totalbar .btn--primary:hover:not(:disabled),
+.cart-drawer__empty-actions .btn--primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  color: var(--color-primary-text);
+  text-decoration: none;
+}
 
 /* toasts ("Annulla") move inside the drawer while it is open, above the total bar */
 .cart-drawer .toast-region { position: absolute; bottom: 8.5rem; width: calc(100% - 2 * var(--space-5)); }

@@ -1,6 +1,23 @@
 /* <sc-category-nav> — styleguide 3.11: department tiles (catalogue, reference 03) or showcase (home, reference 06). */
-sc-category-nav { display: block; }
-.categories { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+sc-category-nav {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+sc-category-nav > nav {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
 .categories--tiles { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); } /* "Tutti" + 15 departments: two full rows */
 .category {
   display: grid; justify-items: center; gap: var(--space-2);
@@ -27,7 +44,14 @@ sc-category-nav { display: block; }
 .categories--showcase .category:hover .category__name { text-decoration: underline; text-underline-offset: 3px; }
 
 /* subcategories of the chosen department: links as pills */
-.subcategories { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.subcategories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
 .subcategory {
   display: inline-flex; align-items: center; min-height: var(--tap-size); padding: 0 var(--space-4);
   font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text); text-decoration: none; white-space: nowrap;
@@ -38,14 +62,32 @@ sc-category-nav { display: block; }
 
 /* tablets: the catalogue tiles in one scrollable line */
 @media (max-width: 64rem) {
-  .categories--tiles { display: flex; flex-wrap: nowrap; overflow-x: auto; padding-bottom: var(--space-1); }
+  .categories--tiles {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: var(--space-1);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .categories--tiles > li { flex: 0 0 auto; }
   .categories--tiles .category { width: 7.5rem; }
 }
 
 /* 4.3 phones: one scrollable line */
 @media (max-width: 37.5rem) {
-  .categories { flex-wrap: nowrap; overflow-x: auto; padding-bottom: var(--space-1); }
-  .categories > li { flex: none; }
+  .categories {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: var(--space-1);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .categories > li { flex: 0 0 auto; }
   .categories--showcase { justify-content: flex-start; gap: var(--space-2); }
   .categories .category { width: 6.5rem; }
   .categories--showcase .category { width: 7.25rem; } /* the third one is cut: it shows that the row scrolls */

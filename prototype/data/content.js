@@ -201,13 +201,15 @@
     "intro": "Scrivi cosa ti serve, una voce per riga. Le voci che hai già comprato diventano il prodotto dell'ultima volta.",
     "fieldLabel": "Voci della lista",
     "fieldHint": "Una voce per riga, per esempio: latte",
-    "submit": "Trasforma in carrello",
+    "submit": "Genera lista",
+    "regenerate": "Rigenera",
+    "edit": "Modifica lista",
     "resultsTitle": "Esito",
     "added": "aggiunto",
     "toChoose": "da scegliere",
     "chooseLink": "Cerca",
-    "empty": "Scrivi almeno una voce per trasformare la lista.",
-    "done": "Lista trasformata: {added} aggiunti, {toChoose} da scegliere."
+    "empty": "Scrivi almeno una voce per generare la lista.",
+    "done": "Lista generata: {added} aggiunti al carrello, {toChoose} da scegliere."
   },
   "catalog": {
     "title": "Catalogo",
@@ -236,7 +238,10 @@
       "format": "Formato",
       "sort": "Ordina",
       "any": "Tutte",
-      "sortNone": "Rilevanza",
+      "anyFormat": "Tutti",
+      "sortNone": "Tutti (Rilevanza)",
+      "sortPriceAsc": "Prezzo più basso",
+      "sortPriceDesc": "Prezzo più alto",
       "sortUnitAsc": "Prezzo al kg/l, dal più basso",
       "active": "Criteri attivi",
       "remove": "Togli criterio"
@@ -315,7 +320,14 @@
     "confirm": "Prenota la consegna",
     "confirmDisabled": "Serve almeno un prodotto disponibile per confermare.",
     "soldOutNow": "{name} è appena terminato: lo abbiamo escluso dal totale.",
-    "soldOutOpen": "Vedi carrello"
+    "soldOutOpen": "Vedi carrello",
+    "soldOutConfirm": {
+      "title": "Prodotti esauriti nel carrello",
+      "message": "Alcuni prodotti nel carrello sono esauriti e non sono stati sostituiti. Desideri continuare comunque con l'ordine?",
+      "note": "I prodotti esauriti non saranno consegnati e sono già stati esclusi dal totale del tuo ordine.",
+      "cancel": "Torna al carrello",
+      "confirm": "Continua comunque"
+    }
   },
   "checkout": {
     "stepsLabel": "Passaggi dell'ordine",

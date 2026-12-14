@@ -45,7 +45,11 @@
       const price = h('p', { class: 'card__price' }, priceText(product.price),
         product.oldPrice && [' ', h('s', { class: 'card__old-price' }, h('span', { class: 'visually-hidden' }, `${t('product.oldPrice')} `), priceText(product.oldPrice))]);
       const meta = h('p', { class: 'card__meta' }, `${product.brand} · ${product.format}`);
-      const unit = h('p', { class: 'card__unit' }, perUnit(product.unitPrice));
+      const pieceEst = product.loose ? App.cart.estimateLoose(product, 1) : null;
+      const unit = h('p', { class: 'card__unit' },
+        product.loose
+          ? `≈ ${money(pieceEst.price)} al pezzo (circa ${pieceEst.grams} g)`
+          : perUnit(product.unitPrice));
       const stepper = product.loose && !soldOut && h('sc-qty-stepper', {
         product, qty: pieces, idPrefix: `card-${key}`,
         // a local choice needs no global re-render: only this card updates
@@ -79,7 +83,7 @@
             bought && h('sc-status-tag', { kind: 'bought', text: t('product.bought') }),
             soldOut && h('sc-status-tag', { kind: 'soldout', text: t('product.soldOut') })
           ),
-          shop ? [price, name, meta] : [name, meta, price, unit],
+          shop ? [price, name, meta, product.loose && unit] : [name, meta, price, unit],
           stepper,
           h('div', { class: 'card__actions' },
             h('button', {

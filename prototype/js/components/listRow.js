@@ -8,15 +8,32 @@
 
     render() {
       const { item, product } = this.result;
-      this.className = 'row';
+      this.className = 'row' + (product ? '' : ' row--missing');
+
+      if (product) {
+        return [
+          h('span', { class: 'row__name' }, item),
+          h('sc-status-tag', { kind: 'ok', text: `${t('list.added')}: ${product.name}` }),
+        ];
+      }
+
       return [
-        h('span', { class: 'row__name' }, item),
-        product
-          ? h('sc-status-tag', { kind: 'ok', text: `${t('list.added')}: ${product.name}` })
-          : h('span', { class: 'row__todo' },
-              h('sc-status-tag', { kind: 'todo', text: t('list.toChoose') }),
-              h('a', { class: 'btn btn--link', href: searchHref(item) },
-                `${t('list.chooseLink')} «${item}»`)),
+        h('div', { class: 'row__main' },
+          h('div', { class: 'row__header-line' },
+            h('span', { class: 'row__name' }, item),
+            h('sc-status-tag', { kind: 'todo', text: t('list.toChoose') })),
+          h('div', { class: 'row__missing-box' },
+            h('p', { class: 'row__missing-hint' },
+              'Alimento non presente nella lista automatica. Se nessuna alternativa viene selezionata, puoi procedere con la rimozione del prodotto.'),
+            h('div', { class: 'row__missing-actions' },
+              h('a', { class: 'btn btn--outline btn--sm', href: searchHref(item) },
+                `${t('list.chooseLink')} alternativa «${item}»`),
+              h('button', {
+                class: 'btn btn--remove-action btn--sm',
+                type: 'button',
+                id: `remove-item-${item.replace(/\s+/g, '-')}`,
+                onclick: () => this.dispatchEvent(new CustomEvent('list-remove-item', { bubbles: true, detail: { item } })),
+              }, 'Procedi con la rimozione del prodotto')))),
       ];
     }
   });
