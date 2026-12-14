@@ -140,7 +140,9 @@ window.App = window.App || {};
 
     /** Holds a delivery slot (or express delivery) for holdMinutes while the customer pays. */
     bookSlot(slot) {
-      state.booking = { ...slot, heldUntil: Date.now() + state.data.delivery.holdMinutes * 60 * 1000 };
+      const holdMs = (state.data?.delivery?.holdMinutes || 20) * 60 * 1000;
+      state.booking = { ...slot, heldUntil: slot.heldUntil || (Date.now() + holdMs) };
+      state.bookingExpired = false;
       notify();
     },
 

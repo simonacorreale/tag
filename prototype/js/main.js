@@ -44,6 +44,7 @@
     const keepId = focus ?? document.activeElement?.id;
     view.replaceChildren(h(tag, { params }));
     topbar.active = nav; // STR-01 / PRE-02
+    topbar.params = params;
     topbar.update();
     footer.active = nav;
     footer.update();

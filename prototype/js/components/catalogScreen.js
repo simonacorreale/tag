@@ -135,26 +135,8 @@
         h('div', { class: 'catalog-layout' },
           mainContent,
           h('aside', { class: 'catalog-sidebar', 'aria-label': 'Carrello della spesa' },
-            this.renderSideCart())),
-        this.renderMobileFab(cartItemsCount, cartTotalFormatted)
+            this.renderSideCart()))
       ];
-    }
-
-    renderMobileFab(count, total) {
-      return h('button', {
-        class: 'catalog-fab',
-        type: 'button',
-        id: 'catalog-fab-cart',
-        'aria-label': `Carrello della spesa: ${count} prodotti, totale ${total}`,
-        'aria-haspopup': 'dialog',
-        onclick: () => {
-          document.querySelector('sc-cart-drawer')?.open('catalog-fab-cart');
-        },
-      },
-        h('span', { class: 'catalog-fab__icon-wrap', 'aria-hidden': 'true' },
-          icon(uiIcon('carrello'))),
-        h('span', { class: 'catalog-fab__label' }, 'Carrello'),
-        h('span', { class: 'catalog-fab__badge' }, String(count)));
     }
 
     renderSideCart() {

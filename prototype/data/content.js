@@ -385,7 +385,7 @@
       "cvcInvalid": "Il CVC ha 3 cifre (4 per American Express).",
       "nameEmpty": "Scrivi il nome come appare sulla carta.",
       "declined": "La banca ha rifiutato il pagamento: nessun addebito. Prova con un'altra carta o paga alla consegna.",
-      "expired": "La fascia non è più riservata: scegline un'altra."
+      "expired": "Richiesta scaduta: la fascia oraria non è più riservata. Scegline un'altra per continuare."
     },
     "errorsSummary": "Controlla i campi evidenziati.",
     "pay": "Paga {total}",

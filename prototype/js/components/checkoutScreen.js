@@ -39,8 +39,82 @@
   /** What may be shown of the card: brand and last four digits. */
   const cardSummary = () => ({ brand: D.cardBrand(card.number), last4: D.digits(card.number).slice(-4) });
 
+  function formatMMSS(sec) {
+    const m = Math.floor(Math.max(0, sec) / 60);
+    const s = Math.floor(Math.max(0, sec) % 60);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function getRemainingSeconds() {
+    if (state.bookingExpired) return 0;
+    const expiry = state.booking?.heldUntil || state.checkoutHeldUntil;
+    if (!expiry) return 0;
+    return Math.max(0, Math.floor((expiry - Date.now()) / 1000));
+  }
+
   customElements.define('sc-checkout-screen', class extends AppElement {
     params = {};
+    timerInterval = null;
+
+    connectedCallback() {
+      super.connectedCallback();
+      this.ensureSessionTimer();
+      this.startCountdown();
+    }
+
+    disconnectedCallback() {
+      super.disconnectedCallback?.();
+      this.stopCountdown();
+    }
+
+    ensureSessionTimer() {
+      const holdMs = (state.data?.delivery?.holdMinutes || 20) * 60 * 1000;
+      if (!state.checkoutHeldUntil) {
+        state.checkoutHeldUntil = Date.now() + holdMs;
+      }
+      if (state.booking && !state.booking.heldUntil) {
+        state.booking.heldUntil = state.checkoutHeldUntil;
+      }
+    }
+
+    startCountdown() {
+      this.stopCountdown();
+      this.timerInterval = setInterval(() => {
+        const remaining = getRemainingSeconds();
+        if (remaining <= 0 && !state.bookingExpired) {
+          state.bookingExpired = true;
+          this.update();
+          return;
+        }
+        const leadEl = document.getElementById('checkout-timer-lead');
+        if (leadEl) leadEl.textContent = formatMMSS(remaining);
+        const heldEl = document.getElementById('checkout-timer-held');
+        if (heldEl) heldEl.textContent = formatMMSS(remaining);
+        const payEl = document.getElementById('checkout-timer-pay');
+        if (payEl) payEl.textContent = formatMMSS(remaining);
+      }, 1000);
+    }
+
+    stopCountdown() {
+      if (this.timerInterval) {
+        clearInterval(this.timerInterval);
+        this.timerInterval = null;
+      }
+    }
+
+    toggleExpireSimulation() {
+      const holdMs = (state.data?.delivery?.holdMinutes || 20) * 60 * 1000;
+      if (!state.bookingExpired && getRemainingSeconds() > 0) {
+        state.bookingExpired = true;
+        state.checkoutHeldUntil = Date.now() - 1000;
+        if (state.booking) state.booking.heldUntil = Date.now() - 1000;
+      } else {
+        state.bookingExpired = false;
+        state.checkoutHeldUntil = Date.now() + holdMs;
+        if (state.booking) state.booking.heldUntil = state.checkoutHeldUntil;
+      }
+      this.update();
+    }
 
     render() {
       if (!state.user) {
@@ -93,6 +167,7 @@
 
     // ---------- step 1: when ----------
     renderDelivery() {
+      this.ensureSessionTimer();
       const cfg = state.data.delivery;
       const now = new Date();
       const days = D.days(now, cfg);
@@ -103,8 +178,17 @@
       const dayName = (d) => (d.offset === 0 ? t('checkout.today') : d.offset === 1 ? t('checkout.tomorrow')
         : capital(fmt({ weekday: 'short' }).format(d.date)));
 
+      const remainingSec = getRemainingSeconds();
+      const isExpired = remainingSec <= 0 || state.bookingExpired;
+
       const book = (slot) => {
-        bookSlot(slot); // re-renders; focus stays on the slot by id
+        const holdMs = (cfg.holdMinutes || 20) * 60 * 1000;
+        if (state.bookingExpired) {
+          state.bookingExpired = false;
+          state.checkoutHeldUntil = Date.now() + holdMs;
+        }
+        const heldUntil = state.checkoutHeldUntil || (Date.now() + holdMs);
+        bookSlot({ ...slot, heldUntil }); // re-renders; focus stays on the slot by id
         say(`${t('checkout.held', { slot: slotText(slot) })} ${slot.express ? '' : heldUntilText()}`);
       };
 
@@ -117,7 +201,31 @@
 
       return [
         h('h1', { id: 'screen-title', tabindex: '-1' }, t('checkout.deliveryTitle')),
-        h('p', { class: 'lead' }, t('checkout.deliveryIntro', { minutes: cfg.holdMinutes })),
+
+        isExpired && h('div', { class: 'checkout__expired-banner', role: 'alert' },
+          h('span', { class: 'checkout__expired-tag' }, 'Richiesta scaduta'),
+          h('span', {}, 'Il tempo a disposizione per completare l\'ordine è terminato. La fascia oraria selezionata è stata liberata. Seleziona nuovamente una fascia per procedere.')),
+
+        h('p', { class: 'lead' },
+          'Scegli una fascia oraria: te la teniamo da parte per ',
+          h('span', {
+            class: `checkout__timer-badge${isExpired ? ' checkout__timer-badge--warning' : ''}`,
+            id: 'checkout-timer-lead',
+            'aria-label': `Tempo rimanente: ${isExpired ? '0 minuti' : formatMMSS(remainingSec)}`
+          }, isExpired ? '00:00' : formatMMSS(remainingSec)),
+          ' minuti mentre completi il pagamento.',
+          isExpired && h('strong', { style: 'color: #c92a2a; margin-left: 0.5rem;' }, '— Richiesta scaduta')
+        ),
+
+        // Test button: simulate timer expiry (temporary, to be removed before final push)
+        h('div', { class: 'checkout__simulate-wrapper' },
+          h('button', {
+            type: 'button',
+            class: `checkout__simulate-btn${isExpired ? ' checkout__simulate-btn--reset' : ''}`,
+            id: 'simulate-timer-btn',
+            onclick: () => this.toggleExpireSimulation(),
+          }, isExpired ? '⏱️ Ripristina timer (20 min)' : '⏱️ Simula timer scaduto')
+        ),
 
         h('p', { class: 'checkout__address' },
           icon(uiIcon('indirizzo')), ' ',
@@ -186,29 +294,41 @@
           : h('p', { class: 'address-modal__empty' }, t('checkout.noSlots')),
         slots.some((s) => s.green && D.bookable(s)) && h('p', { class: 'hint' }, icon(uiIcon('consegna-verde')), ' ', t('checkout.slotGreenHint')),
 
-        booking && h('div', { class: 'checkout__held', role: 'status' },
-          h('span', { class: 'checkout__held-icon', 'aria-hidden': 'true' }, '✓'),
-          h('p', {},
-            h('strong', {}, t('checkout.held', { slot: slotText(booking) })), ' ',
-            booking.express
-              ? t('checkout.heldExpress', { minutes: cfg.express.minutes })
-              : heldUntilText())),
+        booking && (isExpired
+          ? h('div', { class: 'checkout__held checkout__held--expired', role: 'status' },
+              h('span', { class: 'checkout__held-icon checkout__held-icon--expired', 'aria-hidden': 'true' }, '⚠'),
+              h('p', {},
+                h('strong', {}, 'Richiesta scaduta: '),
+                'la prenotazione di questa fascia oraria è scaduta. Scegline un\'altra per procedere.'))
+          : h('div', { class: 'checkout__held', role: 'status' },
+              h('span', { class: 'checkout__held-icon', 'aria-hidden': 'true' }, '✓'),
+              h('p', {},
+                h('strong', {}, t('checkout.held', { slot: slotText(booking) })), ' ',
+                booking.express
+                  ? t('checkout.heldExpress', { minutes: cfg.express.minutes })
+                  : [heldUntilText(), ' · Tempo rimasto: ', h('strong', { id: 'checkout-timer-held' }, formatMMSS(remainingSec))]))),
 
         h('div', { class: 'checkout__cta' },
           h('button', {
-            class: 'btn btn--primary', type: 'button', id: 'to-payment', disabled: !booking,
-            'aria-describedby': booking ? null : 'to-payment-reason',
+            class: 'btn btn--primary', type: 'button', id: 'to-payment', disabled: !booking || isExpired,
+            'aria-describedby': (!booking || isExpired) ? 'to-payment-reason' : null,
             onclick: () => {
+              if (isExpired) return;
               resetPayment();
               location.hash = '#/cassa?passo=pagamento';
             },
           }, t('checkout.continue')),
-          !booking && h('p', { class: 'card__reason', id: 'to-payment-reason' }, t('checkout.continueDisabled'))),
+          (!booking || isExpired) && h('p', { class: 'card__reason', id: 'to-payment-reason' },
+            isExpired ? 'Richiesta scaduta: seleziona una fascia oraria per continuare.' : t('checkout.continueDisabled'))),
       ];
     }
 
     // ---------- step 2: payment ----------
     renderPayment(lines) {
+      this.ensureSessionTimer();
+      const remainingSec = getRemainingSeconds();
+      const isExpired = remainingSec <= 0 || state.bookingExpired;
+
       const total = money(cartTotal(lines) + state.booking.fee);
       const payLabel = () => {
         if (busy) return t('checkout.processing');
@@ -217,18 +337,38 @@
 
       return [
         h('h1', { id: 'screen-title', tabindex: '-1' }, t('checkout.paymentTitle')),
+
+        isExpired && h('div', { class: 'checkout__expired-banner', role: 'alert' },
+          h('span', { class: 'checkout__expired-tag' }, 'Richiesta scaduta'),
+          h('span', {}, 'Il tempo a disposizione per completare l\'ordine è terminato. ',
+            h('a', { href: '#/cassa', style: 'color: inherit; text-decoration: underline; font-weight: 700;' }, 'Scegli nuovamente una fascia oraria.')
+          )
+        ),
+
         h('p', { class: 'checkout__address' },
           icon(uiIcon('calendario')), ' ',
-          `${t('checkout.deliveryRecap')}: `, h('strong', {}, slotText(state.booking)), ' · ',
+          `${t('checkout.deliveryRecap')}: `, h('strong', {}, slotText(state.booking)),
+          !isExpired && [' · Tempo rimasto: ', h('strong', { id: 'checkout-timer-pay' }, formatMMSS(remainingSec))],
+          ' · ',
           h('a', { href: '#/cassa', id: 'change-slot' }, t('checkout.change'))),
+
+        // Test button: simulate timer expiry (temporary, to be removed before final push)
+        h('div', { class: 'checkout__simulate-wrapper' },
+          h('button', {
+            type: 'button',
+            class: `checkout__simulate-btn${isExpired ? ' checkout__simulate-btn--reset' : ''}`,
+            id: 'simulate-timer-btn-pay',
+            onclick: () => this.toggleExpireSimulation(),
+          }, isExpired ? '⏱️ Ripristina timer (20 min)' : '⏱️ Simula timer scaduto')
+        ),
 
         h('form', { class: 'checkout__form', novalidate: true, onsubmit: (e) => this.submitPayment(e), 'aria-busy': busy ? 'true' : null },
           this.renderMethods(),
           method === 'card' && this.renderCardFields(),
-          notice && h('p', { class: 'notice notice--warning', id: 'pay-notice', tabindex: '-1', role: 'alert' },
-            icon('⚠ '), t(`checkout.errors.${notice}`),
-            notice === 'expired' && [' ', h('a', { href: '#/cassa' }, t('checkout.change'))]),
-          h('button', { class: 'btn btn--primary checkout__pay', type: 'submit', id: 'pay', disabled: busy }, payLabel())),
+          (notice || isExpired) && h('p', { class: 'notice notice--warning', id: 'pay-notice', tabindex: '-1', role: 'alert' },
+            icon('⚠ '), isExpired ? 'Richiesta scaduta: la fascia oraria non è più riservata.' : t(`checkout.errors.${notice}`),
+            (isExpired || notice === 'expired') && [' ', h('a', { href: '#/cassa' }, t('checkout.change'))]),
+          h('button', { class: 'btn btn--primary checkout__pay', type: 'submit', id: 'pay', disabled: busy || isExpired }, payLabel())),
       ];
     }
 
@@ -288,7 +428,9 @@
       e.preventDefault();
       const cfg = state.data.delivery;
       notice = null;
-      if (!state.booking.express && Date.now() > state.booking.heldUntil) {
+      const isExpired = state.bookingExpired || (!state.booking.express && Date.now() > (state.booking.heldUntil || 0));
+      if (isExpired) {
+        state.bookingExpired = true;
         notice = 'expired';
         this.updateAndFocus('pay-notice');
         return;
@@ -314,6 +456,8 @@
     finish(payment) {
       resetPayment();
       dayOffset = null;
+      state.bookingExpired = false;
+      state.checkoutHeldUntil = null;
       placeOrder(payment); // empties the cart
       location.hash = '#/riepilogo';
     }

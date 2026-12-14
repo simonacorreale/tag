@@ -177,6 +177,12 @@
       <label class="opt"><input type="checkbox" id="o-styles" checked><span>Stili di testo ed effetti<small>Livelli tipografici del §2.4 e l'ombra <code>--shadow</code></small></span></label>
       <label class="opt"><input type="checkbox" id="o-found" checked><span>Pagina "Design system"<small>Fondamenta: colori, tipografia, spaziature e raggi documentati con i token.</small></span></label>
       <label class="opt"><input type="checkbox" id="o-comps"><span>Ricostruisci tutti i componenti<small>Rifà ogni sezione della pagina "Components". Per uno solo usa la scheda Components.</small></span></label>
+      <div style="margin: 10px 0 8px; padding: 10px 12px; background: var(--bg2); border-radius: 6px; border: 1px solid var(--line);">
+        <span style="font-weight: 600; font-size: 11px; display: block; margin-bottom: 6px;">Target varianti per i componenti</span>
+        <label class="opt inline" style="margin-right: 12px;"><input type="radio" name="gen-device" value="both" checked> <span>Desktop + Mobile</span></label>
+        <label class="opt inline" style="margin-right: 12px;"><input type="radio" name="gen-device" value="desktop"> <span>Solo Desktop</span></label>
+        <label class="opt inline"><input type="radio" name="gen-device" value="mobile"> <span>Solo Mobile</span></label>
+      </div>
       <button class="btn" id="go">Genera / aggiorna</button>
       <div class="log" id="log" aria-live="polite"></div>
     </div>
@@ -254,7 +260,9 @@ const go = document.getElementById('go');
 go.addEventListener('click', () => {
   genLog.textContent = '';
   activeLog = genLog;
-  const options = { colors: o('colors'), dims: o('dims'), styles: o('styles'), foundations: o('found'), components: o('comps') };
+  const devRadio = document.querySelector('input[name="gen-device"]:checked');
+  const device = devRadio ? devRadio.value : 'both';
+  const options = { colors: o('colors'), dims: o('dims'), styles: o('styles'), foundations: o('found'), components: o('comps'), device };
   send({ type: 'generate', options });
 });
 function o(id) { return document.getElementById('o-' + id).checked; }
@@ -269,7 +277,11 @@ function renderComps() {
     <li class="comp${i.id === SELECTED ? ' selected' : ''}" data-id="${i.id}">
       <button class="name" data-act="show" title="Mostra in Figma">${i.title}</button>
       <span><span class="state ${i.state}">${STATE_LABEL[i.state]}</span>${i.state === 'ok' || i.state === 'changed' ? `<button class="linkbtn" data-act="update">${i.state === 'changed' ? 'Aggiorna' : 'Rigenera'}</button>` : ''}</span>
-      <div class="sub">${i.file ? `<code>${i.file}</code>` : ''}${i.js ? ` · <code>${i.js}</code>` : ''}${i.state !== 'orphan' ? ` · ${i.kind === 'asset' ? 'asset' : i.recipe ? 'ricetta curata' : 'bozza dal CSS'}` : ' · la sezione resta in Figma finché non la elimini'}${i.components.length ? `<br>Figma: <b>${i.components.join('</b>, <b>')}</b>` : ''}</div>
+      <div class="sub">
+        <span class="pill" style="font-size: 10px; padding: 1px 5px; background: #e8f5e9; color: #1b5e20; font-weight: 500;">Desktop</span>
+        <span class="pill" style="font-size: 10px; padding: 1px 5px; background: #e3f2fd; color: #0d47a1; font-weight: 500;">Mobile</span>
+        ${i.file ? ` · <code>${i.file}</code>` : ''}${i.js ? ` · <code>${i.js}</code>` : ''}${i.state !== 'orphan' ? ` · ${i.kind === 'asset' ? 'asset' : i.recipe ? 'ricetta curata' : 'bozza dal CSS'}` : ' · la sezione resta in Figma finché non la elimini'}${i.components.length ? `<br>Figma: <b>${i.components.join('</b>, <b>')}</b>` : ''}
+      </div>
     </li>`).join('');
   const missing = ITEMS.filter((i) => i.state === 'missing').length;
   const changed = ITEMS.filter((i) => i.state === 'changed').length;

@@ -35,7 +35,7 @@
   z-index: 10;
 }
 
-@media (max-width: 63.99rem) {
+@media (max-width: 48rem) {
   .catalog-sidebar {
     display: none !important;
   }
@@ -185,7 +185,7 @@
   display: none;
 }
 
-@media (max-width: 63.99rem) {
+@media (max-width: 48rem) {
   .catalog-fab {
     display: inline-flex !important;
     align-items: center;
