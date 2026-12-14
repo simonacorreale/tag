@@ -1,74 +1,110 @@
-# Guida ai test del prototipo "Spesa a casa" (Azzicco)
+# Testbook di Usabilità — Piattaforma Desktop "Spesa a casa" (Azzicco)
 
-Guida pratica su **quali test condurre con gli utenti**, quali compiti assegnare, cosa osservare e come verificare ciascun flusso e componente dell'interfaccia.
+Protocollo e scheda di conduzione dei **test di usabilità dedicati esclusivamente all'esperienza Desktop** (risoluzioni consigliate: monitor 1280×800, 1440×900 o 1920×1080 con mouse e tastiera).
 
 ---
 
-## 1. Prima di iniziare
+## 1. Guida per il Moderatore (Desktop Setup)
 
-Apri il prototipo nel browser:
-- Se usi il server locale: **`http://localhost:8080/prototype/index.html`**
-- Oppure fai doppio clic su **`prototype/index.html`**
+### Configurazione della postazione
+1. Avvia il server locale del prototipo:
+   ```bash
+   python3 -m http.server 8080
+   ```
+2. Apri Google Chrome o Safari su desktop a schermo intero all'indirizzo:  
+   **`http://localhost:8080/prototype/index.html`**
+3. Assicurati che la finestra sia a grandezza desktop (larghezza > 1024px, ideale 1280px–1440px).
+4. Tra una sessione e l'altra **ricarica la pagina con hard reload** (`Cmd + Shift + R` su Mac o `Ctrl + Shift + R` su Windows) per azzerare lo stato di carrello, storico e ordini.
 
-> **Importante:** Tra una sessione di test e l'altra **ricarica la pagina con un hard refresh** (`Cmd + Shift + R` su Mac o `Ctrl + Shift + R` su Windows): si azzerano carrello, sessione utente, indirizzi e fasce prenotate.
+### Dati da consegnare al partecipante su scheda cartacea
 
-### Dati pronti da fornire al partecipante (su un foglietto)
+> **Regola per il partecipante:** "Non userai dati personali o carte reali: il sistema è un prototipo interattivo e non effettua alcun addebito reale."
 
-Nessun suggerimento compare a schermo: fornisci questi dati pronti per non far usare dati personali.
-
-| Cosa | Dato da fornire |
+| Campo | Valore di test pronto |
 |---|---|
-| **Account di prova** | `giulia.rossi@esempio.it` · password: `spesa2026` |
-| **Lista della spesa a mano libera** | `latte`, `pane`, `pasta`, `mele`, `limoni` |
+| **Account già configurato** | `giulia.rossi@esempio.it` · password: `spesa2026` |
+| **Lista della spesa a mano libera** | `pane`, `pasta`, `latte`, `formaggio` |
 | **Carta di credito valida** | `4242 4242 4242 4242` · scadenza futura (es. `12/28`) · CVC: `123` · Intestatario: `Giulia Rossi` |
-| **Carta rifiutata (per test errore)** | `4000 0000 0000 0002` (stessi altri dati) |
+| **Carta di prova rifiutata (test errore)** | `4000 0000 0000 0002` (stessi altri campi) |
 
 ---
 
-## 2. Panoramica dei Test eseguibili sull'UI
+## 2. Indice dei Testbook Desktop
 
-| # | Test UI | Cosa verifica sull'interfaccia | Durata | Dispositivo |
-|---|---|---|---|---|
-| **A** | **Soglia Minimo d'ordine (15,00 €)** | Comprensione dell'avviso di spesa minima, blocco e sblocco del checkout | 10 min | Desktop / Mobile |
-| **B** | **Lista della spesa & CTA "Aggiungi al carrello"** | Scrittura libera, matching automatico, risoluzione alternative e aggiunta al carrello | 15 min | Desktop / Mobile |
-| **C** | **Scelta fascia fino a 7 giorni & Timer 20 min** | Scelta dei giorni a 1 settimana, countdown in tempo reale e gestione della scadenza | 15 min | Desktop / Mobile |
-| **D** | **Modale prodotti esauriti & Sostituzioni** | Dialogo esauriti (bottom sheet mobile), esclusione dal totale e scelta del sostituto | 15 min | Mobile / Desktop |
-| **E** | **Esperienza Mobile & Header interattivo** | Ricerca a scomparsa, carrello floating, scroll header e adattamento tile catalogo | 15 min | Mobile |
-| **F** | **Percorso Completo End-to-End** | Dal primo accesso alla conferma dell'ordine con pagamento | 30 min | Desktop / Mobile |
-| **G** | **Accessibilità da tastiera e Screen Reader** | Focus management, annunci live regions (aria-live) e contrasti | 20 min | Desktop (Tab/VoiceOver) |
-
----
-
-## 3. Schede di dettaglio dei Test
+| ID | Modulo Desktop | Flusso & Componenti Desktop verificati | Durata |
+|---|---|---|---|
+| **TB-01** | **Catalogo & Sidecart Desktop** | Griglia prodotti a 3 colonne, Sidecart sticky a destra, stepper e avviso soglia minima | 10 min |
+| **TB-02** | **Soglia Minimo d'ordine (15,00 €)** | Visualizzazione errore rosso sopra al totale, blocco/sblocco del pulsante cassa | 10 min |
+| **TB-03** | **Lista a mano libera & CTA Aggiungi al carrello** | Form a 2 colonne, matching automatico, picker sostituti e tasto "Aggiungi al carrello" | 15 min |
+| **TB-04** | **Checkout: Fasce a 7 giorni & Timer 20 min** | Schede giorno a 1 settimana, fasce ecologiche verdi, countdown sincronizzato (header + aside) | 15 min |
+| **TB-05** | **Gestione Esauriti & Modale Desktop** | Modale centrata prodotti esauriti, esclusione dal totale, opzioni "Continua" vs "Torna al carrello" | 10 min |
+| **TB-06** | **Pagamento con Carta & Recupero errori** | Validazione campi carta desktop, rilevamento circuito Visa/Mastercard, gestione rifiuto banca | 15 min |
+| **TB-07** | **Test End-to-End Desktop Completo** | Percorso continuativo: Home → Catalogo → Lista → Checkout → Conferma ordine | 30 min |
 
 ---
 
-### Test A — Soglia Minimo d'ordine (15,00 €)
-
-**Obiettivo:** Verificare se l'utente comprende perché il pulsante *Prenota la consegna* è disabilitato e come raggiungere la soglia minima senza frustrazione.
-
-#### Scenario & Compiti per l'utente:
-1. Accedi al catalogo e aggiungi un solo prodotto economico (es. *Pane casereccio* da 1,90 €).
-2. Apri il carrello (cassetto laterale o carrello fisso a destra nel catalogo).
-3. Prova a procedere con l'ordine.
-4. Completa la spesa per raggiungere o superare i 15,00 € (es. aggiungendo altri prodotti) e controlla di nuovo il carrello.
-
-#### Cosa osservare:
-- **Chiarezza dell'errore:** L'utente nota subito il banner rosso/avviso posizionato sopra al Totale:  
-  *«Serve una spesa di almeno 15,00 € per procedere con l'ordine (mancano X,XX €)»*?
-- **Stato del pulsante:** Nota che *Prenota la consegna* ha uno stile disabilitato prima di raggiungere la soglia?
-- **Reazione:** Cerca spontaneamente altri prodotti dal catalogo o clicca su *"Crea la tua lista"* per raggiungere la cifra?
-- **Sblocco immediato:** Appena il totale supera i 15,00 €, il messaggio di errore scompare e il pulsante diventa verde e cliccabile?
+## 3. Schede operative del Testbook
 
 ---
 
-### Test B — Lista della spesa a mano libera & Tasto "Aggiungi al carrello"
+### TB-01: Catalogo & Sidecart Desktop
 
-**Obiettivo:** Testare l'efficacia della lista a testo libero, il riconoscimento automatico dei prodotti dallo storico e l'azione finale di aggiunta al carrello.
+* **Obiettivo:** Verificare l'usabilità del layout a due colonne (griglia prodotti a sinistra + carrello laterale fisso a destra), l'interazione con gli stepper di quantità e la visibilità del subtotale.
+* **Precondizioni:** Utente sulla home page o catalogo, carrello inizialmente vuoto.
 
-#### Scenario & Compiti per l'utente:
-1. Clicca su **"Crea la tua lista"** nella barra di navigazione.
-2. Incolla o digita 3-4 prodotti, uno per riga:
+#### Script per il moderatore:
+> *"Sei nella schermata del catalogo. Vorresti fare la spesa cercando un paio di prodotti per la cena: trova del pane casereccio e aggiungi 2 confezioni al carrello, poi cerca una confezione di spaghetti."*
+
+#### Task dell'utente:
+1. Usa la barra di ricerca desktop in alto per cercare *"pane"*.
+2. Individua la scheda di *"Pane casereccio"* e clicca sul pulsante *"Aggiungi"*.
+3. Usa lo stepper `+` per portare la quantità a 2.
+4. Osserva la colonna di destra (**Sidecart**).
+5. Aggiungi anche *"Spaghetti"* direttamente dai risultati o dal reparto Pasta.
+
+#### Cosa verificare sull'interfaccia Desktop:
+- [ ] La barra di ricerca desktop è immediatamente individuabile senza dover aprire menu.
+- [ ] Al primo click su *"Aggiungi"*, la card si aggiorna mostrando lo stepper (`- 1 +`) e l'etichetta *"Nel carrello: 1"*.
+- [ ] La colonna destra del carrello (*Sidecart*) si aggiorna istantaneamente mostrando le righe con immagine, nome, prezzo e subtotale complessivo senza ricaricare la pagina.
+- [ ] Il carrello laterale rimane ancorato a destra (sticky) durante lo scroll della pagina dei prodotti.
+
+---
+
+### TB-02: Gestione Soglia Minimo d'ordine (15,00 €)
+
+* **Obiettivo:** Verificare che l'utente comprenda chiaramente la presenza del limite di spesa minima per la consegna (15,00 €), il motivo del blocco del pulsante e la trasparenza delle cifre mancanti.
+* **Precondizioni:** Carrello con importo inferiore a 15,00 € (es. 3,80 €).
+
+#### Script per il moderatore:
+> *"Hai inserito solo pane e pasta nel carrello per un totale di circa 4 €. Prova ora a procedere per farti consegnare la spesa a casa."*
+
+#### Task dell'utente:
+1. Guarda la colonna del carrello a destra.
+2. Prova a cliccare su *"Prenota la consegna"*.
+3. Leggi il messaggio visualizzato a schermo.
+4. Aggiungi prodotti dal catalogo fino a raggiungere o superare i 15,00 €.
+5. Verifica nuovamente lo stato del carrello.
+
+#### Cosa verificare sull'interfaccia Desktop:
+- [ ] Il pulsante *"Prenota la consegna"* risulta disabilitato (`disabled`, non cliccabile).
+- [ ] Sopra alla riga del *Totale* compare in modo chiaro l'avviso rosso di warning:  
+  **`⚠ Serve una spesa di almeno 15,00 € per procedere con l'ordine (mancano X,XX €).`**
+- [ ] **Nessun elemento duplicato:** non è presente alcuna progress bar gialla né messaggi ridondanti sotto al pulsante.
+- [ ] Non appena il subtotale supera i 15,00 €, il messaggio di errore scompare immediatamente e il pulsante *"Prenota la consegna"* diventa verde scuro attivo.
+
+---
+
+### TB-03: Lista della spesa a mano libera & Tasto "Aggiungi al carrello"
+
+* **Obiettivo:** Testare l'efficacia del layout a due colonne della schermata Lista (`#/lista`), il riconoscimento automatico dei prodotti dallo storico e l'azione di caricamento nel carrello.
+* **Precondizioni:** Utente autenticato come Giulia Rossi (`giulia.rossi@esempio.it`).
+
+#### Script per il moderatore:
+> *"Hai una lista della spesa scritta su un foglio: pane, pasta, latte e formaggio. Invece di cercare i prodotti uno alla volta nel catalogo, usa la funzione 'Crea la tua lista' per generare la spesa."*
+
+#### Task dell'utente:
+1. Clicca su **"Crea la tua lista"** nella barra di navigazione desktop.
+2. Nel box di testo a destra incolla o digita una voce per riga:
    ```text
    pane
    pasta
@@ -76,115 +112,119 @@ Nessun suggerimento compare a schermo: fornisci questi dati pronti per non far u
    formaggio
    ```
 3. Clicca su **"Genera lista"**.
-4. Esamina la sezione **Esito** con l'elenco dei prodotti riconosciuti.
-5. Se c'è un prodotto non presente nello storico (es. *formaggio*), clicca su **"Cerca alternativa"** o **"Procedi con la rimozione"**.
-6. Clicca sul nuovo pulsante verde **"Aggiungi al carrello"** posto subito sotto la lista.
+4. Esamina a sinistra la colonna **Esito**.
+5. Per la voce *"formaggio"* (non presente nello storico), clicca su *"Cerca alternativa «formaggio»"* e seleziona una delle opzioni disponibili nella modale.
+6. Clicca sul pulsante verde **"Aggiungi al carrello"** posizionato sotto la lista degli esiti.
 
-#### Cosa osservare:
-- L'utente capisce al primo sguardo la distinzione tra i prodotti già associati (*✓ aggiunto: Pane casereccio*) e quelli da scegliere?
-- Il tasto **"Aggiungi al carrello"** sotto la lista è immediatamente visibile e invitante?
-- Al clic su *Aggiungi al carrello*, il carrello si apre confermando visivamente l'inserimento di tutti i prodotti della lista?
-
----
-
-### Test C — Prenotazione della fascia (7 giorni) & Countdown Timer (20 min)
-
-**Obiettivo:** Verificare l'usabilità della scelta data/ora su una settimana completa e la comprensione del tempo di blocco della fascia oraria.
-
-#### Scenario & Compiti per l'utente:
-1. Con un carrello di almeno 15,00 €, clicca su **"Prenota la consegna"** ed entra nel Checkout.
-2. Esamina i giorni disponibili per la consegna: scorri la riga orizzontale dei giorni da **Oggi** fino a **7 giorni avanti** (ad es. da Lunedì a Lunedì successivo).
-3. Seleziona un giorno futuro (es. tra 3 o 4 giorni) e scegli una fascia oraria ecologica (*Consegna Verde 🍃* a 1,90 €).
-4. Guarda in alto: nota il badge con il **timer in tempo reale** (`19:58`, `19:57`...)?
-5. Guarda la card a destra *"Il tuo ordine"*: nota lo stesso timer sincronizzato vicino al riepilogo?
-
-#### Cosa osservare:
-- **Scorrimento giorni:** L'utente scorre agevolmente tra i 7 giorni disponibili? Su mobile lo swipe orizzontale dei giorni è naturale?
-- **Fasce piene o quasi esaurite:** Riconosce i giorni o le fasce con *"Completo"* o con l'icona della clessidra (*"Ultimi posti"* vs *"Fascia Verde"* con sconto)?
-- **Comprensione del timer:** Capisce che la fascia selezionata gli viene riservata per 20 minuti mentre inserisce il pagamento?
+#### Cosa verificare sull'interfaccia Desktop:
+- [ ] Il layout a 2 colonne desktop è chiaro: campo di inserimento sticky a destra, esiti a sinistra.
+- [ ] Le righe riconosciute dallo storico riportano il tag verde chiaro *«✓ aggiunto: [Nome]»*.
+- [ ] La voce senza corrispondenza riporta *«? da scegliere»* con i pulsanti per cercare alternative o rimuovere la voce.
+- [ ] Il pulsante **"Aggiungi al carrello"** sotto la lista è ben visibile, proporzionato e con stile primario.
+- [ ] Al click su *"Aggiungi al carrello"*, si apre il cassetto laterale del carrello confermando tutti i prodotti aggiunti.
 
 ---
 
-### Test D — Modale Prodotti Esauriti & Bottom-Sheet Mobile
+### TB-04: Checkout Desktop: Scelta Fascia a 7 giorni & Timer Countdown
 
-**Obiettivo:** Verificare come l'utente gestisce un prodotto esaurito durante il checkout (scenario simulato dopo 3 azioni col carrello).
+* **Obiettivo:** Valutare la prenotazione della consegna su desktop, la navigazione tra le date (fino a 7 giorni successivi) e la percezione del timer di prenotazione della fascia oraria.
+* **Precondizioni:** Carrello con spesa >= 15,00 €, utente nella schermata Checkout (`#/cassa`).
 
-#### Scenario & Compiti per l'utente:
-1. Aggiungi due prodotti dal catalogo (es. *Latte intero* e *Uova fresche*).
-2. Effettua 3 modifiche nel carrello per far scattare lo scenario di esaurimento (il latte risulterà esaurito).
-3. Clicca su **"Prenota la consegna"**.
-4. Si aprirà la modale **"Prodotti esauriti nel carrello"**.
-5. Leggi l'avviso e prova le due opzioni:
-   - Prima prova: clicca su **"Torna al carrello"** per visualizzare e cercare un sostituto disponibile.
-   - Seconda prova: clicca su **"Continua comunque"** per escludere il prodotto e andare al pagamento.
+#### Script per il moderatore:
+> *"Sei nella schermata di prenotazione della consegna. Desideri ricevere la spesa a casa tra 4 giorni, scegliendo la fascia oraria più economica o sostenibile. Completa la scelta della fascia."*
 
-#### Cosa osservare:
-- **Mobile vs Desktop:** Su schermo stretto/smartphone, la modale compare come un native **bottom sheet** ancorato al fondo con bordi arrotondati, comodo da usare con il pollice?
-- **Chiarezza dei testi:** È chiaro che il prodotto esaurito non verrà consegnato ed è già stato sottratto dal totale?
-- **Formattazione etichette:** Il nome del prodotto esaurito e la sua quantità/formato (es. `(1 l)`) sono disposti in modo pulito senza stringhe spezzate o sovrapposizioni?
+#### Task dell'utente:
+1. Esamina le schede dei giorni disponibili (disposte in riga orizzontale da **Oggi** fino a **7 giorni successivi**, es. da Lunedì 14 a Lunedì 21).
+2. Seleziona il quarto o quinto giorno futuro.
+3. Individua tra le fasce orarie quella contrassegnata come **Consegna Verde 🍃** (tariffa scontata a 1,90 €).
+4. Clicca sulla fascia per bloccarla.
+5. Osserva i due indicatori del timer a schermo:
+   - Nel paragrafo introduttivo in alto (`19:59`, `19:58`...)
+   - Nella card laterale destra *"Il tuo ordine"* accanto al riepilogo della consegna.
 
----
-
-### Test E — Esperienza Mobile & Header Interattivo
-
-**Obiettivo:** Testare l'ergonomia mobile, l'interazione con la barra di ricerca, il carrello flottante e la responsività delle card prodotto.
-
-#### Come impostare il test:
-- Apri i Developer Tools del browser (`F12` o `Cmd + Option + I`), attiva la modalità dispositivo mobile (es. iPhone 14 o Pixel 7 con larghezza 390px).
-
-#### Scenario & Compiti per l'utente:
-1. **Navigazione & Header:**
-   - Guarda l'header in alto su mobile: nota l'icona della lente di ingrandimento vicino all'indirizzo.
-   - Tocca la lente: compare il campo di ricerca espanso con autofocus e tasto "Indietro" per richiuderlo.
-   - Scorri verso il basso nel catalogo: i pulsanti *"Crea la tua lista"* e *"Catalogo"* si nascondono per dare spazio ai prodotti; riscorri verso l'alto o fermati e ricompaiono.
-2. **Carrello Mobile Floating:**
-   - Nota il pulsante flottante circolare del carrello in basso a destra con il badge del conteggio articoli.
-   - Aprilo con un tap con il pollice: il cassetto si apre fluidamente a tutta altezza.
-3. **Card Prodotto (Tile):**
-   - Osserva le tessere dei prodotti affiancate a due colonne: i testi (marca, prezzo, formato, disponibilità e pulsante *Aggiungi*) sono proporzionati e non collassano né si tagliano?
+#### Cosa verificare sull'interfaccia Desktop:
+- [ ] Tutti i 7 giorni successivi a oggi sono visibili e selezionabili con chiarezza visiva.
+- [ ] I giorni o le fasce esaurite riportano la dicitura barrata *"Completo"* e risultano disabilitate.
+- [ ] La fascia oraria selezionata assume il bordo verde scuro con segno di spunta `✓`.
+- [ ] I due countdown (in alto e nella card destra) scorrono i secondi all'unisono in tempo reale.
+- [ ] L'utente comprende che la fascia gli viene tenuta da parte per 20 minuti per consentirgli di completare il pagamento.
 
 ---
 
-### Test F — Percorso Completo End-to-End (Acquisto reale)
+### TB-05: Gestione Prodotti Esauriti & Modale Desktop
 
-**Obiettivo:** Verificare l'intero funnel di acquisto senza intoppi né disorientamento.
+* **Obiettivo:** Verificare come l'utente reagisce alla notifica di esaurimento scorte e alla modale di conferma prima del pagamento.
+* **Precondizioni:** Nel carrello sono presenti almeno 2 prodotti; l'evento di esaurimento automatico scatta dopo 3 azioni nel carrello.
 
-#### Percorso suggerito:
-1. **Home:** L'utente esplora le categorie o usa la ricerca.
-2. **Catalogo:** Aggiunge almeno 3-4 prodotti assortiti (incluso un prodotto sfuso a peso stimato come le *Mele Golden*).
-3. **Carrello:** Verifica il superamento del minimo d'ordine di 15,00 €.
-4. **Login / Checkout:**
-   - Se non autenticato, inserisce le credenziali `giulia.rossi@esempio.it` / `spesa2026`.
-   - Sceglie l'indirizzo di consegna.
-   - Sceglie la data (tra i 7 giorni) e la fascia oraria preferita.
-5. **Pagamento:**
-   - Prima prova: inserisce la carta rifiutata (`4000 0000 0000 0002`) e verifica la reazione dell'UI (messaggio chiaro della banca, possibilità di reinserire).
-   - Seconda prova: inserisce la carta corretta (`4242 4242 4242 4242`) e completa l'ordine.
-6. **Riepilogo:** Raggiunge la pagina finale `#/riepilogo` con riepilogo orario, mappa/indirizzo, totale e pulsante per iniziare una nuova spesa.
+#### Script per il moderatore:
+> *"Mentre stavi controllando il carrello, uno dei prodotti scelti è terminato. Clicca su 'Prenota la consegna' per procedere e decidi come gestire la situazione."*
 
----
+#### Task dell'utente:
+1. Clicca su *"Prenota la consegna"*.
+2. All'apertura della modale centrata **"Prodotti esauriti nel carrello"**, leggi l'avviso.
+3. Verifica quale prodotto è esaurito e la nota informativa (*"I prodotti esauriti non saranno consegnati e sono già stati esclusi dal totale"*).
+4. Prova il pulsante **"Torna al carrello"** per visualizzare il prodotto esaurito con l'opzione *"Vedi alternative"*.
+5. Riapri la modale e clicca su **"Continua comunque"** per procedere direttamente alla cassa.
 
-## 4. Questionario SUS post-test (System Usability Scale)
-
-Al termine di una sessione di test, chiedi all'utente di esprimere un voto da 1 (*Fortemente in disaccordo*) a 5 (*Fortemente d'accordo*) su queste 10 affermazioni:
-
-1. Penso che mi piacerebbe usare questo servizio regolarmente.
-2. Ho trovato il prototipo inutilmente complesso.
-3. Ho trovato il prototipo facile da usare.
-4. Penso che avrei bisogno dell'aiuto di un tecnico per poter usare questo servizio.
-5. Ho trovato le varie funzionalità ben integrate tra loro.
-6. Ho trovato che ci fosse troppa incoerenza in questo prototipo.
-7. Immagino che la maggior parte delle persone imparerebbe a usare questo servizio molto rapidamente.
-8. Ho trovato il prototipo molto farraginoso / difficile da usare.
-9. Mi sono sentito molto sicuro nell'usare il prototipo.
-10. Ho dovuto imparare molte cose prima di poter utilizzare questo prototipo.
+#### Cosa verificare sull'interfaccia Desktop:
+- [ ] Su desktop la modale si apre centrata a schermo, con overlay oscurato (`backdrop`) e focus immediato sul pulsante di chiusura o azione.
+- [ ] Il testo del prodotto esaurito è impaginato correttamente: il nome, la marca e il formato (es. `(1 l)`) non presentano troncature o caratteri a capo errati.
+- [ ] La scelta tra i due pulsanti (*Continua comunque* vs *Torna al carrello*) è intuitiva e non induce all'abbandono del carrello.
 
 ---
 
-## 5. Checklist rapida di collaudo tecnico (Prima del test)
+### TB-06: Pagamento con Carta Desktop & Gestione Errori
 
-- [ ] Apri [tests/index.html](file:///Users/SIMONA.CORREALE/Desktop/video%20di%20natale/tag%20final%20project/tag/prototype/tests/index.html) nel browser per confermare che tutti gli unit test automatici siano verdi (`✓`).
-- [ ] Ricarica la home con `Cmd + Shift + R`.
-- [ ] Verifica che su schermo piccolo (mobile 375px) la vista sia nitida e senza scroll orizzontale anomalo.
-- [ ] Controlla che il timer della fascia oraria scali i secondi in modo fluido.
-- [ ] Verifica che il tasto "Aggiungi al carrello" nella schermata lista inserisca correttamente i prodotti selezionati.
+* **Obiettivo:** Verificare la compilazione dei campi carta, il feedback visivo sul circuito della carta e la gestione del recupero da rifiuto della transazione.
+* **Precondizioni:** Utente allo Step 2 del Checkout (*Come vuoi pagare?*).
+
+#### Script per il moderatore:
+> *"Seleziona 'Carta di credito' e inserisci i dati della prima carta di prova presente sul foglietto per procedere con il pagamento."*
+
+#### Task dell'utente:
+1. Seleziona l'opzione radio *"Carta di credito o debito"*.
+2. Inserisci il numero di carta di test rifiutata: `4000 0000 0000 0002`.
+3. Inserisci scadenza (`12/28`), CVC (`123`) e nome (`Giulia Rossi`).
+4. Clicca su **"Conferma e paga"**.
+5. All'esito di errore, leggi la notifica di rifiuto della banca.
+6. Sostituisci il numero con la carta valida: `4242 4242 4242 4242`.
+7. Clicca nuovamente su **"Conferma e paga"**.
+
+#### Cosa verificare sull'interfaccia Desktop:
+- [ ] Durante la digitazione delle 16 cifre, gli spazi ogni 4 numeri vengono formattati automaticamente.
+- [ ] Il circuito (Visa) viene riconosciuto in automatico a partire dalle prime cifre.
+- [ ] In caso di rifiuto della banca, compare un avviso di errore chiaro e il campo numero rimane modificabile senza perdere gli altri dati.
+- [ ] Al secondo invio con carta valida, l'ordine va a buon fine e reindirizza alla schermata `#/riepilogo`.
+
+---
+
+### TB-07: Flusso Desktop End-to-End Completo
+
+* **Obiettivo:** Valutare fluidità, tempo di completamento e carico cognitivo dell'intero processo d'acquisto desktop.
+* **Scenario completo:**
+  1. Login iniziale con account Giulia Rossi.
+  2. Aggiunta rapida di 4 prodotti (da Catalogo o da Lista).
+  3. Verifica del superamento della soglia minima di 15,00 €.
+  4. Selezione di una fascia oraria a 3 giorni con tariffa verde scontata.
+  5. Pagamento con carta e atterraggio sulla ricevuta finale dell'ordine.
+
+---
+
+## 4. Griglia di Valutazione e Metriche per Sessione
+
+Compila questa scheda per ogni partecipante desktop:
+
+| Parametro misurato | Metodo di rilevazione | Valore registrato |
+|---|---|---|
+| **Completamento Task** | 1 = Autonomo · 0.5 = Con piccolo aiuto · 0 = Fallito | _____ / 7 |
+| **Tempo sul compito TB-01 (Catalogo)** | Cronometro dall'avvio alla visualizzazione nel carrello | _____ min / sec |
+| **Tempo sul compito TB-03 (Lista)** | Cronometro dalla digitazione all'aggiunta al carrello | _____ min / sec |
+| **Comprensione Minimo d'ordine** | Ha capito subito perché il tasto era disabilitato? (Sì/No) | _____ |
+| **Comprensione Timer 20 min** | Ha notato il timer e compreso il suo significato? (Sì/No) | _____ |
+| **Errori / Clic a vuoto** | Numero di clic su elementi non interattivi o esitazioni | _____ |
+| **Punteggio SUS (1–100)** | Calcolato dalle 10 domande standard a fine sessione | _____ / 100 |
+
+### Domande qualitative finali da rivolgere al partecipante:
+1. *"Quale parte dell'esperienza desktop hai trovato più comoda o veloce?"*
+2. *"C'è stato un momento in cui non sapevi cosa fare o ti sei sentito bloccato?"*
+3. *"Cosa ne pensi della combinazione tra lista a mano libera e carrello laterale fisso?"*
