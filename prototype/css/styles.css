@@ -2,16 +2,41 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 /* the top bar is sticky: anchors and focused fields scroll into view below it */
-html { scroll-padding-top: calc(var(--topbar-h, 0px) + var(--space-4)); }
+html {
+  min-height: 100%;
+  background: var(--color-bg);
+  scroll-padding-top: calc(var(--topbar-h, 0px) + var(--space-4));
+}
 
 body {
   margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-body);
   font-size: var(--font-size-md);
   line-height: var(--line-height);
   color: var(--color-text);
   background: var(--color-bg);
   overflow-x: clip; /* full-width bands use 100vw, which includes the scrollbar */
+}
+
+main#view {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+sc-footer {
+  display: block;
+  margin-top: auto;
+  width: 100%;
+}
+
+sc-address-picker,
+sc-cart-drawer,
+sc-toast {
+  display: contents;
 }
 
 h1, h2, h3, p { margin: 0; }

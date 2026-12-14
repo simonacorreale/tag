@@ -43,6 +43,11 @@
     params = {};
 
     render() {
+      if (!state.user) {
+        location.replace('#/accedi?modo=registrazione&next=%23%2Fcassa');
+        return null;
+      }
+
       const lines = cartLines();
       const step = this.params.passo === 'pagamento' && state.booking ? 'payment' : 'delivery';
       this.setRegion('screen checkout');

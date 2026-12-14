@@ -78,11 +78,30 @@
           h('button', {
             class: 'btn btn--link footer__top', type: 'button',
             onclick: () => {
+              const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
               window.scrollTo({
                 top: 0,
-                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+                left: 0,
+                behavior: prefersReduced ? 'auto' : 'smooth',
               });
-              document.getElementById('nav-home')?.focus();
+              const navHome = document.getElementById('nav-home');
+              if (navHome) {
+                if (prefersReduced) {
+                  navHome.focus();
+                } else {
+                  let focused = false;
+                  const setFocus = () => {
+                    if (focused) return;
+                    focused = true;
+                    navHome.focus({ preventScroll: true });
+                    window.removeEventListener('scrollend', setFocus);
+                  };
+                  if ('onscrollend' in window) {
+                    window.addEventListener('scrollend', setFocus, { once: true });
+                  }
+                  setTimeout(setFocus, 600);
+                }
+              }
             },
           }, icon('↑ '), t('footer.backToTop'))),
       ];

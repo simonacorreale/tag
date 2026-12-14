@@ -6,13 +6,10 @@
   align-items: start;
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 75rem) {
   .catalog-layout {
     grid-template-columns: minmax(0, 1fr) 22rem;
   }
-}
-
-@media (min-width: 75rem) {
   .container:has(.catalog-layout) {
     max-width: min(84rem, calc(100% - var(--space-6) * 2));
   }
@@ -30,9 +27,9 @@
   z-index: 10;
 }
 
-@media (max-width: 63.99rem) {
+@media (max-width: 74.99rem) {
   .catalog-sidebar {
-    display: none;
+    display: none !important;
   }
 }
 
@@ -140,27 +137,27 @@
   margin-top: auto;
 }
 
-/* Floating Action Button (FAB) for mobile view */
+/* Floating Action Button (FAB) for mobile & responsive view */
 .catalog-fab {
   display: none;
 }
 
-@media (max-width: 63.99rem) {
+@media (max-width: 74.99rem) {
   .catalog-fab {
-    display: inline-flex;
+    display: inline-flex !important;
     align-items: center;
     gap: var(--space-2);
-    position: fixed;
-    right: max(var(--space-4), env(safe-area-inset-right, 1rem));
-    bottom: max(var(--space-4), env(safe-area-inset-bottom, 1rem));
-    z-index: 80;
-    padding: var(--space-2) var(--space-4);
+    position: fixed !important;
+    right: max(var(--space-4), env(safe-area-inset-right, 1.25rem)) !important;
+    bottom: max(var(--space-4), env(safe-area-inset-bottom, 1.25rem)) !important;
+    z-index: 999 !important;
+    padding: var(--space-3) var(--space-4);
     min-height: 3.25rem;
     background: var(--color-primary);
-    color: var(--color-primary-text);
+    color: #ffffff;
     border: 2px solid #ffffff;
     border-radius: var(--radius-pill);
-    box-shadow: 0 4px 18px rgba(31, 42, 31, 0.35), 0 2px 6px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.15);
     cursor: pointer;
     font: inherit;
     font-weight: 700;
@@ -171,7 +168,8 @@
 
   .catalog-fab:hover {
     background: var(--color-primary-hover);
-    box-shadow: 0 6px 22px rgba(31, 42, 31, 0.45);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+    transform: translateY(-2px);
   }
 
   .catalog-fab:active {
@@ -196,17 +194,18 @@
 
   .catalog-fab__label {
     letter-spacing: -0.01em;
+    color: #ffffff;
   }
 
   .catalog-fab__badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 1.4rem;
-    height: 1.4rem;
-    padding: 0 0.35rem;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 0.4rem;
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1;
     color: var(--color-primary);
     background: #ffffff;

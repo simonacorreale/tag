@@ -42,6 +42,9 @@
     params = {};
 
     render() {
+      if (this.params.next) {
+        returnTo = decodeURIComponent(this.params.next);
+      }
       if (state.user) {
         location.replace(returnTo); // logged in: back to where the customer was
         return null;
@@ -50,7 +53,13 @@
       if (mode !== lastMode) { errors = {}; lastMode = mode; }
       this.setRegion('screen screen--sheet login');
 
+      const fromCheckout = returnTo.includes('cassa') || this.params.next?.includes('cassa');
+
       return [
+        fromCheckout && h('sc-notice', {
+          kind: 'info',
+          text: 'Per prenotare la consegna e confermare la spesa, crea un account o accedi.',
+        }),
         h('h1', { id: 'screen-title', tabindex: '-1' }, t(`auth.${mode}.title`)),
         h('p', { class: 'lead' }, t(`auth.${mode}.intro`)),
         h('nav', { class: 'login__tabs', 'aria-label': t('auth.modesLabel') },
@@ -64,7 +73,8 @@
     }
 
     renderTab(href, key, mode) {
-      return h('a', { class: 'login__tab', href, id: `login-tab-${key}`, 'aria-current': key === mode ? 'page' : null }, t(`auth.${key}.tab`));
+      const nextQuery = this.params.next ? `${href.includes('?') ? '&' : '?'}next=${encodeURIComponent(this.params.next)}` : '';
+      return h('a', { class: 'login__tab', href: `${href}${nextQuery}`, id: `login-tab-${key}`, 'aria-current': key === mode ? 'page' : null }, t(`auth.${key}.tab`));
     }
 
     renderField({ name, hint, ...attrs }) {
