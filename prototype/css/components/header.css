@@ -3,6 +3,9 @@
    Stays at the top while the page scrolls (requested 2026-12-10); main.js publishes its height as --topbar-h. */
 sc-topbar {
   display: block;
+  position: sticky;
+  top: 0;
+  z-index: 30;
   width: 100%;
   max-width: 100%;
   min-width: 0;

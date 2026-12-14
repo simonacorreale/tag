@@ -61,7 +61,7 @@ sc-category-nav > nav {
 .subcategory[aria-current="page"] { background: var(--color-ok-bg); border-color: var(--color-ok-text); color: var(--color-ok-text); text-decoration: underline; text-underline-offset: 3px; }
 
 /* tablets: the catalogue tiles in one scrollable line */
-@media (max-width: 64rem) {
+@media (max-width: 63.99rem) {
   .categories--tiles {
     display: flex;
     flex-wrap: nowrap;

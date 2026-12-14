@@ -10,10 +10,10 @@ window.App = window.App || {};
   function h(tag, attrs = {}, ...children) {
     const el = document.createElement(tag);
     for (const [key, value] of Object.entries(attrs)) {
-      if (value == null || value === false) continue;
+      if (value == null) continue;
       if (key.startsWith('on')) el.addEventListener(key.slice(2), value);
       else if (key in el && key !== 'list') el[key] = value;
-      else el.setAttribute(key, value === true ? '' : value);
+      else if (value !== false) el.setAttribute(key, value === true ? '' : value);
     }
     el.append(...toChildren(children));
     return el;

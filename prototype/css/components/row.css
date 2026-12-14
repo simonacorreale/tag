@@ -9,10 +9,12 @@
   display: grid; place-items: center; width: 3rem; height: 3rem; flex: none;
   font-size: 1.75rem; background: var(--color-surface-alt); border-radius: var(--radius-sm);
 }
-.row__main { display: grid; gap: var(--space-1); flex: 1 1 12rem; }
+.row__main { display: grid; gap: var(--space-1); flex: 1 1 8rem; min-width: 0; }
 .row__name { font-weight: 600; }
 .row__meta, .row__note, .row__estimated { font-size: var(--font-size-sm); color: var(--color-text-muted); }
 .row__note { font-style: italic; }
+.row sc-qty-stepper { margin-left: auto; flex-shrink: 0; }
+.row .stepper { justify-content: flex-end; }
 .row__price { display: grid; justify-items: end; font-weight: 700; min-width: 5.5rem; margin-left: auto; }
 .row__estimated { font-weight: 400; }
 .row__todo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
