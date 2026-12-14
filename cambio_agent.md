@@ -123,6 +123,17 @@
   - `prototype/js/components/catalogScreen.js`
   - `prototype/js/components/cartDrawer.js`
 
+### 3.9 Azione Cestino nello Stepper Quantità del Carrello a Quantità 1
+* **Cosa è stato modificato:**
+  - Quando un articolo nel carrello ha quantità pari a 1 (`qty === 1`), l'azione a sinistra dello stepper (`sc-qty-stepper`) non è più un pulsante "−" disabilitato: si trasforma dinamicamente nell'icona di un **cestino** (`cestino.svg`), perfettamente integrata nello stile grafico napoletano/carte da gioco.
+  - Cliccando sul cestino, l'elemento viene immediatamente rimosso dal carrello con feedback sonoro/accessibile e notifica toast con possibilità di annullamento.
+  - Quando la quantità è maggiore di 1 (es. 2), il pulsante mostra il normale segno "−" per decrementare la quantità.
+* **File chiave coinvolti:**
+  - `prototype/assets/icons/interfaccia/cestino.svg`
+  - `prototype/js/components/qtyStepper.js`
+  - `prototype/js/components/cartRow.js`
+  - `prototype/css/components/qty-stepper.css`
+
 ---
 
 ## 4. Architettura dei File del Progetto

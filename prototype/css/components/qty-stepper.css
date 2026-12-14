@@ -7,6 +7,15 @@
 .stepper__controls .btn--icon { background: transparent; }
 .stepper__controls .btn--icon:hover { background: var(--color-border); }
 .stepper__controls .btn--icon:disabled { background: transparent; border-color: transparent; color: var(--color-disabled-text); opacity: 0.6; }
+.stepper__controls .stepper__btn--remove { cursor: pointer; }
+.stepper__controls .stepper__btn--remove:hover { background: var(--color-soldout-bg); }
+.stepper__controls .stepper__btn--remove .art {
+  width: 1.15rem;
+  height: 1.15rem;
+  display: block;
+  margin: 0 auto;
+  vertical-align: middle;
+}
 .stepper__value { min-width: 2.5rem; text-align: center; font-weight: 700; white-space: nowrap; }
 .stepper__unit { font-weight: 400; font-size: var(--font-size-sm); }
 .stepper__estimate {

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" fill="none" stroke="#1a1410" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <title>Rimuovi dal carrello</title>
+  <g id="alone" stroke="#fff6dd" stroke-width="13">
+    <path d="M18 28H78M34 28V16C34 14 36 12 40 12H56C60 12 62 14 62 16V28M24 28L30 84C30 87 33 90 37 90H59C63 90 66 87 66 84L72 28" fill="#fff6dd"/>
+  </g>
+  <g id="cestino" stroke-width="5">
+    <path d="M24 28L30 84C30 87 33 90 37 90H59C63 90 66 87 66 84L72 28Z" fill="#d4301f"/>
+    <path d="M14 28H82" stroke-width="6"/>
+    <path d="M34 28V18C34 14 37 12 41 12H55C59 12 62 14 62 18V28" fill="#f4c430"/>
+    <path d="M41 40V76M55 40V76" stroke="#fff6dd" stroke-width="4"/>
+  </g>
+</svg>

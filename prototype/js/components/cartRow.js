@@ -50,8 +50,14 @@
         ),
         h('sc-qty-stepper', {
           product, qty, idPrefix: `line-${product.id}`, disabled: soldOut, showEstimate: false,
+          canRemove: true,
+          'onremove': remove,
           'onqty-change': (e) => {
             const n = e.detail;
+            if (n <= 0) {
+              remove();
+              return;
+            }
             setQty(product.id, n);
             say(`${product.name}: ${n} ${product.loose ? (n === 1 ? product.type : product.typePlural) : ''}. ${t('cart.total')} ${money(cartTotal(cartLines()))}`);
           },
