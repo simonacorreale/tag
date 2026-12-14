@@ -3,6 +3,18 @@
 > **Scopo di questo documento:**  
 > Questo file funge da memoria permanente del progetto. Se cambi computer, se la sessione viene resettata o se un nuovo modello/agente AI subentra, questo documento contiene **tutto ciò che serve per comprendere istantaneamente il progetto, le modifiche implementate, l'architettura tecnica e le istruzioni operative**.
 
+### 3.14 Ripristino Azione "Crea la tua lista" a Carrello Vuoto e Cache-Busting ?v=8
+* **Cosa è stato modificato:**
+  - Nel cassetto del carrello ([cartDrawer.js](file:///Users/SIMONA.CORREALE/Desktop/video%20di%20natale/tag%20final%20project/tag/prototype/js/components/cartDrawer.js)) e nel carrello laterale desktop ([catalogScreen.js](file:///Users/SIMONA.CORREALE/Desktop/video%20di%20natale/tag%20final%20project/tag/prototype/js/components/catalogScreen.js)), quando il carrello risulta vuoto (`lines.length === 0`), il pulsante primario d'azione è stato ripristinato a **"Crea la tua lista"** con collegamento diretto a `#/lista`.
+  - Quando invece il carrello contiene articoli, il pulsante *"Crea la tua lista"* non viene mostrato (è presente unicamente l'azione di acquisto *"Prenota la consegna"*).
+  - Lo stepper a quantità 1 mostra l'icona del cestino (`🗑️`) e rimuove direttamente il prodotto.
+  - Nella cassa, le opzioni di consegna *"Il prima possibile"* e *"Seleziona un orario"* utilizzano radio button nativi mutualmente esclusivi (`name="delivery-mode"`).
+  - Aggiornato il parametro di cache-busting su tutti i 71 asset in [index.html](file:///Users/SIMONA.CORREALE/Desktop/video%20di%20natale/tag%20final%20project/tag/prototype/index.html) a `?v=8`.
+* **File chiave coinvolti:**
+  - `prototype/js/components/cartDrawer.js`
+  - `prototype/js/components/catalogScreen.js`
+  - `prototype/index.html`
+
 ---
 
 ## 1. Informazioni Generali sul Progetto
@@ -13,6 +25,18 @@
 * **Branch principale:** `main`
 * **Ambiente di esecuzione:** Browser desktop moderno (Google Chrome, Safari, Edge, Firefox).
 * **Testing:** Test di usabilità focalizzati esclusivamente su **Desktop** (risoluzioni 1280×800, 1440×900, 1920×1080 con mouse e tastiera).
+
+### 3.14 Ripristino Azione "Crea la tua lista" a Carrello Vuoto e Cache-Busting ?v=8
+* **Cosa è stato modificato:**
+  - Nel cassetto del carrello ([cartDrawer.js](file:///Users/SIMONA.CORREALE/Desktop/video%20di%20natale/tag%20final%20project/tag/prototype/js/components/cartDrawer.js)) e nel carrello laterale desktop ([catalogScreen.js](file:///Users/SIMONA.CORREALE/Desktop/video%20di%20natale/tag%20final%20project/tag/prototype/js/components/catalogScreen.js)), quando il carrello risulta vuoto (`lines.length === 0`), il pulsante primario d'azione è stato ripristinato a **"Crea la tua lista"** con collegamento diretto a `#/lista`.
+  - Quando invece il carrello contiene articoli, il pulsante *"Crea la tua lista"* non viene mostrato (è presente unicamente l'azione di acquisto *"Prenota la consegna"*).
+  - Lo stepper a quantità 1 mostra l'icona del cestino (`🗑️`) e rimuove direttamente il prodotto.
+  - Nella cassa, le opzioni di consegna *"Il prima possibile"* e *"Seleziona un orario"* utilizzano radio button nativi mutualmente esclusivi (`name="delivery-mode"`).
+  - Aggiornato il parametro di cache-busting su tutti i 71 asset in [index.html](file:///Users/SIMONA.CORREALE/Desktop/video%20di%20natale/tag%20final%20project/tag/prototype/index.html) a `?v=8`.
+* **File chiave coinvolti:**
+  - `prototype/js/components/cartDrawer.js`
+  - `prototype/js/components/catalogScreen.js`
+  - `prototype/index.html`
 
 ---
 
@@ -31,6 +55,18 @@
    - Durante lo sviluppo o tra sessioni di test, effettuare sempre un hard reload:
      - Mac: `Cmd + Shift + R`
      - Windows/Linux: `Ctrl + Shift + R`
+
+### 3.14 Ripristino Azione "Crea la tua lista" a Carrello Vuoto e Cache-Busting ?v=8
+* **Cosa è stato modificato:**
+  - Nel cassetto del carrello ([cartDrawer.js](file:///Users/SIMONA.CORREALE/Desktop/video%20di%20natale/tag%20final%20project/tag/prototype/js/components/cartDrawer.js)) e nel carrello laterale desktop ([catalogScreen.js](file:///Users/SIMONA.CORREALE/Desktop/video%20di%20natale/tag%20final%20project/tag/prototype/js/components/catalogScreen.js)), quando il carrello risulta vuoto (`lines.length === 0`), il pulsante primario d'azione è stato ripristinato a **"Crea la tua lista"** con collegamento diretto a `#/lista`.
+  - Quando invece il carrello contiene articoli, il pulsante *"Crea la tua lista"* non viene mostrato (è presente unicamente l'azione di acquisto *"Prenota la consegna"*).
+  - Lo stepper a quantità 1 mostra l'icona del cestino (`🗑️`) e rimuove direttamente il prodotto.
+  - Nella cassa, le opzioni di consegna *"Il prima possibile"* e *"Seleziona un orario"* utilizzano radio button nativi mutualmente esclusivi (`name="delivery-mode"`).
+  - Aggiornato il parametro di cache-busting su tutti i 71 asset in [index.html](file:///Users/SIMONA.CORREALE/Desktop/video%20di%20natale/tag%20final%20project/tag/prototype/index.html) a `?v=8`.
+* **File chiave coinvolti:**
+  - `prototype/js/components/cartDrawer.js`
+  - `prototype/js/components/catalogScreen.js`
+  - `prototype/index.html`
 
 ---
 
@@ -134,6 +170,59 @@
   - `prototype/js/components/cartRow.js`
   - `prototype/css/components/qty-stepper.css`
 
+### 3.10 Opzioni di Consegna nel Checkout: Checkbox "Il prima possibile" e Tile "Seleziona un orario"
+* **Cosa è stato modificato:**
+  - **Tile "Il prima possibile":** È stata trasformata per utilizzare una **checkbox nativa** (`<input type="checkbox">`), generata **attiva/selezionata per default** (`checked: true`) con pre-selezione automatica dello slot express (entro 40 minuti, 3,90 €).
+  - **Tile "Seleziona un orario":** È stata introdotta una seconda tile dedicata alla consegna programmata, con icona calendario, checkbox di stato e tariffa di partenza (*"da 1,90 €"*).
+  - **Orizzonte temporale condizionale:** Quando l'utente seleziona la tile *"Seleziona un orario"* (oppure deseleziona la checkbox *"Il prima possibile"*), sotto la tile compare dinamicamente l'orizzonte temporale con i tab dei giorni (Oggi, Domani, ecc.) e la griglia delle fasce orarie.
+  - Quando la consegna rapida *"Il prima possibile"* è attiva (default), l'orizzonte temporale rimane nascosto e compatto.
+* **File chiave coinvolti:**
+  - `prototype/data/delivery.js`
+  - `prototype/js/components/checkoutScreen.js`
+  - `prototype/css/components/checkout.css`
+
+### 3.11 Azione Attiva "Prenota la consegna" a Carrello Vuoto
+* **Cosa è stato modificato:**
+  - In precedenza, con il carrello vuoto (`lines.length === 0`), il pulsante *"Prenota la consegna"* nel cassetto (`cartDrawer.js`) e nel carrello laterale del catalogo (`catalogScreen.js`) era disabilitato e privo di azione.
+  - È stata **attivata l'azione** su *"Prenota la consegna"* anche quando il carrello è vuoto: al click, il cassetto si chiude e conduce l'utente alla schermata di scelta della consegna in cassa (`#/cassa`).
+  - Nella cassa (`checkoutScreen.js`), il primo passaggio (*"Quando ti portiamo la spesa?"*) è ora fruibile anche a carrello vuoto o sotto soglia: l'utente può bloccare e prenotare in anticipo la fascia oraria che rimarrà riservata per 20 minuti con il timer attivo.
+  - Se il carrello non ha ancora raggiunto il minimo d'ordine di 15,00 €, sotto le opzioni di consegna viene mostrato l'avviso con la CTA primaria *"Continua la spesa nel catalogo"*, guidando l'utente a riempire il carrello mentre la fascia oraria prescelta resta bloccata.
+* **File chiave coinvolti:**
+  - `prototype/js/components/cartDrawer.js`
+  - `prototype/js/components/catalogScreen.js`
+  - `prototype/js/components/checkoutScreen.js`
+
+### 3.12 Sblocco Dialogo Prodotti Esauriti, Rimozione "Crea la tua lista" e Invalidation Cache Asset
+* **Cosa è stato modificato:**
+  - **Sblocco Modale Prodotti Esauriti (`<sc-sold-out-dialog>`):** In precedenza, in `totalBar.js` e `catalogScreen.js`, il pulsante *"Prenota la consegna"* risultava disabilitato quando il totale dei prodotti disponibili non raggiungeva la soglia minima di 15,00 € (`minReached === false`). Questo impediva l'apertura del dialogo di conferma quando nel carrello erano presenti articoli esauriti (ad esempio carrello con articolo esaurito e subtotale di 0,40 €). Ora, se sono presenti prodotti esauriti (`hasSoldOut === true`), il pulsante *"Prenota la consegna"* rimane attivo e cliccabile: al click si apre immediatamente la modale *"Prodotti esauriti nel carrello"*, che consente di confermare la rimozione automatica degli esauriti dal carrello e proseguire.
+  - **Rimozione Tasto "Crea la tua lista" e Icona Cestino a Quantità 1:** Confermato che nel carrello (`cartDrawer.js` e `totalBar.js`) il tasto "Crea la tua lista" non è presente e che l'azione a sinistra dello stepper a quantità 1 è l'icona del cestino (`cestino.svg`), che rimuove immediatamente l'articolo.
+  - **Cache-Busting Globale (`?v=7`):** Aggiornati tutti i 71 riferimenti di script e stylesheet in `prototype/index.html` con versione `?v=7` per prevenire il caricamento di versioni obsolete dalla cache del browser (evitando la persistenza visiva del vecchio tasto o del vecchio stepper).
+* **File chiave coinvolti:**
+  - `prototype/js/components/totalBar.js`
+  - `prototype/js/components/catalogScreen.js`
+  - `prototype/index.html`
+
+### 3.13 Conversione Opzioni di Consegna da Checkbox a Radio Button
+* **Cosa è stato modificato:**
+  - In [checkoutScreen.js](file:///Users/SIMONA.CORREALE/Desktop/video%20di%20natale/tag%20final%20project/tag/prototype/js/components/checkoutScreen.js#L238-L300), le opzioni *"Il prima possibile"* e *"Seleziona un orario"* sono state convertite da checkbox a **radio button** con gruppo condiviso `name="delivery-mode"`.
+  - Entrambe le card/tile sono implementate come `<label>` cliccabili su tutta la loro superficie, con indicatore circolare radio (`slot__radio`) con stile coerente e bordi arrotondati.
+  - La selezione di *"Il prima possibile"* attiva la modalità express e nasconde la griglia oraria; la selezione di *"Seleziona un orario"* mostra immediatamente sotto l'orizzonte temporale dei 7 giorni e delle fasce orarie.
+* **File chiave coinvolti:**
+  - `prototype/js/components/checkoutScreen.js`
+  - `prototype/css/components/checkout.css`
+
+### 3.14 Ripristino Azione "Crea la tua lista" a Carrello Vuoto e Cache-Busting ?v=8
+* **Cosa è stato modificato:**
+  - Nel cassetto del carrello ([cartDrawer.js](file:///Users/SIMONA.CORREALE/Desktop/video%20di%20natale/tag%20final%20project/tag/prototype/js/components/cartDrawer.js)) e nel carrello laterale desktop ([catalogScreen.js](file:///Users/SIMONA.CORREALE/Desktop/video%20di%20natale/tag%20final%20project/tag/prototype/js/components/catalogScreen.js)), quando il carrello risulta vuoto (`lines.length === 0`), il pulsante primario d'azione è stato ripristinato a **"Crea la tua lista"** con collegamento diretto a `#/lista`.
+  - Quando invece il carrello contiene articoli, il pulsante *"Crea la tua lista"* non viene mostrato (è presente unicamente l'azione di acquisto *"Prenota la consegna"*).
+  - Lo stepper a quantità 1 mostra l'icona del cestino (`🗑️`) e rimuove direttamente il prodotto.
+  - Nella cassa, le opzioni di consegna *"Il prima possibile"* e *"Seleziona un orario"* utilizzano radio button nativi mutualmente esclusivi (`name="delivery-mode"`).
+  - Aggiornato il parametro di cache-busting su tutti i 71 asset in [index.html](file:///Users/SIMONA.CORREALE/Desktop/video%20di%20natale/tag%20final%20project/tag/prototype/index.html) a `?v=8`.
+* **File chiave coinvolti:**
+  - `prototype/js/components/cartDrawer.js`
+  - `prototype/js/components/catalogScreen.js`
+  - `prototype/index.html`
+
 ---
 
 ## 4. Architettura dei File del Progetto
@@ -146,7 +235,7 @@ tag/
 │   ├── prototype_specification.md
 │   └── technical_specification.md
 ├── prototype/
-│   ├── index.html                     # Entry point del prototipo (con ?v=5)
+│   ├── index.html                     # Entry point del prototipo (con ?v=8)
 │   ├── assets/                        # Immagini, icone e logo del brand
 │   ├── css/
 │   │   ├── styles.css                 # Stili globali, reset, layout base
@@ -182,17 +271,25 @@ tag/
 │   └── tokens/                        # Design tokens e integrazione Figma
 ```
 
+### 3.14 Ripristino Azione "Crea la tua lista" a Carrello Vuoto e Cache-Busting ?v=8
+* **Cosa è stato modificato:**
+  - Nel cassetto del carrello ([cartDrawer.js](file:///Users/SIMONA.CORREALE/Desktop/video%20di%20natale/tag%20final%20project/tag/prototype/js/components/cartDrawer.js)) e nel carrello laterale desktop ([catalogScreen.js](file:///Users/SIMONA.CORREALE/Desktop/video%20di%20natale/tag%20final%20project/tag/prototype/js/components/catalogScreen.js)), quando il carrello risulta vuoto (`lines.length === 0`), il pulsante primario d'azione è stato ripristinato a **"Crea la tua lista"** con collegamento diretto a `#/lista`.
+  - Quando invece il carrello contiene articoli, il pulsante *"Crea la tua lista"* non viene mostrato (è presente unicamente l'azione di acquisto *"Prenota la consegna"*).
+  - Lo stepper a quantità 1 mostra l'icona del cestino (`🗑️`) e rimuove direttamente il prodotto.
+  - Nella cassa, le opzioni di consegna *"Il prima possibile"* e *"Seleziona un orario"* utilizzano radio button nativi mutualmente esclusivi (`name="delivery-mode"`).
+  - Aggiornato il parametro di cache-busting su tutti i 71 asset in [index.html](file:///Users/SIMONA.CORREALE/Desktop/video%20di%20natale/tag%20final%20project/tag/prototype/index.html) a `?v=8`.
+* **File chiave coinvolti:**
+  - `prototype/js/components/cartDrawer.js`
+  - `prototype/js/components/catalogScreen.js`
+  - `prototype/index.html`
+
 ---
 
 ## 5. Regole e Convenzioni da Ricordare per l'Agente
 
-1. **Notifica Obbligatoria dei Commit:**
-   - L'utente richiede espressamente: *"dimmi sempre quando fai i commit"*.
-   - Ogni volta che viene effettuato un commit o push, comunicare sempre all'utente:
-     - Hash abbreviato del commit
-     - Messaggio del commit
-     - File modificati
-     - Esito del push sul branch remoto (`origin/main`).
+1. **Nessun Commit Automatico:**
+   - L'utente ha espressamente indicato: *"smetti di lanciare i commit in automatico lo faccio io manualmente"*.
+   - **NON** eseguire `git commit` né `git push` in automatico. Lasciare le modifiche nell'albero di lavoro e comunicare chiaramente i file modificati all'utente.
 2. **Git Sandbox su macOS:**
    - L'ambiente sandbox di esecuzione potrebbe bloccare la creazione del file lock `.git/index.lock`.
    - Se il comando `git commit` o `git push` fallisce con errore di permessi su `.git/index.lock`, eseguire il comando con `BypassSandbox: true`.

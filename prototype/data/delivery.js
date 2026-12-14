@@ -4,7 +4,7 @@
   "daysAhead": 7,
   "leadMinutes": 90,
   "holdMinutes": 20,
-  "express": { "minutes": 60, "fee": 4.9, "from": "08:00", "to": "20:30" },
+  "express": { "minutes": 40, "fee": 3.9, "from": "08:00", "to": "23:30" },
   "windows": [
     { "from": "08:00", "to": "10:00", "fee": 2.9 },
     { "from": "10:00", "to": "12:00", "fee": 2.9 },

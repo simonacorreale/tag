@@ -11,6 +11,7 @@
 
   // screen state survives the re-render that follows every store change
   let dayOffset = null; // selected day tab; null = first day with a free slot
+  let deliveryMode = null; // 'express' | 'schedule' | null
   let method = 'card'; // card | cod
   const emptyCard = () => ({ number: '', expiry: '', cvc: '', name: '' });
   let card = emptyCard();
@@ -125,33 +126,23 @@
       }
 
       const lines = cartLines();
-      const step = this.params.passo === 'pagamento' && state.booking ? 'payment' : 'delivery';
-      this.setRegion('screen checkout');
-
-      if (!lines.some((l) => !l.soldOut)) {
-        return [
-          h('h1', { id: 'screen-title', tabindex: '-1' }, t('nav.checkout')),
-          h('sc-empty-state', { text: t('checkout.emptyCart'), actionLabel: t('cart.emptyAction'), actionHref: '#/lista' }),
-        ];
-      }
-
       const minOrder = state.data?.delivery?.minOrder ?? 15;
       const subtotal = cartTotal(lines);
-      if (subtotal < minOrder) {
-        return [
-          h('h1', { id: 'screen-title', tabindex: '-1' }, t('nav.checkout')),
-          h('sc-empty-state', {
-            text: `Il minimo d'ordine per la consegna a domicilio è di ${money(minOrder)}. Il tuo carrello attuale è di ${money(subtotal)}: mancano ${money(minOrder - subtotal)} per procedere con l'ordine.`,
-            actionLabel: 'Aggiungi prodotti dal catalogo',
-            actionHref: '#/catalogo'
-          }),
-        ];
+      const hasMinOrder = subtotal >= minOrder && lines.some((l) => !l.soldOut);
+
+      // Se non si raggiunge il minimo d'ordine, il passo pagamento non è accessibile: reindirizza alla selezione consegna
+      if (this.params.passo === 'pagamento' && !hasMinOrder) {
+        location.replace('#/cassa');
+        return null;
       }
+
+      const step = (this.params.passo === 'pagamento' && state.booking && hasMinOrder) ? 'payment' : 'delivery';
+      this.setRegion('screen checkout');
 
       return [
         this.renderSteps(step === 'delivery' ? 0 : 1),
         h('div', { class: 'checkout__layout' },
-          h('div', { class: 'checkout__main' }, step === 'delivery' ? this.renderDelivery() : this.renderPayment(lines)),
+          h('div', { class: 'checkout__main' }, step === 'delivery' ? this.renderDelivery(lines) : this.renderPayment(lines)),
           this.renderAside(lines)),
       ];
     }
@@ -168,17 +159,34 @@
     }
 
     // ---------- step 1: when ----------
-    renderDelivery() {
+    renderDelivery(lines = []) {
       this.ensureSessionTimer();
       const cfg = state.data.delivery;
       const now = new Date();
       const days = D.days(now, cfg);
       if (dayOffset == null) dayOffset = days.find((d) => D.dayFrom(d.offset, now, cfg) != null)?.offset ?? 0;
       const slots = D.slotsFor(dayOffset, now, cfg);
-      const booking = state.booking;
       const express = D.expressAvailable(now, cfg);
       const dayName = (d) => (d.offset === 0 ? t('checkout.today') : d.offset === 1 ? t('checkout.tomorrow')
         : capital(fmt({ weekday: 'short' }).format(d.date)));
+
+      const minOrder = cfg?.minOrder ?? 15;
+      const subtotal = cartTotal(lines);
+      const hasMinOrder = subtotal >= minOrder && lines.some((l) => !l.soldOut);
+
+      // Il prima possibile attivo per default
+      if (!state.booking && express && deliveryMode !== 'schedule') {
+        const holdMs = (cfg.holdMinutes || 20) * 60 * 1000;
+        state.checkoutHeldUntil = state.checkoutHeldUntil || (Date.now() + holdMs);
+        state.booking = { key: 'express', express: true, offset: 0, fee: cfg.express.fee, heldUntil: state.checkoutHeldUntil };
+        state.bookingExpired = false;
+        deliveryMode = 'express';
+      }
+
+      const booking = state.booking;
+      const isExpress = Boolean(booking?.express);
+      const isSchedule = deliveryMode === 'schedule' || (!isExpress && Boolean(booking));
+      const minSlotFee = Math.min(...(cfg.windows?.map((w) => w.fee) || [2.5]));
 
       const remainingSec = getRemainingSeconds();
       const isExpired = remainingSec <= 0 || state.bookingExpired;
@@ -209,7 +217,7 @@
           h('span', {}, 'Il tempo a disposizione per completare l\'ordine è terminato. La fascia oraria selezionata è stata liberata. Seleziona nuovamente una fascia per procedere.')),
 
         h('p', { class: 'lead' },
-          'Scegli una fascia oraria: te la teniamo da parte per ',
+          'Scegli quando ricevere la spesa: te la teniamo riservata per ',
           h('span', {
             class: `checkout__timer-badge${isExpired ? ' checkout__timer-badge--warning' : ''}`,
             id: 'checkout-timer-lead',
@@ -227,64 +235,105 @@
             onclick: () => document.querySelector('sc-address-picker').open(),
           }, t('checkout.changeAddress'))),
 
-        h('label', {
-          class: `slot slot--express${booking?.express ? ' slot--selected' : ''}`,
-          id: 'slot-express',
-          for: 'radio-express',
-          'aria-pressed': String(Boolean(booking?.express)),
-          'aria-describedby': express ? null : 'express-reason',
-        },
-          h('input', {
-            type: 'radio',
-            name: 'delivery-option',
-            id: 'radio-express',
-            class: 'slot__radio',
-            checked: Boolean(booking?.express),
-            disabled: !express,
-            onchange: () => {
-              if (express) {
+        h('div', { class: 'delivery-tiles' },
+          // Tile 1: Il prima possibile (radio button)
+          h('label', {
+            class: `slot slot--delivery-tile slot--express${isExpress ? ' slot--selected' : ''}`,
+            id: 'slot-express',
+            for: 'radio-express',
+            'aria-describedby': express ? null : 'express-reason',
+          },
+            h('input', {
+              type: 'radio',
+              name: 'delivery-mode',
+              id: 'radio-express',
+              class: 'slot__radio',
+              checked: isExpress,
+              disabled: !express,
+              onchange: () => {
+                deliveryMode = 'express';
                 book({ key: 'express', express: true, offset: 0, fee: cfg.express.fee });
-              }
-            },
-          }),
-          h('span', { class: 'slot__icon', 'aria-hidden': 'true' }, picture(uiIcon('rapida'))),
-          h('span', { class: 'slot__text' },
-            h('span', { class: 'slot__time' }, t('checkout.expressTitle')),
-            h('span', { class: 'slot__sub' }, express
-              ? t('checkout.expressText', { minutes: cfg.express.minutes })
-              : h('span', { id: 'express-reason' }, t('checkout.expressClosed', cfg.express)))),
-          h('span', { class: 'slot__fee' }, money(cfg.express.fee))),
+              },
+            }),
+            h('span', { class: 'slot__icon', 'aria-hidden': 'true' }, picture(uiIcon('rapida'))),
+            h('span', { class: 'slot__text' },
+              h('span', { class: 'slot__time' }, t('checkout.expressTitle')),
+              h('span', { class: 'slot__sub' }, express
+                ? t('checkout.expressText', { minutes: cfg.express.minutes })
+                : h('span', { id: 'express-reason' }, t('checkout.expressClosed', cfg.express)))),
+            h('span', { class: 'slot__fee' }, money(cfg.express.fee))),
 
-        h('h2', { class: 'checkout__subtitle' }, t('checkout.orChoose')),
-        h('div', { class: 'days', role: 'group', 'aria-label': t('checkout.daysLabel') },
-          days.map((d) => {
-            const from = D.dayFrom(d.offset, now, cfg);
-            return h('button', {
-              class: 'day', type: 'button', id: `day-${d.offset}`, 'aria-pressed': String(d.offset === dayOffset),
-              onclick: () => { dayOffset = d.offset; this.updateAndFocus(`day-${d.offset}`); },
-            },
-              h('span', { class: 'day__name' }, dayName(d)),
-              h('span', { class: 'day__date' }, fmt({ day: 'numeric', month: 'short' }).format(d.date)),
-              h('span', { class: `day__from${from == null ? ' day__from--full' : ''}` },
-                from == null ? t('checkout.dayFull') : t('checkout.dayFrom', { fee: money(from) })));
-          })),
+          // Tile 2: Seleziona un orario (radio button)
+          h('label', {
+            class: `slot slot--delivery-tile slot--schedule${isSchedule ? ' slot--selected' : ''}`,
+            id: 'slot-schedule',
+            for: 'radio-schedule',
+          },
+            h('input', {
+              type: 'radio',
+              name: 'delivery-mode',
+              id: 'radio-schedule',
+              class: 'slot__radio',
+              checked: isSchedule,
+              onchange: () => {
+                deliveryMode = 'schedule';
+                if (isExpress) {
+                  const free = slots.find(D.bookable);
+                  if (free) book(free);
+                  else {
+                    state.booking = null;
+                    this.update();
+                  }
+                } else {
+                  this.update();
+                }
+              },
+            }),
+            h('span', { class: 'slot__icon slot__icon--calendar', 'aria-hidden': 'true' }, picture(uiIcon('calendario'))),
+            h('span', { class: 'slot__text' },
+              h('span', { class: 'slot__time' }, 'Seleziona un orario'),
+              h('span', { class: 'slot__sub' }, (!isExpress && booking)
+                ? `${slotText(booking)} · Fascia selezionata`
+                : 'Scegli il giorno e la fascia oraria programmata')),
+            h('span', { class: 'slot__fee' }, (!isExpress && booking) ? money(booking.fee) : `da ${money(minSlotFee)}`))
+        ),
 
-        slots.some(D.bookable)
-          ? h('ul', { class: 'slots', 'aria-label': t('checkout.slotsLabel', { day: longDay(days[dayOffset].date) }) },
-              slots.map((s) => {
-                const free = D.bookable(s);
-                return h('li', {}, h('button', {
-                  class: `slot${s.green ? ' slot--green' : ''}`, type: 'button', id: `slot-${s.offset}-${s.from.replace(':', '')}`,
-                  disabled: !free, 'aria-pressed': free ? String(booking?.key === s.key) : null,
-                  onclick: () => book(s),
-                },
-                  h('span', { class: 'slot__text' },
-                    h('span', { class: 'slot__time' }, `${s.from} – ${s.to}`),
-                    statusTag(s)),
-                  free && h('span', { class: 'slot__fee' }, money(s.fee))));
-              }))
-          : h('p', { class: 'address-modal__empty' }, t('checkout.noSlots')),
-        slots.some((s) => s.green && D.bookable(s)) && h('p', { class: 'hint' }, icon(uiIcon('consegna-verde')), ' ', t('checkout.slotGreenHint')),
+        // Quando usi la tile "seleziona un orario" sotto compare l'orizzonte temporale del giorno e della fascia oraria
+        isSchedule && h('div', { class: 'checkout__schedule-horizon', id: 'schedule-horizon' },
+          h('h2', { class: 'checkout__subtitle' }, 'Scegli giorno e fascia oraria di consegna'),
+          h('div', { class: 'days', role: 'group', 'aria-label': t('checkout.daysLabel') },
+            days.map((d) => {
+              const from = D.dayFrom(d.offset, now, cfg);
+              return h('button', {
+                class: 'day', type: 'button', id: `day-${d.offset}`, 'aria-pressed': String(d.offset === dayOffset),
+                onclick: () => { dayOffset = d.offset; this.updateAndFocus(`day-${d.offset}`); },
+              },
+                h('span', { class: 'day__name' }, dayName(d)),
+                h('span', { class: 'day__date' }, fmt({ day: 'numeric', month: 'short' }).format(d.date)),
+                h('span', { class: `day__from${from == null ? ' day__from--full' : ''}` },
+                  from == null ? t('checkout.dayFull') : t('checkout.dayFrom', { fee: money(from) })));
+            })),
+
+          slots.some(D.bookable)
+            ? h('ul', { class: 'slots', 'aria-label': t('checkout.slotsLabel', { day: longDay(days[dayOffset].date) }) },
+                slots.map((s) => {
+                  const free = D.bookable(s);
+                  return h('li', {}, h('button', {
+                    class: `slot${s.green ? ' slot--green' : ''}`, type: 'button', id: `slot-${s.offset}-${s.from.replace(':', '')}`,
+                    disabled: !free, 'aria-pressed': free ? String(booking?.key === s.key) : null,
+                    onclick: () => {
+                      deliveryMode = 'schedule';
+                      book(s);
+                    },
+                  },
+                    h('span', { class: 'slot__text' },
+                      h('span', { class: 'slot__time' }, `${s.from} – ${s.to}`),
+                      statusTag(s)),
+                    free && h('span', { class: 'slot__fee' }, money(s.fee))));
+                }))
+            : h('p', { class: 'address-modal__empty' }, t('checkout.noSlots')),
+          slots.some((s) => s.green && D.bookable(s)) && h('p', { class: 'hint' }, icon(uiIcon('consegna-verde')), ' ', t('checkout.slotGreenHint'))
+        ),
 
         booking && (isExpired
           ? h('div', { class: 'checkout__held checkout__held--expired', role: 'status' },
@@ -301,17 +350,33 @@
                   : [heldUntilText(), ' · Tempo rimasto: ', h('strong', { id: 'checkout-timer-held' }, formatMMSS(remainingSec))]))),
 
         h('div', { class: 'checkout__cta' },
-          h('button', {
-            class: 'btn btn--primary', type: 'button', id: 'to-payment', disabled: !booking || isExpired,
-            'aria-describedby': (!booking || isExpired) ? 'to-payment-reason' : null,
-            onclick: () => {
-              if (isExpired) return;
-              resetPayment();
-              location.hash = '#/cassa?passo=pagamento';
-            },
-          }, t('checkout.continue')),
-          (!booking || isExpired) && h('p', { class: 'card__reason', id: 'to-payment-reason' },
-            isExpired ? 'Richiesta scaduta: seleziona una fascia oraria per continuare.' : t('checkout.continueDisabled'))),
+          !hasMinOrder
+            ? [
+                h('div', { class: 'notice notice--warning', role: 'alert', style: 'margin-bottom: var(--space-3);' },
+                  icon('⚠ '),
+                  subtotal === 0
+                    ? `Fascia riservata per 20 minuti! Il carrello è vuoto: per procedere al pagamento serve una spesa minima di ${money(minOrder)}.`
+                    : `Fascia riservata per 20 minuti! Carrello attuale: ${money(subtotal)} (mancano ${money(minOrder - subtotal)} per il minimo d'ordine di ${money(minOrder)}).`
+                ),
+                h('a', {
+                  class: 'btn btn--primary',
+                  href: '#/catalogo',
+                  id: 'to-catalog',
+                }, 'Continua la spesa nel catalogo')
+              ]
+            : [
+                h('button', {
+                  class: 'btn btn--primary', type: 'button', id: 'to-payment', disabled: !booking || isExpired,
+                  'aria-describedby': (!booking || isExpired) ? 'to-payment-reason' : null,
+                  onclick: () => {
+                    if (isExpired) return;
+                    resetPayment();
+                    location.hash = '#/cassa?passo=pagamento';
+                  },
+                }, t('checkout.continue')),
+                (!booking || isExpired) && h('p', { class: 'card__reason', id: 'to-payment-reason' },
+                  isExpired ? 'Richiesta scaduta: seleziona una fascia oraria per continuare.' : t('checkout.continueDisabled')),
+              ]),
       ];
     }
 

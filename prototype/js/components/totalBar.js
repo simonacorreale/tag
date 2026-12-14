@@ -10,14 +10,20 @@
 
     render() {
       this.className = 'totalbar';
+      const lines = App.store?.cartLines ? App.store.cartLines() : [];
+      const hasSoldOut = lines.some((l) => l.soldOut);
       const minOrder = state.data?.delivery?.minOrder ?? 15;
       const minReached = this.total >= minOrder;
       const missing = Math.max(0, Math.round((minOrder - this.total) * 100) / 100);
-      const isAllowed = this.canConfirm && minReached;
+      const isAllowed = hasSoldOut || (this.canConfirm && minReached);
 
       let reason = null;
-      if (!this.canConfirm) {
-        reason = t('cart.confirmDisabled');
+      if (!isAllowed) {
+        if (!this.canConfirm) {
+          reason = t('cart.confirmDisabled');
+        } else if (!minReached) {
+          reason = t('cart.minOrderReason', { minOrder: money(minOrder), missing: money(missing) });
+        }
       }
 
       return [

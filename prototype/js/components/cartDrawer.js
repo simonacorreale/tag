@@ -79,11 +79,12 @@
                 h('span', { class: 'cart-min-order__icon' }, 'ⓘ'),
                 h('span', {}, `Minimo d'ordine per la consegna: ${App.dom.money(minOrder)}`)),
               h('div', { class: 'cart-drawer__empty-actions' },
-                h('button', {
+                h('a', {
                   class: 'btn btn--primary',
-                  type: 'button',
-                  disabled: true,
-                }, 'Prenota la consegna')))),
+                  href: '#/lista',
+                  id: 'cart-empty-create-list',
+                  onclick: () => this.close(),
+                }, 'Crea la tua lista')))),
         ];
       }
 

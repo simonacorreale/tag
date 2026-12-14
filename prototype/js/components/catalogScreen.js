@@ -150,7 +150,8 @@
       const missing = Math.max(0, Math.round((minOrder - total) * 100) / 100);
       const percent = Math.min(100, Math.max(0, Math.round((total / minOrder) * 100)));
       const hasAvailable = lines.some((l) => !l.soldOut);
-      const canCheckout = hasAvailable && minReached;
+      const hasSoldOut = lines.some((l) => l.soldOut);
+      const canCheckout = hasSoldOut || (hasAvailable && minReached);
 
       const basketIcon = () => h('svg', {
         class: 'sidecart__basket-icon',
@@ -182,12 +183,11 @@
               h('span', { class: 'cart-min-order__icon' }, 'ⓘ'),
               h('span', {}, `Minimo d'ordine per la consegna: ${money(minOrder)}`))),
           h('div', { class: 'sidecart__actions sidecart__empty-actions' },
-            h('button', {
-              class: 'btn btn--primary sidecart__btn sidecart__checkout-btn sidecart__checkout-btn--disabled',
-              type: 'button',
-              disabled: true,
-              id: 'sidecart-book-delivery',
-            }, 'Prenota la consegna')));
+            h('a', {
+              class: 'btn btn--primary sidecart__btn sidecart__checkout-btn',
+              href: '#/lista',
+              id: 'sidecart-create-list',
+            }, 'Crea la tua lista')));
       }
 
       return h('div', { class: 'sidecart' },
