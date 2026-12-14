@@ -163,6 +163,13 @@
       const total = cartTotal(lines);
       const isEmpty = lines.length === 0;
 
+      const minOrder = state.data?.delivery?.minOrder ?? 15;
+      const minReached = total >= minOrder;
+      const missing = Math.max(0, Math.round((minOrder - total) * 100) / 100);
+      const percent = Math.min(100, Math.max(0, Math.round((total / minOrder) * 100)));
+      const hasAvailable = lines.some((l) => !l.soldOut);
+      const canCheckout = hasAvailable && minReached;
+
       const basketIcon = () => h('svg', {
         class: 'sidecart__basket-icon',
         viewBox: '0 0 48 48',
@@ -188,7 +195,10 @@
           h('div', { class: 'sidecart__empty-state' },
             basketIcon(),
             h('p', { class: 'sidecart__empty-text' }, 'Il carrello è vuoto'),
-            h('p', { class: 'sidecart__empty-hint' }, 'Ricorda che puoi anche procedere con la scrittura della tua lista della spesa a mano libera.')),
+            h('p', { class: 'sidecart__empty-hint' }, 'Ricorda che puoi anche procedere con la scrittura della tua lista della spesa a mano libera.'),
+            h('div', { class: 'cart-min-order cart-min-order--empty-info' },
+              h('span', { class: 'cart-min-order__icon' }, 'ⓘ'),
+              h('span', {}, `Minimo d'ordine per la consegna: ${money(minOrder)}`))),
           h('div', { class: 'sidecart__actions sidecart__empty-actions' },
             h('a', {
               class: 'btn sidecart__btn sidecart__btn--secondary',
@@ -213,6 +223,16 @@
             lines.map((line) => h('li', {}, h('sc-cart-row', { line }))))),
         h('div', { class: 'sidecart__footer' },
           lines.some((l) => l.product.loose) && h('p', { class: 'sidecart__loose-note' }, t('cart.looseNote')),
+          h('div', { class: `cart-min-order ${minReached ? 'cart-min-order--reached' : 'cart-min-order--warning'}` },
+            h('div', { class: 'cart-min-order__header' },
+              h('span', { class: 'cart-min-order__badge' }, minReached ? '✓ Minimo raggiunto' : `ⓘ Minimo d'ordine: ${money(minOrder)}`),
+              h('span', { class: 'cart-min-order__progress-text' }, `${money(total)} / ${money(minOrder)}`)),
+            h('div', { class: 'cart-min-order__track', 'aria-hidden': 'true' },
+              h('div', { class: 'cart-min-order__fill', style: `width: ${percent}%` })),
+            !minReached && h('p', { class: 'cart-min-order__msg' },
+              `Aggiungi ancora `,
+              h('strong', {}, money(missing)),
+              ` per poter ordinare.`)),
           h('div', { class: 'sidecart__total-row' },
             h('span', { class: 'sidecart__total-label' }, t('cart.total')),
             h('strong', { class: 'sidecart__total-amount' }, money(total))),
@@ -223,10 +243,11 @@
               id: 'sidecart-create-list',
             }, 'Crea la tua lista'),
             h('button', {
-              class: 'btn btn--primary sidecart__btn sidecart__checkout-btn',
+              class: `btn btn--primary sidecart__btn sidecart__checkout-btn ${!canCheckout ? 'sidecart__checkout-btn--disabled' : ''}`,
               type: 'button',
               id: 'sidecart-confirm',
-              disabled: !lines.some((l) => !l.soldOut),
+              disabled: !canCheckout,
+              'aria-describedby': canCheckout ? null : 'sidecart-confirm-reason',
               onclick: () => {
                 const proceed = () => {
                   if (!state.user) {
@@ -241,7 +262,11 @@
                   proceed();
                 }
               },
-            }, 'Prenota la consegna'))));
+            }, 'Prenota la consegna'),
+            !canCheckout && h('p', { class: 'card__reason sidecart__reason', id: 'sidecart-confirm-reason' },
+              !hasAvailable
+                ? t('cart.confirmDisabled')
+                : `Mancano ${money(missing)} per raggiungere il minimo d'ordine di ${money(minOrder)}.`))));
     }
   });
 }

@@ -250,53 +250,87 @@ function bem(cls) {
 function parseComponentCss(file, roles) {
   const src = fs.readFileSync(file, 'utf8');
   const comment = (src.match(/\/\*([\s\S]*?)\*\//) || [, ''])[1].replace(/\s+/g, ' ').trim();
-  let css = src.replace(/\/\*[\s\S]*?\*\//g, '');
-  // drop @media / @keyframes / @supports blocks (desktop layout is the reference)
-  let out = '', depth = 0, skip = false;
-  for (let i = 0; i < css.length; i++) {
-    if (depth === 0 && css[i] === '@') { skip = true; }
-    if (css[i] === '{') depth++;
-    if (!skip) out += css[i];
-    if (css[i] === '}') { depth--; if (depth === 0 && skip) { skip = false; } }
-    if (skip && depth === 0 && css[i] === ';') skip = false;
-  }
-  css = out;
-  const blocks = {};
-  const B = (name) => (blocks[name] = blocks[name] || { name, rules: [], order: Object.keys(blocks).length });
-  for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-    const decl = {};
-    for (const d of m[2].split(';')) { const i = d.indexOf(':'); if (i > 0 && !d.trim().startsWith('--')) decl[d.slice(0, i).trim()] = d.slice(i + 1).trim(); }
-    const style = cssToStyle(decl, roles);
-    if (!Object.keys(style).length) continue;
-    for (const sel of m[1].split(',').map((x) => x.trim())) {
-      if (/[>+~*]/.test(sel)) continue;
-      const parts = sel.split(/\s+/).map(parseCompound);
-      if (parts.some((p) => !p) || parts.length > 2) continue;
-      const target = parts[parts.length - 1];
-      const ctx = parts.length === 2 ? parts[0] : null;
-      if (ctx && (!ctx.classes.length || ctx.tag)) continue;
-      const ctxBem = ctx ? bem(ctx.classes[ctx.classes.length - 1]) : null;
-      if (ctxBem && ctxBem.el) continue;
-      if (!target.classes.length) {
-        // `.block tag` -> element named after the tag
-        if (!ctxBem || !TEXT_TAGS.includes(target.tag)) continue;
-        B(ctxBem.block).rules.push({ el: target.tag, elMod: null, mod: ctxBem.mod, state: ctx.state || target.state, style });
+  const mediaQueries = [];
+  for (const mm of src.matchAll(/@media\s*([^{]+)\{/g)) mediaQueries.push(mm[1].trim());
+
+  let clean = src.replace(/\/\*[\s\S]*?\*\//g, '');
+  // Extract media blocks and base rules
+  const sections = [];
+  let depth = 0, currentAt = null, buf = '';
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i];
+    if (depth === 0 && ch === '@') {
+      if (buf.trim()) sections.push({ query: null, css: buf });
+      buf = '@';
+      let j = i + 1;
+      while (j < clean.length && clean[j] !== '{' && clean[j] !== ';') j++;
+      currentAt = clean.slice(i, j).trim();
+      i = j - 1;
+      continue;
+    }
+    if (ch === '{') {
+      depth++;
+      if (depth === 1 && currentAt) {
+        buf = '';
         continue;
       }
-      if (target.tag) continue;
-      const tb = target.classes.map(bem);
-      const base = tb[0].block;
-      if (tb.some((x) => x.block !== base)) continue;
-      const elPart = tb.find((x) => x.el);
-      const modPart = tb.find((x) => x.mod);
-      if (ctxBem && ctxBem.block !== base) continue; // override of another component, e.g. `.toast .btn--link`
-      B(base).rules.push({
-        el: elPart ? elPart.el : null, elMod: elPart ? elPart.elMod : null,
-        mod: (modPart && modPart.mod) || (ctxBem && ctxBem.mod) || null,
-        state: target.state || (ctx && ctx.state) || null, style
-      });
+    }
+    if (ch === '}') {
+      depth--;
+      if (depth === 0 && currentAt) {
+        if (/^@media\b/.test(currentAt)) {
+          sections.push({ query: currentAt.replace(/^@media\s*/, '').trim(), css: buf });
+        }
+        currentAt = null;
+        buf = '';
+        continue;
+      }
+    }
+    buf += ch;
+  }
+  if (buf.trim() && !currentAt) sections.push({ query: null, css: buf });
+
+  const blocks = {};
+  const B = (name) => (blocks[name] = blocks[name] || { name, rules: [], order: Object.keys(blocks).length });
+
+  for (const sec of sections) {
+    const isMobileQuery = sec.query && /max-width|max-height/.test(sec.query);
+    const device = isMobileQuery ? 'Mobile' : 'Desktop';
+    for (const m of sec.css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const decl = {};
+      for (const d of m[2].split(';')) { const idx = d.indexOf(':'); if (idx > 0 && !d.trim().startsWith('--')) decl[d.slice(0, idx).trim()] = d.slice(idx + 1).trim(); }
+      const style = cssToStyle(decl, roles);
+      if (!Object.keys(style).length) continue;
+      for (const sel of m[1].split(',').map((x) => x.trim())) {
+        if (/[>+~*]/.test(sel)) continue;
+        const parts = sel.split(/\s+/).map(parseCompound);
+        if (parts.some((p) => !p) || parts.length > 2) continue;
+        const target = parts[parts.length - 1];
+        const ctx = parts.length === 2 ? parts[0] : null;
+        if (ctx && (!ctx.classes.length || ctx.tag)) continue;
+        const ctxBem = ctx ? bem(ctx.classes[ctx.classes.length - 1]) : null;
+        if (ctxBem && ctxBem.el) continue;
+        if (!target.classes.length) {
+          if (!ctxBem || !TEXT_TAGS.includes(target.tag)) continue;
+          B(ctxBem.block).rules.push({ el: target.tag, elMod: null, mod: ctxBem.mod, state: ctx.state || target.state, style, device });
+          continue;
+        }
+        if (target.tag) continue;
+        const tb = target.classes.map(bem);
+        const base = tb[0].block;
+        if (tb.some((x) => x.block !== base)) continue;
+        const elPart = tb.find((x) => x.el);
+        const modPart = tb.find((x) => x.mod);
+        if (ctxBem && ctxBem.block !== base) continue;
+        B(base).rules.push({
+          el: elPart ? elPart.el : null, elMod: elPart ? elPart.elMod : null,
+          mod: (modPart && modPart.mod) || (ctxBem && ctxBem.mod) || null,
+          state: target.state || (ctx && ctx.state) || null, style, device
+        });
+      }
     }
   }
+
   const list = Object.values(blocks).filter((b) => b.rules.length);
   const names = new Set(list.map((b) => b.name));
   for (const b of list) {
@@ -307,10 +341,14 @@ function parseComponentCss(file, roles) {
     b.skip = !b.listOf && !hasEls && !visual;
   }
   const id = path.basename(file, '.css');
+  const hasMobileOverrides = mediaQueries.some((q) => /max-width|max-height/.test(q));
   return {
     id, file: relPath(file), comment,
     title: id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' '),
     hash: require('crypto').createHash('sha1').update(src).digest('hex').slice(0, 10),
+    variants: ['Desktop', 'Mobile'],
+    mediaQueries,
+    hasMobileOverrides,
     blocks: list.filter((b) => !b.skip).sort((a, b) => a.order - b.order).map(({ name, rules, listOf }) => ({ name, rules, listOf: listOf || null }))
   };
 }
@@ -484,7 +522,35 @@ function build(quiet) {
     .replace('<!--__GUIDELINES__-->', () => guide.html);
   fs.writeFileSync(OUT_UI, ui);
   writeTokenFiles(tokens);
-  if (!quiet) console.log(`[figma-plugin] ui.html aggiornato · ${meta.branch}@${meta.commit} · ${tokens.roles.length} ruoli, ${tokens.primitives.length} primitivi, ${components.length} componenti · ${warnings.length} avvisi`);
+
+  // Sync widget manifest and components manifest with all components and both Desktop + Mobile variants
+  const MANIFEST_PATH = path.join(HERE, 'manifest.json');
+  const COMP_MANIFEST_PATH = path.join(HERE, 'components.manifest.json');
+  if (fs.existsSync(MANIFEST_PATH)) {
+    try {
+      const mf = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+      mf.containsWidget = true;
+      mf.widgetApi = '1.0.0';
+      mf.editorType = ['figma', 'figjam'];
+      mf.menu = [
+        { name: 'Apri pannello Design System', command: 'open' },
+        { separator: true },
+        { name: 'Genera componenti (Desktop + Mobile)', command: 'generate-all' },
+        { name: 'Genera solo variante Desktop', command: 'generate-desktop' },
+        { name: 'Genera solo variante Mobile', command: 'generate-mobile' },
+        { separator: true },
+        { name: 'Aggiorna componenti mancanti', command: 'create-missing' },
+        { name: 'Aggiorna componenti modificati', command: 'update-changed' }
+      ];
+      if (mf.widgetManifest) {
+        mf.widgetManifest.updatedAt = meta.builtAt;
+        mf.widgetManifest.componentsCount = components.filter((c) => c.kind !== 'asset').length;
+      }
+      fs.writeFileSync(MANIFEST_PATH, JSON.stringify(mf, null, 2) + '\n');
+    } catch (e) {}
+  }
+
+  if (!quiet) console.log(`[figma-plugin] ui.html aggiornato · ${meta.branch}@${meta.commit} · ${tokens.roles.length} ruoli, ${tokens.primitives.length} primitivi, ${components.length} componenti (Desktop + Mobile) · ${warnings.length} avvisi`);
   return data;
 }
 

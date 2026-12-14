@@ -4,11 +4,636 @@
   "api": "1.0.0",
   "main": "code.js",
   "ui": "ui.html",
-  "editorType": ["figma"],
+  "editorType": [
+    "figma",
+    "figjam"
+  ],
+  "containsWidget": true,
+  "widgetApi": "1.0.0",
   "documentAccess": "dynamic-page",
   "networkAccess": {
-    "allowedDomains": ["none"],
-    "devAllowedDomains": ["http://localhost:4848"],
+    "allowedDomains": [
+      "none"
+    ],
+    "devAllowedDomains": [
+      "http://localhost:4848"
+    ],
     "reasoning": "Il ponte locale bridge.js scrive nel repo le modifiche fatte in Figma (solo durante lo sviluppo)."
+  },
+  "menu": [
+    {
+      "name": "Apri pannello Design System",
+      "command": "open"
+    },
+    {
+      "separator": true
+    },
+    {
+      "name": "Genera componenti (Desktop + Mobile)",
+      "command": "generate-all"
+    },
+    {
+      "name": "Genera solo variante Desktop",
+      "command": "generate-desktop"
+    },
+    {
+      "name": "Genera solo variante Mobile",
+      "command": "generate-mobile"
+    },
+    {
+      "separator": true
+    },
+    {
+      "name": "Aggiorna componenti mancanti",
+      "command": "create-missing"
+    },
+    {
+      "name": "Aggiorna componenti modificati",
+      "command": "update-changed"
+    }
+  ],
+  "widgetManifest": {
+    "version": "2.0.0",
+    "description": "Design system widget e plugin con generazione automatica di varianti Desktop e Mobile per tutti i componenti",
+    "devices": [
+      "Desktop",
+      "Mobile"
+    ],
+    "breakpoints": {
+      "desktop": {
+        "minWidth": 768,
+        "referenceWidth": 1280,
+        "description": "Layout desktop esteso con navigazione orizzontale, sidebar carrello fissa, griglia catalogo a 4-5 colonne e modali centrati"
+      },
+      "mobile": {
+        "maxWidth": 767,
+        "referenceWidth": 390,
+        "description": "Layout mobile compatto con drawer a comparsa (bottom sheet), barra totale sticky fissa in basso, swipe orizzontale categorie, griglia a 2 colonne e touch target minimi di 44-48px"
+      }
+    },
+    "componentsCount": 28,
+    "components": [
+      {
+        "id": "account",
+        "name": "Account",
+        "category": "User & Orders",
+        "file": "css/components/account.css",
+        "js": "js/components/account.js",
+        "comment": "Pannello utente, storico ordini, dettagli consegna e gestione indirizzi",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 601px",
+            "width": "840px",
+            "layout": "2-column split card & orders table"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 37.5rem (600px)",
+            "width": "390px (100%)",
+            "layout": "Stacked single-column touch cards & accordion"
+          }
+        }
+      },
+      {
+        "id": "address-picker",
+        "name": "Address Picker",
+        "category": "Modals & Drawers",
+        "file": "css/components/address-picker.css",
+        "js": "js/components/addressPicker.js",
+        "comment": "Selettore indirizzo di consegna con ricerca CAP/via e lista indirizzi salvati",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 601px",
+            "width": "480px",
+            "layout": "Centered floating modal dialog with backdrop"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 37.5rem (600px)",
+            "width": "390px (100vw)",
+            "layout": "Bottom-sheet modal drawer with touch grab bar"
+          }
+        }
+      },
+      {
+        "id": "button",
+        "name": "Button",
+        "category": "Actions",
+        "file": "css/components/button.css",
+        "js": null,
+        "comment": "Pulsanti primari, secondari, link e icona con stati default, hover, focus e disabled",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 601px",
+            "width": "Hug content",
+            "layout": "Horizontal inline, 44px tap-size, desktop hover effects"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 600px",
+            "width": "Full width (btn--block) or 48px min-height",
+            "layout": "Optimized touch target (min 48px) and active state feedback"
+          }
+        }
+      },
+      {
+        "id": "cart-drawer",
+        "name": "Cart Drawer",
+        "category": "Cart & Checkout",
+        "file": "css/components/cart-drawer.css",
+        "js": "js/components/cartDrawer.js",
+        "comment": "Cassetto laterale carrello con lista prodotti, subtotale e pulsante checkout",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 601px",
+            "width": "420px",
+            "layout": "Right slide-over panel with fixed header/footer"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 37.5rem (600px)",
+            "width": "100vw (390px)",
+            "layout": "Full-width slide-over drawer with sticky checkout CTA"
+          }
+        }
+      },
+      {
+        "id": "catalog-sidecart",
+        "name": "Catalog Sidecart",
+        "category": "Cart & Checkout",
+        "file": "css/components/catalog-sidecart.css",
+        "js": "js/components/catalogSidecart.js",
+        "comment": "Carrello laterale fisso nella pagina catalogo con scroll indipendente e barra totale",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 64rem (1024px)",
+            "width": "320px",
+            "layout": "Sticky right sidebar visible alongside catalog grid"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 63.99rem (1023px)",
+            "width": "100%",
+            "layout": "Collapsed into bottom floating summary bar & modal drawer"
+          }
+        }
+      },
+      {
+        "id": "category-nav",
+        "name": "Category Nav",
+        "category": "Navigation",
+        "file": "css/components/category-nav.css",
+        "js": "js/components/categoryNav.js",
+        "comment": "Barra di navigazione categorie con icone e stato attivo",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 64rem (1024px)",
+            "width": "1280px",
+            "layout": "Multi-column grid (up to 8 cols) with hover states"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 37.5rem (600px)",
+            "width": "390px",
+            "layout": "Horizontal swipeable scroll row (overflow-x: auto) with touch pills"
+          }
+        }
+      },
+      {
+        "id": "checkout",
+        "name": "Checkout",
+        "category": "Cart & Checkout",
+        "file": "css/components/checkout.css",
+        "js": "js/components/checkout.js",
+        "comment": "Flusso di prenotazione fascia oraria, opzione express e riepilogo pagamento",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 64.01rem",
+            "width": "960px",
+            "layout": "2-column layout (slots & delivery left, order summary right)"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 64rem (1024px)",
+            "width": "390px",
+            "layout": "Single-column stacked flow with horizontal date picker and sticky CTA"
+          }
+        }
+      },
+      {
+        "id": "chip",
+        "name": "Chip",
+        "category": "Filters",
+        "file": "css/components/chip.css",
+        "js": null,
+        "comment": "Pillole filtro rapide per ordinamento e criteri di ricerca",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 601px",
+            "width": "Hug content",
+            "layout": "Inline wrapped chips with hover effect"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 37.5rem (600px)",
+            "width": "Hug content (min 44px tap)",
+            "layout": "Horizontal scrollable chip strip with enlarged touch area"
+          }
+        }
+      },
+      {
+        "id": "criteria-panel",
+        "name": "Criteria Panel",
+        "category": "Filters",
+        "file": "css/components/criteria-panel.css",
+        "js": null,
+        "comment": "Pannello preferenze alimentari (biologico, senza glutine, filiera corta)",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 601px",
+            "width": "720px",
+            "layout": "Expandable inline criteria card"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 37.5rem (600px)",
+            "width": "390px",
+            "layout": "Full-width bottom filter sheet"
+          }
+        }
+      },
+      {
+        "id": "empty-state",
+        "name": "Empty State",
+        "category": "Feedback",
+        "file": "css/components/empty-state.css",
+        "js": null,
+        "comment": "Schermata di stato vuoto per carrello e risultati di ricerca senza esito",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 601px",
+            "width": "480px",
+            "layout": "Centered illustration, heading and action CTA"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 600px",
+            "width": "340px",
+            "layout": "Compact centered layout with full-width button"
+          }
+        }
+      },
+      {
+        "id": "faq",
+        "name": "FAQ",
+        "category": "Content",
+        "file": "css/components/faq.css",
+        "js": null,
+        "comment": "Fisarmonica domande frequenti su consegna e soglia ordine minimo (15 €)",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 601px",
+            "width": "720px",
+            "layout": "Centered accordion list with hover indicators"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 37.5rem (600px)",
+            "width": "390px",
+            "layout": "100% full-width touch accordion items"
+          }
+        }
+      },
+      {
+        "id": "footer",
+        "name": "Footer",
+        "category": "Layout",
+        "file": "css/components/footer.css",
+        "js": null,
+        "comment": "Piè di pagina con link di navigazione, metodi di pagamento e note legali",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 64.01rem",
+            "width": "1280px",
+            "layout": "4-column grid with horizontal bottom copyright bar"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 64rem (1024px)",
+            "width": "390px",
+            "layout": "Single-column stacked link lists with centered legal notes"
+          }
+        }
+      },
+      {
+        "id": "form-field",
+        "name": "Form Field",
+        "category": "Forms",
+        "file": "css/components/form-field.css",
+        "js": null,
+        "comment": "Campi di testo, select e textarea con etichette fluttuanti e messaggi di errore",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 601px",
+            "width": "360px",
+            "layout": "Standard 44px height input with subtle border"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 600px",
+            "width": "100% (340px)",
+            "layout": "48px touch-optimized height with 16px font to prevent mobile zoom"
+          }
+        }
+      },
+      {
+        "id": "header",
+        "name": "Header",
+        "category": "Layout",
+        "file": "css/components/header.css",
+        "js": "js/components/header.js",
+        "comment": "Barra superiore con logo, indirizzo di consegna, ricerca, account e carrello",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 72rem (1152px)",
+            "width": "1280px",
+            "layout": "Full topbar with logo, address chip, search bar, user pill & cart pill"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 48rem (768px)",
+            "width": "390px",
+            "layout": "Compact mobile header with logo, address indicator and quick icons"
+          }
+        }
+      },
+      {
+        "id": "hero",
+        "name": "Hero",
+        "category": "Marketing",
+        "file": "css/components/hero.css",
+        "js": null,
+        "comment": "Banner promozionale di benvenuto ed elemento visivo di attacco",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 601px",
+            "width": "1280px",
+            "layout": "Wide horizontal hero banner with side illustration and CTA"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 37.5rem (600px)",
+            "width": "390px",
+            "layout": "Stacked vertical layout with compact typography and full-width CTA"
+          }
+        }
+      },
+      {
+        "id": "login",
+        "name": "Login",
+        "category": "Auth",
+        "file": "css/components/login.css",
+        "js": "js/components/login.js",
+        "comment": "Form di autenticazione e inserimento codice OTP",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 601px",
+            "width": "400px",
+            "layout": "Centered card modal dialog"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 600px",
+            "width": "390px",
+            "layout": "Bottom-sheet modal card with sticky submit action"
+          }
+        }
+      },
+      {
+        "id": "notice",
+        "name": "Notice",
+        "category": "Feedback",
+        "file": "css/components/notice.css",
+        "js": null,
+        "comment": "Banner di notifica informativo, avviso ordine minimo o successo",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 601px",
+            "width": "640px",
+            "layout": "Horizontal banner with leading icon and optional dismiss button"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 600px",
+            "width": "360px",
+            "layout": "Stacked compact banner with wrapped action button"
+          }
+        }
+      },
+      {
+        "id": "pager",
+        "name": "Pager",
+        "category": "Navigation",
+        "file": "css/components/pager.css",
+        "js": null,
+        "comment": "Paginatore a pallini e frecce direzionali per gli shelf di prodotti",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 601px",
+            "width": "Hug content",
+            "layout": "Visible next/prev arrow buttons and active dot indicators"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 600px",
+            "width": "Hug content",
+            "layout": "Touch-friendly dot indicators without desktop arrow buttons"
+          }
+        }
+      },
+      {
+        "id": "product-card",
+        "name": "Product Card",
+        "category": "Catalog",
+        "file": "css/components/product-card.css",
+        "js": null,
+        "comment": "Card prodotto con immagine, badge stato, prezzo al kg, stima pezzo e stepper",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 64.01rem",
+            "width": "220px",
+            "layout": "4-5 column grid card with hover elevation and detailed metadata"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 64rem",
+            "width": "170px",
+            "layout": "2-column grid card with touch stepper and compact price font"
+          }
+        }
+      },
+      {
+        "id": "product-shelf",
+        "name": "Product Shelf",
+        "category": "Catalog",
+        "file": "css/components/product-shelf.css",
+        "js": null,
+        "comment": "Fila orizzontale o carosello di card prodotto con intestazione reparto",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 64.01rem",
+            "width": "1280px",
+            "layout": "Track displaying 4 products visible per page with desktop pager"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 37.5rem (600px)",
+            "width": "390px",
+            "layout": "Track displaying 2 products visible per page with touch momentum scroll"
+          }
+        }
+      },
+      {
+        "id": "qty-stepper",
+        "name": "Qty Stepper",
+        "category": "Actions",
+        "file": "css/components/qty-stepper.css",
+        "js": null,
+        "comment": "Selettore quantita (+ / -) con indicatore numerico e stima peso",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 601px",
+            "width": "120px",
+            "layout": "Compact pill stepper with 40px height and hover transitions"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 600px",
+            "width": "130px",
+            "layout": "Enlarged touch stepper with 48px hitboxes for finger tapping"
+          }
+        }
+      },
+      {
+        "id": "row",
+        "name": "Row",
+        "category": "Cart & Checkout",
+        "file": "css/components/row.css",
+        "js": null,
+        "comment": "Riga prodotto nel carrello con miniatura, titolo, stepper e totale",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 601px",
+            "width": "560px",
+            "layout": "Single horizontal flex row (thumbnail, specs, stepper, price, remove)"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 600px",
+            "width": "360px",
+            "layout": "Wrapped multi-line flex row with stepper and price on the second row"
+          }
+        }
+      },
+      {
+        "id": "search-bar",
+        "name": "Search Bar",
+        "category": "Search",
+        "file": "css/components/search-bar.css",
+        "js": null,
+        "comment": "Barra di ricerca catalogo con pulsante di submit e suggerimenti",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 601px",
+            "width": "480px",
+            "layout": "Integrated inline header search bar with dropdown suggest"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 600px",
+            "width": "100% (360px)",
+            "layout": "Full-width dedicated search input or overlay modal"
+          }
+        }
+      },
+      {
+        "id": "sold-out-dialog",
+        "name": "Sold Out Dialog",
+        "category": "Modals & Drawers",
+        "file": "css/components/sold-out-dialog.css",
+        "js": "js/components/soldOutDialog.js",
+        "comment": "Modale avviso prodotti esauriti con lista sostituzioni consigliate",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 601px",
+            "width": "520px",
+            "layout": "Centered modal dialog with actions row (Torna al carrello / Continua)"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 37.5rem (600px)",
+            "width": "390px",
+            "layout": "Bottom-sheet modal drawer with stacked full-width action buttons"
+          }
+        }
+      },
+      {
+        "id": "status-tag",
+        "name": "Status Tag",
+        "category": "Feedback",
+        "file": "css/components/status-tag.css",
+        "js": null,
+        "comment": "Tag di stato disponibilita (Disponibile, Gia comprato, Esaurito, Da scegliere)",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 601px",
+            "width": "Hug content",
+            "layout": "Compact pill tag with 12px caption typography"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 600px",
+            "width": "Hug content",
+            "layout": "High-contrast legible touch badge with 13px font"
+          }
+        }
+      },
+      {
+        "id": "substitute-picker",
+        "name": "Substitute Picker",
+        "category": "Modals & Drawers",
+        "file": "css/components/substitute-picker.css",
+        "js": "js/components/substitutePicker.js",
+        "comment": "Modale di selezione del prodotto alternativo per articoli esauriti",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 64.01rem",
+            "width": "540px",
+            "layout": "Centered modal dialog with 2-column alternative cards comparison"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 37.5rem (600px)",
+            "width": "390px",
+            "layout": "Bottom sheet picker with single-column vertical alternative list"
+          }
+        }
+      },
+      {
+        "id": "toast",
+        "name": "Toast",
+        "category": "Feedback",
+        "file": "css/components/toast.css",
+        "js": null,
+        "comment": "Notifica a comparsa temporanea con link Annulla",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 601px",
+            "width": "360px",
+            "layout": "Floating notification pill anchored to bottom-left corner"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 600px",
+            "width": "calc(100% - 32px)",
+            "layout": "Centered bottom floating banner positioned above mobile navigation"
+          }
+        }
+      },
+      {
+        "id": "total-bar",
+        "name": "Total Bar",
+        "category": "Cart & Checkout",
+        "file": "css/components/total-bar.css",
+        "js": null,
+        "comment": "Barra totale spesa con progress bar soglia minima 15 € e pulsante checkout",
+        "variants": {
+          "Desktop": {
+            "breakpoint": "min-width: 601px",
+            "width": "320px",
+            "layout": "Right sidebar card widget with subtotal, min-order progress and CTA"
+          },
+          "Mobile": {
+            "breakpoint": "max-width: 37.5rem (600px)",
+            "width": "100% (390px)",
+            "layout": "Fixed sticky bottom bar with threshold warning and full-width checkout CTA"
+          }
+        }
+      }
+    ],
+    "updatedAt": "2026-12-14T16:11:55.501Z"
   }
 }

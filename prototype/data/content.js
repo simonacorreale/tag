@@ -192,7 +192,7 @@
       },
       {
         "q": "C’è un minimo d’ordine per la consegna?",
-        "a": "Nessun minimo d'ordine. Puoi fare sia la spesa completa per tutta la settimana, sia ordinare pochi ingredienti freschi dell'ultimo minuto per il pranzo o la cena."
+        "a": "Il minimo d'ordine per la consegna a domicilio è di 15,00 €. Puoi fare la spesa aggiungendo qualsiasi prodotto del catalogo fino al raggiungimento di questa soglia."
       }
     ]
   },
@@ -319,6 +319,11 @@
     "total": "Totale",
     "confirm": "Prenota la consegna",
     "confirmDisabled": "Serve almeno un prodotto disponibile per confermare.",
+    "minOrderNotice": "Minimo d'ordine: {minOrder}",
+    "minOrderMissing": "Mancano {missing} per raggiungere il minimo d'ordine ({minOrder})",
+    "minOrderReached": "Minimo d'ordine ({minOrder}) raggiunto",
+    "minOrderHint": "Il minimo d'ordine per la consegna a domicilio è di {minOrder}.",
+    "minOrderReason": "Serve una spesa di almeno {minOrder} per procedere con l'ordine (mancano {missing}).",
     "soldOutNow": "{name} è appena terminato: lo abbiamo escluso dal totale.",
     "soldOutOpen": "Vedi carrello",
     "soldOutConfirm": {

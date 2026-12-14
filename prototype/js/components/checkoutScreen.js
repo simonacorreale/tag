@@ -59,6 +59,19 @@
         ];
       }
 
+      const minOrder = state.data?.delivery?.minOrder ?? 15;
+      const subtotal = cartTotal(lines);
+      if (subtotal < minOrder) {
+        return [
+          h('h1', { id: 'screen-title', tabindex: '-1' }, t('nav.checkout')),
+          h('sc-empty-state', {
+            text: `Il minimo d'ordine per la consegna a domicilio è di ${money(minOrder)}. Il tuo carrello attuale è di ${money(subtotal)}: mancano ${money(minOrder - subtotal)} per procedere con l'ordine.`,
+            actionLabel: 'Aggiungi prodotti dal catalogo',
+            actionHref: '#/catalogo'
+          }),
+        ];
+      }
+
       return [
         this.renderSteps(step === 'delivery' ? 0 : 1),
         h('div', { class: 'checkout__layout' },

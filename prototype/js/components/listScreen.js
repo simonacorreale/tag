@@ -113,6 +113,18 @@
               this.update();
               announce(`Voce «${itemToRemove}» rimossa dalla lista.`);
             },
+            'onlist-item-resolved': (e) => {
+              const { item, product } = e.detail || {};
+              if (!item || !product) return;
+              const r = results?.find((res) => res.item === item);
+              if (r) {
+                r.productId = product.id;
+                r.product = product;
+                r.qty = 1;
+                addedProductIds.push({ id: product.id, qty: 1 });
+              }
+              this.update();
+            },
           },
             h('div', { class: 'list-results__head' },
               h('h2', { id: 'list-results-title', tabindex: '-1' }, t('list.resultsTitle')),

@@ -171,6 +171,15 @@
   justify-content: center;
 }
 
+.sidecart__reason {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-soldout-text);
+  text-align: center;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
 /* Floating Action Button (FAB) for mobile & responsive view */
 .catalog-fab {
   display: none;

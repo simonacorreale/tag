@@ -26,8 +26,31 @@
             h('p', { class: 'row__missing-hint' },
               'Alimento non presente nella lista automatica. Se nessuna alternativa viene selezionata, puoi procedere con la rimozione del prodotto.'),
             h('div', { class: 'row__missing-actions' },
-              h('a', { class: 'btn btn--outline btn--sm', href: searchHref(item) },
-                `${t('list.chooseLink')} alternativa «${item}»`),
+              h('button', {
+                class: 'btn btn--outline btn--sm',
+                type: 'button',
+                id: `alt-item-${item.replace(/\s+/g, '-')}`,
+                onclick: () => {
+                  const picker = document.querySelector('sc-substitute-picker');
+                  if (picker) {
+                    picker.openForList(item, {
+                      opener: `alt-item-${item.replace(/\s+/g, '-')}`,
+                      onChoose: (chosenProduct) => {
+                        this.dispatchEvent(new CustomEvent('list-item-resolved', {
+                          bubbles: true,
+                          detail: { item, product: chosenProduct },
+                        }));
+                      },
+                      onRemove: () => {
+                        this.dispatchEvent(new CustomEvent('list-remove-item', {
+                          bubbles: true,
+                          detail: { item },
+                        }));
+                      },
+                    });
+                  }
+                },
+              }, `Cerca alternativa «${item}»`),
               h('button', {
                 class: 'btn btn--remove-action btn--sm',
                 type: 'button',

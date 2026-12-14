@@ -66,6 +66,8 @@
           onclick: () => this.close(),
         }, icon('✕')));
 
+      const minOrder = state.data?.delivery?.minOrder ?? 15;
+
       if (lines.length === 0) {
         return [
           head,
@@ -73,6 +75,9 @@
             h('div', { class: 'cart-drawer__empty' },
               h('p', { class: 'cart-drawer__empty-title' }, t('cart.empty')),
               h('p', { class: 'cart-drawer__empty-hint' }, 'Ricorda che puoi anche procedere con la scrittura della tua lista della spesa a mano libera.'),
+              h('div', { class: 'cart-min-order cart-min-order--empty-info' },
+                h('span', { class: 'cart-min-order__icon' }, 'ⓘ'),
+                h('span', {}, `Minimo d'ordine per la consegna: ${App.dom.money(minOrder)}`)),
               h('div', { class: 'cart-drawer__empty-actions' },
                 h('a', {
                   class: 'btn',

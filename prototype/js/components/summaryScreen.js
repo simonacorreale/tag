@@ -39,7 +39,7 @@
         h('p', { class: 'summary-total' }, h('span', {}, t('summary.total')), h('strong', {}, money(subtotal + booking.fee))),
         h('button', {
           class: 'btn btn--primary', type: 'button', id: 'new-order',
-          onclick: () => { resetSession(); resetList(); location.hash = '#/lista'; },
+          onclick: () => { resetSession(); resetList(); location.hash = '#/catalogo'; },
         }, t('summary.newOrder')),
       ];
     }

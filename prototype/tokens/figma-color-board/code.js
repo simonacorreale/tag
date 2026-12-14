@@ -8,7 +8,9 @@
 // Dimensions variables, text styles, fill/hug sizing so components stretch with their container.
 
 const RECIPE_VERSION = '2';
-const GENERIC_VERSION = '1';
+const GENERIC_VERSION = '2';
+
+let CURRENT_COMMAND = figma.command || 'open';
 
 figma.showUI(__html__, { width: 560, height: 780, themeColors: true, title: 'Design system · Spesa a casa' });
 
@@ -59,8 +61,43 @@ async function init(data) {
   ROLE = Object.fromEntries(data.roles.map((r) => [r.name, r]));
   const stored = await figma.clientStorage.getAsync('autoCreate');
   const auto = stored === undefined ? true : !!stored;
-  post({ type: 'auto', value: auto });
+  post({ type: 'auto', value: auto, command: CURRENT_COMMAND });
   const items = await sendStatus();
+
+  if (CURRENT_COMMAND === 'generate-all' || CURRENT_COMMAND === 'generate-desktop' || CURRENT_COMMAND === 'generate-mobile') {
+    const dev = CURRENT_COMMAND === 'generate-desktop' ? 'desktop' : CURRENT_COMMAND === 'generate-mobile' ? 'mobile' : 'both';
+    BUSY = true; post({ type: 'busy', value: true });
+    try {
+      log(`Esecuzione comando "${CURRENT_COMMAND}"…`);
+      const res = await generate({ colors: true, dims: true, styles: true, foundations: true, components: true, device: dev });
+      post({ type: 'done', text: res });
+    } catch (e) { post({ type: 'error', text: e.message || String(e) }); }
+    BUSY = false; post({ type: 'busy', value: false });
+    await sendStatus();
+    CURRENT_COMMAND = 'open';
+    return;
+  }
+  if (CURRENT_COMMAND === 'create-missing') {
+    BUSY = true; post({ type: 'busy', value: true });
+    try {
+      post({ type: 'done', text: await buildWhere('missing') });
+    } catch (e) { post({ type: 'error', text: e.message || String(e) }); }
+    BUSY = false; post({ type: 'busy', value: false });
+    await sendStatus();
+    CURRENT_COMMAND = 'open';
+    return;
+  }
+  if (CURRENT_COMMAND === 'update-changed') {
+    BUSY = true; post({ type: 'busy', value: true });
+    try {
+      post({ type: 'done', text: await buildWhere('changed') });
+    } catch (e) { post({ type: 'error', text: e.message || String(e) }); }
+    BUSY = false; post({ type: 'busy', value: false });
+    await sendStatus();
+    CURRENT_COMMAND = 'open';
+    return;
+  }
+
   const missing = items.filter((i) => i.state === 'missing');
   if (auto && missing.length) {
     BUSY = true; post({ type: 'busy', value: true });
@@ -611,29 +648,38 @@ const DEPS = {
   'product-card': ['status-tag', 'qty-stepper', 'button'],
   row: ['status-tag', 'qty-stepper'],
   'total-bar': ['button'],
-  'empty-state': ['button']
+  'empty-state': ['button'],
+  'catalog-sidecart': ['button', 'total-bar', 'row'],
+  'cart-drawer': ['button', 'total-bar', 'row'],
+  'sold-out-dialog': ['button', 'status-tag'],
+  'substitute-picker': ['button', 'product-card'],
+  checkout: ['button', 'total-bar']
 };
 
 const RECIPES = {
   async button(ct, spec) {
-    await variants(ct, 'Icon button', ['Default', 'Hover', 'Disabled'].map((st) => ({ p: { State: st }, b: async (c) => {
-      const tap = sizePx('tap-size');
+    await variants(ct, 'Icon button', ['Desktop', 'Mobile'].flatMap((dev) => ['Default', 'Hover', 'Disabled'].map((st) => ({ dev, st }))).map(({ dev, st }) => ({ p: { Device: dev, State: st }, b: async (c) => {
+      const isMobile = dev === 'Mobile';
+      const tap = isMobile ? sizePx('cta-height') || 48 : sizePx('tap-size') || 44;
       box(c, { dir: 'H', justify: 'CENTER', align: 'CENTER', radius: 'pill', fill: st === 'Hover' ? 'border' : null, w: tap, h: tap });
-      bind(c, 'width', D['size/tap-size']); bind(c, 'height', D['size/tap-size']);
+      bind(c, 'width', isMobile ? D['size/cta-height'] : D['size/tap-size']); bind(c, 'height', isMobile ? D['size/cta-height'] : D['size/tap-size']);
       add(c, await text('+', 'Icon/Large', st === 'Disabled' ? 'disabled-text' : 'primary', { name: 'Icon' }));
       if (st === 'Disabled') c.opacity = 0.6;
-    } })), { props: [['TEXT', 'Icon', '+']], desc: '44px · stepper e rimozione', css: (p) => ({ '': { Default: '.btn--icon', Hover: '.btn--icon:hover', Disabled: '.btn--icon:disabled' }[p.State] }) });
+    } })), { props: [['TEXT', 'Icon', '+']], desc: '44px/48px · stepper e rimozione', css: (p) => ({ '': { Default: '.btn--icon', Hover: '.btn--icon:hover', Disabled: '.btn--icon:disabled' }[p.State] }) });
     const defs = [];
-    for (const type of ['Primary', 'Secondary']) for (const st of ['Default', 'Hover', 'Focus', 'Disabled']) defs.push({ type, st });
-    for (const st of ['Default', 'Hover', 'Focus']) defs.push({ type: 'Link', st });
-    await variants(ct, 'Button', defs.map(({ type, st }) => ({ p: { Type: type, State: st }, b: async (c) => {
+    for (const dev of ['Desktop', 'Mobile']) {
+      for (const type of ['Primary', 'Secondary']) for (const st of ['Default', 'Hover', 'Focus', 'Disabled']) defs.push({ dev, type, st });
+      for (const st of ['Default', 'Hover', 'Focus']) defs.push({ dev, type: 'Link', st });
+    }
+    await variants(ct, 'Button', defs.map(({ dev, type, st }) => ({ p: { Device: dev, Type: type, State: st }, b: async (c) => {
       const link = type === 'Link';
+      const isMobile = dev === 'Mobile';
       let fill = null, border = null, color, dash;
       if (st === 'Disabled') { fill = 'disabled-bg'; border = 'border-strong'; color = 'disabled-text'; dash = [4, 4]; }
       else if (type === 'Primary') { fill = st === 'Hover' ? 'primary-hover' : 'primary'; border = fill; color = 'primary-text'; }
       else if (type === 'Secondary') { fill = st === 'Hover' ? 'surface-alt' : 'surface'; border = 'border-strong'; color = 'primary'; }
       else color = st === 'Hover' ? 'primary-hover' : 'primary';
-      box(c, { dir: 'H', justify: 'CENTER', align: 'CENTER', gap: 2, pad: link ? [1, 2] : [0, 5], radius: 'pill', fill, stroke: st === 'Focus' ? 'focus' : border, sw: st === 'Focus' ? 3 : 1, dash, minH: link ? null : 'tap-size' });
+      box(c, { dir: 'H', justify: 'CENTER', align: 'CENTER', gap: 2, pad: link ? [1, 2] : [0, isMobile ? 6 : 5], radius: 'pill', fill, stroke: st === 'Focus' ? 'focus' : border, sw: st === 'Focus' ? 3 : 1, dash, minH: link ? null : (isMobile ? 'cta-height' : 'tap-size'), w: isMobile ? 320 : null });
       if (st === 'Focus') c.strokeAlign = 'OUTSIDE';
       add(c, await text('Aggiungi', 'Body/Strong', color, { name: 'Label' }));
       if (link) c.findOne((n) => n.name === 'Label').textDecoration = 'UNDERLINE';
@@ -642,22 +688,27 @@ const RECIPES = {
 
   async 'status-tag'(ct, spec) {
     const TAGS = [['Disponibile', '✓ Disponibile', 'ok'], ['Già comprato', '✓ Già comprato', 'bought'], ['Esaurito', '⊘ Esaurito', 'soldout'], ['Da scegliere', '? Da scegliere', 'todo']];
-    await variants(ct, 'Status tag', TAGS.map(([st, label, k]) => ({ p: { Status: st }, b: async (c) => {
-      box(c, { dir: 'H', gap: 1, pad: [1, 3], radius: 'pill', fill: k + '-bg' });
-      add(c, await text(label, 'Meta/Strong', k + '-text', { name: 'Label' }));
+    const defs = [];
+    for (const dev of ['Desktop', 'Mobile']) for (const [st, label, k] of TAGS) defs.push({ dev, st, label, k });
+    await variants(ct, 'Status tag', defs.map(({ dev, st, label, k }) => ({ p: { Device: dev, Status: st }, b: async (c) => {
+      box(c, { dir: 'H', gap: 1, pad: dev === 'Mobile' ? [1, 3] : [1, 3], radius: 'pill', fill: k + '-bg' });
+      add(c, await text(label, dev === 'Mobile' ? 'Meta/Strong' : 'Caption', k + '-text', { name: 'Label' }));
     } })), { desc: spec.comment, css: (p) => ({ '': '.tag--' + { Disponibile: 'ok', 'Già comprato': 'bought', Esaurito: 'soldout', 'Da scegliere': 'todo' }[p.Status] }) });
   },
 
   async chip(ct, spec) {
-    const chip = await variants(ct, 'Chip', ['Default', 'Hover'].map((st) => ({ p: { State: st }, b: async (c) => {
-      box(c, { dir: 'H', gap: 2, pad: [0, 2, 0, 4], radius: 'pill', fill: st === 'Hover' ? 'surface' : 'ok-bg', stroke: 'primary', minH: 'tap-size' });
+    const defs = [];
+    for (const dev of ['Desktop', 'Mobile']) for (const st of ['Default', 'Hover']) defs.push({ dev, st });
+    const chip = await variants(ct, 'Chip', defs.map(({ dev, st }) => ({ p: { Device: dev, State: st }, b: async (c) => {
+      const isMobile = dev === 'Mobile';
+      box(c, { dir: 'H', gap: 2, pad: isMobile ? [0, 3, 0, 4] : [0, 2, 0, 4], radius: 'pill', fill: st === 'Hover' ? 'surface' : 'ok-bg', stroke: 'primary', minH: isMobile ? 'cta-height' : 'tap-size' });
       add(c, await text('Biologico', 'Meta/Strong', 'primary', { name: 'Label' }));
       const x = add(c, F('Rimuovi', { dir: 'H', justify: 'CENTER', align: 'CENTER', w: 28, h: 28 }));
       add(x, await text('×', 'Icon/Large', 'primary'));
     } })), { props: [['TEXT', 'Label', 'Biologico']], desc: spec.comment, css: (p) => ({ '': p.State === 'Hover' ? '.chip:hover' : '.chip', Rimuovi: '.chip__x' }) });
     await single(ct, 'Chips (lista)', async (c) => {
       box(c, { dir: 'H', gap: 2, wrap: true, w: 480 });
-      for (const l of ['Biologico', 'Senza glutine', 'Sotto 3 €']) add(c, inst(chip, { Label: l }));
+      for (const l of ['Biologico', 'Senza glutine', 'Sotto 3 €']) add(c, inst(chip, { Device: 'Desktop', Label: l }));
     }, { desc: 'Riga di chip: va a capo quando lo spazio finisce' });
   },
 
@@ -667,32 +718,41 @@ const RECIPES = {
       box(c, { dir: 'H', pad: [1, 3], radius: 'pill', fill: 'highlight' });
       add(c, await text('circa 400 g · € 1,99', 'Meta/Strong', 'highlight-text', { name: 'Testo' }));
     }, { props: [['TEXT', 'Testo', 'circa 400 g · € 1,99']], desc: 'Stima "circa" (PRE-08)', css: { '': '.stepper__estimate' } });
-    await variants(ct, 'Quantity stepper', ['Default', 'Min'].map((st) => ({ p: { State: st }, b: async (c) => {
+    const defs = [];
+    for (const dev of ['Desktop', 'Mobile']) for (const st of ['Default', 'Min']) defs.push({ dev, st });
+    await variants(ct, 'Quantity stepper', defs.map(({ dev, st }) => ({ p: { Device: dev, State: st }, b: async (c) => {
+      const isMobile = dev === 'Mobile';
       box(c, { dir: 'H', gap: 2, align: 'CENTER' });
-      const ctr = add(c, F('Controlli', { dir: 'H', radius: 'pill', fill: 'surface-alt', align: 'CENTER' }));
-      add(ctr, inst(iconBtn, { State: st === 'Min' ? 'Disabled' : 'Default', Icon: '−' })).name = 'Meno';
+      const ctr = add(c, F('Controlli', { dir: 'H', radius: 'pill', fill: 'surface-alt', align: 'CENTER', h: isMobile ? 48 : 40 }));
+      add(ctr, inst(iconBtn, { Device: dev, State: st === 'Min' ? 'Disabled' : 'Default', Icon: '−' })).name = 'Meno';
       const val = add(ctr, F('Quantità', { dir: 'H', justify: 'CENTER', align: 'CENTER' }));
-      val.minWidth = 40;
+      val.minWidth = isMobile ? 48 : 40;
       add(val, await text('400 g', 'Body/Bold', 'text', { name: 'Valore' }));
-      add(ctr, inst(iconBtn, { Icon: '+' })).name = 'Più';
+      add(ctr, inst(iconBtn, { Device: dev, Icon: '+' })).name = 'Più';
       add(c, inst(estimate)).name = 'Stima';
     } })), { props: [['TEXT', 'Valore', '400 g'], ['BOOLEAN', 'Stima', true]], desc: spec.comment, css: () => ({ '': '.stepper', Controlli: '.stepper__controls', 'Quantità': '.stepper__value' }) });
   },
 
   async notice(ct, spec) {
-    await variants(ct, 'Notice', ['Info', 'Warning'].map((t) => ({ p: { Type: t }, b: async (c) => {
+    const defs = [];
+    for (const dev of ['Desktop', 'Mobile']) for (const t of ['Info', 'Warning']) defs.push({ dev, t });
+    await variants(ct, 'Notice', defs.map(({ dev, t }) => ({ p: { Device: dev, Type: t }, b: async (c) => {
       const w = t === 'Warning';
-      box(c, { pad: [3, 4], radius: 'sm', fill: w ? 'soldout-bg' : 'bought-bg', w: 400, minW: 240 });
+      const isMobile = dev === 'Mobile';
+      box(c, { pad: [3, 4], radius: 'sm', fill: w ? 'soldout-bg' : 'bought-bg', w: isMobile ? 360 : 540, minW: 240 });
       add(c, await text('2 prodotti della lista sono cambiati.', w ? 'Body/Strong' : 'Body/Default', w ? 'soldout-text' : 'bought-text', { name: 'Messaggio' }), 'FILL');
     } })), { props: [['TEXT', 'Messaggio', '2 prodotti della lista sono cambiati.']], desc: spec.comment, css: (p) => ({ '': p.Type === 'Warning' ? '.notice--warning' : '.notice' }) });
   },
 
   async 'form-field'(ct, spec) {
-    await variants(ct, 'Input', ['Default', 'Error'].map((st) => ({ p: { State: st }, b: async (c) => {
+    const defs = [];
+    for (const dev of ['Desktop', 'Mobile']) for (const st of ['Default', 'Error']) defs.push({ dev, st });
+    await variants(ct, 'Input', defs.map(({ dev, st }) => ({ p: { Device: dev, State: st }, b: async (c) => {
       const err = st === 'Error';
-      box(c, { gap: 1, w: 320, minW: 200 });
+      const isMobile = dev === 'Mobile';
+      box(c, { gap: 1, w: isMobile ? 340 : 360, minW: 200 });
       add(c, await text('Email', 'Meta/Strong', 'text', { name: 'Etichetta' }));
-      const field = add(c, F('Campo', { dir: 'H', align: 'CENTER', pad: [2, 3], radius: 'sm', fill: 'surface', stroke: err ? 'soldout-text' : 'border-strong', sw: err ? 2 : 1, minH: 'tap-size' }), 'FILL');
+      const field = add(c, F('Campo', { dir: 'H', align: 'CENTER', pad: [2, 3], radius: 'sm', fill: 'surface', stroke: err ? 'soldout-text' : 'border-strong', sw: err ? 2 : 1, minH: isMobile ? 'cta-height' : 'tap-size' }), 'FILL');
       add(field, await text('nome@esempio.it', 'Body/Default', 'text', { name: 'Valore' }), 'FILL');
       const e = add(c, await text('Controlla l’indirizzo: manca il dominio.', 'Body/Strong', 'soldout-text', { name: 'Errore' }), 'FILL');
       e.visible = err;
@@ -703,73 +763,97 @@ const RECIPES = {
     const tag = await dep('status-tag', 'Status tag');
     const stepper = await dep('qty-stepper', 'Quantity stepper');
     const button = await dep('button', 'Button');
-    await variants(ct, 'Product card', ['Disponibile', 'Nel carrello', 'Esaurito'].map((st) => ({ p: { State: st }, b: async (c) => {
+    const defs = [];
+    for (const dev of ['Desktop', 'Mobile']) for (const st of ['Disponibile', 'Nel carrello', 'Esaurito']) defs.push({ dev, st });
+    await variants(ct, 'Product card', defs.map(({ dev, st }) => ({ p: { Device: dev, State: st }, b: async (c) => {
       const sold = st === 'Esaurito', inCart = st === 'Nel carrello';
-      box(c, { gap: 0, radius: 'md', fill: 'surface', stroke: 'border', clip: true, w: 240, minW: 200 });
+      const isMobile = dev === 'Mobile';
+      box(c, { gap: 0, radius: 'md', fill: 'surface', stroke: 'border', clip: true, w: isMobile ? 175 : 240, minW: isMobile ? 160 : 200 });
       await fx(c, 'Elevation/Card');
       const media = add(c, F('Media', { pad: [2, 2, 0, 2] }), 'FILL');
-      const img = add(media, F('Immagine', { dir: 'H', justify: 'CENTER', align: 'CENTER', radius: 'sm', fill: 'surface-alt', h: 168 }), 'FILL');
-      const e = add(img, emoji('🍅', 64)); if (sold) e.opacity = 0.5;
+      const img = add(media, F('Immagine', { dir: 'H', justify: 'CENTER', align: 'CENTER', radius: 'sm', fill: 'surface-alt', h: isMobile ? 130 : 168 }), 'FILL');
+      const e = add(img, emoji('🍅', isMobile ? 48 : 64)); if (sold) e.opacity = 0.5;
       const tags = add(img, F('Tag', { dir: 'H', gap: 1 }));
       tags.layoutPositioning = 'ABSOLUTE'; tags.x = 8; tags.y = 8;
-      add(tags, inst(tag, { Status: sold ? 'Esaurito' : 'Disponibile' }));
-      const body = add(c, F('Contenuto', { gap: 1, pad: [3, 4, 4, 4] }), 'FILL');
+      add(tags, inst(tag, { Device: dev, Status: sold ? 'Esaurito' : 'Disponibile' }));
+      const body = add(c, F('Contenuto', { gap: 1, pad: isMobile ? [2, 3, 3, 3] : [3, 4, 4, 4] }), 'FILL');
       add(body, await text('Pomodori ramati', 'Body/Strong', 'text', { name: 'Nome' }), 'FILL');
       add(body, await text('Bio · 500 g', 'Meta/Default', 'text-muted', { name: 'Dettagli' }), 'FILL');
       const pr = add(body, F('Riga prezzo', { dir: 'H', gap: 2, align: 'BASELINE', wrap: true }), 'FILL');
       add(pr, await text('€ 2,49', 'Price/Default', 'text', { name: 'Prezzo' }));
       add(pr, await text('€ 4,98/kg', 'Meta/Default', 'text-muted', { name: 'Unità' }));
-      add(body, inst(stepper, { State: 'Default', Stima: false })).name = 'Stepper';
-      const act = add(body, F('Azioni', { gap: 1, pad: [3, 0, 0, 0] }), 'FILL');
+      add(body, inst(stepper, { Device: dev, State: 'Default', Stima: false })).name = 'Stepper';
+      const act = add(body, F('Azioni', { gap: 1, pad: [2, 0, 0, 0] }), 'FILL');
       if (inCart) add(act, await text('✓ Nel carrello', 'Meta/Strong', 'ok-text', { name: 'Nel carrello' }), 'FILL');
-      add(act, inst(button, sold ? { Type: 'Primary', State: 'Disabled', Label: 'Non disponibile' } : { Type: inCart ? 'Secondary' : 'Primary', Label: inCart ? 'Aggiungi ancora' : 'Aggiungi' }), 'FILL');
-      if (sold) add(act, await text('Esaurito oggi: torna disponibile domani.', 'Meta/Default', 'soldout-text', { name: 'Motivo' }), 'FILL');
+      add(act, inst(button, sold ? { Device: dev, Type: 'Primary', State: 'Disabled', Label: 'Non disponibile' } : { Device: dev, Type: inCart ? 'Secondary' : 'Primary', Label: inCart ? 'Aggiungi ancora' : 'Aggiungi' }), 'FILL');
+      if (sold) add(act, await text('Esaurito oggi.', 'Meta/Default', 'soldout-text', { name: 'Motivo' }), 'FILL');
     } })), { props: [['TEXT', 'Nome', 'Pomodori ramati'], ['TEXT', 'Dettagli', 'Bio · 500 g'], ['TEXT', 'Prezzo', '€ 2,49'], ['TEXT', 'Unità', '€ 4,98/kg'], ['BOOLEAN', 'Sfuso', true, 'Stepper']], desc: spec.comment, css: (p) => { const x = p.State === 'Esaurito' ? '.card--soldout ' : ''; return { '': p.State === 'Esaurito' ? '.card--soldout' : '.card', Immagine: x + '.card__image', Contenuto: x + '.card__body', Nome: x + '.card__name', Dettagli: x + '.card__meta', Prezzo: x + '.card__price', 'Unità': x + '.card__unit', Azioni: x + '.card__actions', 'Nel carrello': '.card__incart', Motivo: '.card__reason' }; } });
   },
 
   async row(ct, spec) {
     const tag = await dep('status-tag', 'Status tag');
     const stepper = await dep('qty-stepper', 'Quantity stepper');
-    await variants(ct, 'Cart row', ['Default', 'Esaurito'].map((st) => ({ p: { State: st }, b: async (c) => {
+    const defs = [];
+    for (const dev of ['Desktop', 'Mobile']) for (const st of ['Default', 'Esaurito']) defs.push({ dev, st });
+    await variants(ct, 'Cart row', defs.map(({ dev, st }) => ({ p: { Device: dev, State: st }, b: async (c) => {
       const sold = st === 'Esaurito';
-      box(c, { dir: 'H', gap: 3, pad: 3, radius: 'sm', fill: sold ? 'soldout-bg' : 'surface', stroke: sold ? 'soldout-text' : 'border', dash: sold ? [4, 4] : null, w: 600, minW: 320 });
+      const isMobile = dev === 'Mobile';
+      box(c, { dir: 'H', gap: 3, pad: 3, radius: 'sm', fill: sold ? 'soldout-bg' : 'surface', stroke: sold ? 'soldout-text' : 'border', dash: sold ? [4, 4] : null, w: isMobile ? 360 : 600, minW: isMobile ? 300 : 320 });
       const th = add(c, F('Miniatura', { dir: 'H', justify: 'CENTER', align: 'CENTER', radius: 'sm', fill: 'surface-alt', w: 48, h: 48 }));
       add(th, emoji('🍞', 28));
       const main = add(c, F('Testo', { gap: 1 }), 'FILL');
       add(main, await text('Pane casereccio', 'Body/Strong', 'text', { name: 'Nome' }), 'FILL');
       add(main, await text('500 g', 'Meta/Default', 'text-muted', { name: 'Dettagli' }), 'FILL');
-      if (sold) add(c, inst(tag, { Status: 'Esaurito' }));
-      else add(c, inst(stepper, { Stima: false }));
+      if (sold) add(c, inst(tag, { Device: dev, Status: 'Esaurito' }));
+      else add(c, inst(stepper, { Device: dev, Stima: false }));
       const price = add(c, F('Prezzo', { gap: 0, align: 'MAX' }));
-      price.minWidth = 88;
+      price.minWidth = isMobile ? 64 : 88;
       add(price, await text('€ 2,49', 'Body/Bold', 'text', { name: 'Prezzo', strike: sold }));
       add(price, await text('circa', 'Meta/Default', 'text-muted', { name: 'Stima' }));
     } })), { dir: 'V', props: [['TEXT', 'Nome', 'Pane casereccio'], ['TEXT', 'Dettagli', '500 g'], ['TEXT', 'Prezzo', '€ 2,49']], desc: spec.comment, css: (p) => { const x = p.State === 'Esaurito' ? '.row--soldout ' : ''; return { '': p.State === 'Esaurito' ? '.row--soldout' : '.row', Miniatura: x + '.row__thumb', Testo: x + '.row__main', Nome: x + '.row__name', Dettagli: x + '.row__meta', Prezzo: x + '.row__price', Stima: x + '.row__estimated' }; } });
   },
 
   async toast(ct, spec) {
-    await single(ct, 'Toast', async (c) => {
-      box(c, { dir: 'H', justify: 'SPACE_BETWEEN', align: 'CENTER', gap: 3, pad: [3, 4], radius: 'md', fill: 'text', w: 400, minW: 280 });
-      await fx(c, 'Elevation/Toast');
-      add(c, await text('Pomodori aggiunti al carrello', 'Body/Default', 'surface', { name: 'Messaggio' }), 'FILL');
-      add(c, await text('Annulla', 'Body/Strong', 'toast-link', { name: 'Azione', underline: true }));
-    }, { props: [['TEXT', 'Messaggio', 'Pomodori aggiunti al carrello'], ['TEXT', 'Azione', 'Annulla']], desc: spec.comment, css: { '': '.toast', Azione: '.toast .btn--link' } });
+    await variants(ct, 'Toast', [
+      { p: { Device: 'Desktop' }, b: async (c) => {
+        box(c, { dir: 'H', justify: 'SPACE_BETWEEN', align: 'CENTER', gap: 3, pad: [3, 4], radius: 'md', fill: 'text', w: 400, minW: 280 });
+        await fx(c, 'Elevation/Toast');
+        add(c, await text('Pomodori aggiunti al carrello', 'Body/Default', 'surface', { name: 'Messaggio' }), 'FILL');
+        add(c, await text('Annulla', 'Body/Strong', 'toast-link', { name: 'Azione', underline: true }));
+      } },
+      { p: { Device: 'Mobile' }, b: async (c) => {
+        box(c, { dir: 'H', justify: 'SPACE_BETWEEN', align: 'CENTER', gap: 3, pad: [3, 4], radius: 'md', fill: 'text', w: 358, minW: 280 });
+        await fx(c, 'Elevation/Toast');
+        add(c, await text('Pomodori aggiunti', 'Body/Default', 'surface', { name: 'Messaggio' }), 'FILL');
+        add(c, await text('Annulla', 'Body/Strong', 'toast-link', { name: 'Azione', underline: true }));
+      } }
+    ], { props: [['TEXT', 'Messaggio', 'Pomodori aggiunti al carrello'], ['TEXT', 'Azione', 'Annulla']], desc: spec.comment, css: () => ({ '': '.toast', Azione: '.toast .btn--link' }) });
   },
 
   async 'empty-state'(ct, spec) {
     const button = await dep('button', 'Button');
-    await single(ct, 'Empty state', async (c) => {
-      box(c, { gap: 4, pad: [6, 5], align: 'CENTER', radius: 'md', fill: 'surface', stroke: 'border', w: 400, minW: 240 });
-      add(c, await text('La tua lista è vuota.', 'Body/Default', 'text', { name: 'Messaggio', center: true }), 'FILL');
-      add(c, inst(button, { Label: 'Vai al catalogo' })).name = 'Azione';
-    }, { props: [['TEXT', 'Messaggio', 'La tua lista è vuota.'], ['BOOLEAN', 'Azione', true]], desc: spec.comment, css: { '': '.empty' } });
+    await variants(ct, 'Empty state', [
+      { p: { Device: 'Desktop' }, b: async (c) => {
+        box(c, { gap: 4, pad: [6, 5], align: 'CENTER', radius: 'md', fill: 'surface', stroke: 'border', w: 480, minW: 240 });
+        add(c, await text('La tua lista è vuota.', 'Body/Default', 'text', { name: 'Messaggio', center: true }), 'FILL');
+        add(c, inst(button, { Device: 'Desktop', Label: 'Vai al catalogo' })).name = 'Azione';
+      } },
+      { p: { Device: 'Mobile' }, b: async (c) => {
+        box(c, { gap: 3, pad: [4, 4], align: 'CENTER', radius: 'md', fill: 'surface', stroke: 'border', w: 340, minW: 240 });
+        add(c, await text('La tua lista è vuota.', 'Body/Default', 'text', { name: 'Messaggio', center: true }), 'FILL');
+        add(c, inst(button, { Device: 'Mobile', Label: 'Vai al catalogo' })).name = 'Azione';
+      } }
+    ], { props: [['TEXT', 'Messaggio', 'La tua lista è vuota.'], ['BOOLEAN', 'Azione', true]], desc: spec.comment, css: () => ({ '': '.empty' }) });
   },
 
   async 'total-bar'(ct, spec) {
     const button = await dep('button', 'Button');
-    await variants(ct, 'Total bar', ['Default', 'Disabled'].map((st) => ({ p: { State: st }, b: async (c) => {
+    const defs = [];
+    for (const dev of ['Desktop', 'Mobile']) for (const st of ['Default', 'Disabled']) defs.push({ dev, st });
+    await variants(ct, 'Total bar', defs.map(({ dev, st }) => ({ p: { Device: dev, State: st }, b: async (c) => {
       const dis = st === 'Disabled';
-      box(c, { dir: 'H', justify: 'SPACE_BETWEEN', align: 'CENTER', gap: 3, pad: [3, 4], fill: 'surface', w: 720, minW: 320 });
+      const isMobile = dev === 'Mobile';
+      box(c, { dir: 'H', justify: 'SPACE_BETWEEN', align: 'CENTER', gap: 3, pad: isMobile ? [3, 4] : [3, 4], fill: 'surface', w: isMobile ? 390 : 720, minW: 320 });
       c.layoutWrap = 'WRAP'; sp(c, 'counterAxisSpacing', 3);
       sideStroke(c, 'border', 'Top');
       await fx(c, 'Elevation/Total bar');
@@ -777,9 +861,9 @@ const RECIPES = {
       add(tot, await text('Totale (circa)', 'Body/Default', 'text', { name: 'Etichetta' }));
       add(tot, await text('€ 42,30', 'Price/Default', 'text', { name: 'Importo' }));
       const act = add(c, F('Azione', { gap: 1, align: 'MAX' }));
-      const cta = add(act, inst(button, dis ? { State: 'Disabled', Label: 'Conferma ordine' } : { Label: 'Conferma ordine' }));
+      const cta = add(act, inst(button, dis ? { Device: dev, State: 'Disabled', Label: 'Conferma ordine' } : { Device: dev, Label: 'Conferma ordine' }));
       minH(cta, 'cta-height'); sp(cta, 'paddingLeft', 6); sp(cta, 'paddingRight', 6);
-      if (dis) add(act, await text('Tutti i prodotti sono esauriti.', 'Meta/Default', 'soldout-text', { name: 'Motivo' }));
+      if (dis) add(act, await text('Minimo d’ordine non raggiunto (15,00 €).', 'Meta/Default', 'soldout-text', { name: 'Motivo' }));
     } })), { dir: 'V', props: [['TEXT', 'Etichetta', 'Totale (circa)'], ['TEXT', 'Importo', '€ 42,30']], desc: spec.comment, css: () => ({ '': '.totalbar', Totale: '.totalbar__total', Azione: '.totalbar__action' }) });
   },
 
@@ -795,27 +879,179 @@ const RECIPES = {
       add(c, await text('Catalogo', cur ? 'Body/Bold' : 'Body/Medium', cur ? 'ok-text' : 'text', { name: 'Label', underline: cur }));
       add(c, inst(badge)).name = 'Badge';
     } })), { props: [['TEXT', 'Label', 'Catalogo'], ['BOOLEAN', 'Badge', false]], desc: 'Voce corrente: sfondo, grassetto e sottolineatura (PRE-02)', css: (p) => ({ '': { Default: '.nav a', Hover: '.nav a:hover', Current: '.nav a[aria-current="page"]' }[p.State] }) });
-    await single(ct, 'Top bar', async (c) => {
-      box(c, { gap: 0, fill: 'surface', w: 1024, minW: 360 });
-      sideStroke(c, 'border', 'Bottom');
-      const main = add(c, F('Riga principale', { dir: 'H', gap: 4, pad: [3, 4], align: 'CENTER' }), 'FILL');
-      const la = logoAsset();
-    if (la) {
-      const logo = add(main, inst(await dep(la.id, assetName(la))));
-      logo.name = 'Marchio';
-      logo.rescale(sizePx('logo-height') / logo.height);
-    } else add(main, await text(DATA.brand && DATA.brand.logoAlt ? DATA.brand.logoAlt : 'Spesa a casa', 'Display/H1', 'text', { name: 'Marchio' }));
-      const search = add(main, F('Ricerca', { dir: 'H', gap: 2, pad: [0, 4], radius: 'pill', fill: 'bg', minH: 'tap-size', align: 'CENTER' }), 'FILL');
-      add(search, await text('Cerca nel catalogo', 'Body/Default', 'text-muted', { name: 'Segnaposto' }), 'FILL');
-      const cart = add(main, F('Carrello', { dir: 'H', gap: 2, pad: [0, 3], radius: 'pill', stroke: 'border-strong', minH: 'tap-size', align: 'CENTER' }));
-      add(cart, await text('€ 42,30', 'Body/Strong', 'text', { name: 'Totale carrello' }));
-      add(cart, inst(badge));
-      const nav = add(c, F('Navigazione', { dir: 'H', gap: 1, pad: [1, 4], align: 'CENTER', wrap: true }), 'FILL');
-      sideStroke(nav, 'border', 'Top');
-      add(nav, inst(navItem, { State: 'Current', Label: 'Crea la tua lista' }));
-      add(nav, inst(navItem, { Label: 'Catalogo' }));
-      add(nav, inst(navItem, { Label: 'Carrello', Badge: true }));
-    }, { props: [['TEXT', 'Totale carrello', '€ 42,30']], desc: spec.comment, css: { '': '.topbar', 'Riga principale': '.topbar__main', Marchio: '.brand', Navigazione: '.topbar__nav' } });
+    await variants(ct, 'Top bar', [
+      { p: { Device: 'Desktop' }, b: async (c) => {
+        box(c, { gap: 0, fill: 'surface', w: 1024, minW: 360 });
+        sideStroke(c, 'border', 'Bottom');
+        const main = add(c, F('Riga principale', { dir: 'H', gap: 4, pad: [3, 4], align: 'CENTER' }), 'FILL');
+        const la = logoAsset();
+        if (la) {
+          const logo = add(main, inst(await dep(la.id, assetName(la))));
+          logo.name = 'Marchio';
+          logo.rescale(sizePx('logo-height') / logo.height);
+        } else add(main, await text(DATA.brand && DATA.brand.logoAlt ? DATA.brand.logoAlt : 'Spesa a casa', 'Display/H1', 'text', { name: 'Marchio' }));
+        const search = add(main, F('Ricerca', { dir: 'H', gap: 2, pad: [0, 4], radius: 'pill', fill: 'bg', minH: 'tap-size', align: 'CENTER' }), 'FILL');
+        add(search, await text('Cerca nel catalogo', 'Body/Default', 'text-muted', { name: 'Segnaposto' }), 'FILL');
+        const cart = add(main, F('Carrello', { dir: 'H', gap: 2, pad: [0, 3], radius: 'pill', stroke: 'border-strong', minH: 'tap-size', align: 'CENTER' }));
+        add(cart, await text('€ 42,30', 'Body/Strong', 'text', { name: 'Totale carrello' }));
+        add(cart, inst(badge));
+        const nav = add(c, F('Navigazione', { dir: 'H', gap: 1, pad: [1, 4], align: 'CENTER', wrap: true }), 'FILL');
+        sideStroke(nav, 'border', 'Top');
+        add(nav, inst(navItem, { State: 'Current', Label: 'Crea la tua lista' }));
+        add(nav, inst(navItem, { Label: 'Catalogo' }));
+        add(nav, inst(navItem, { Label: 'Carrello', Badge: true }));
+      } },
+      { p: { Device: 'Mobile' }, b: async (c) => {
+        box(c, { gap: 2, pad: [2, 3], fill: 'surface', stroke: 'border', w: 390 });
+        sideStroke(c, 'border', 'Bottom');
+        const row = add(c, F('Top row', { dir: 'H', justify: 'SPACE_BETWEEN', align: 'CENTER' }), 'FILL');
+        add(row, await text('Azzicco', 'Heading/H2', 'primary', { name: 'Marchio' }));
+        const icons = add(row, F('Icons', { dir: 'H', gap: 2, align: 'CENTER' }));
+        add(icons, await text('🔍', 'Icon/Medium', 'text'));
+        add(icons, inst(badge));
+        const addrRow = add(c, F('Indirizzo row', { dir: 'H', gap: 1, align: 'CENTER' }), 'FILL');
+        add(addrRow, await text('📍 Consegna a Via dei Mille, 24', 'Caption', 'text-muted'), 'FILL');
+      } }
+    ], { props: [['TEXT', 'Totale carrello', '€ 42,30']], desc: spec.comment, css: () => ({ '': '.topbar', 'Riga principale': '.topbar__main', Marchio: '.brand', Navigazione: '.topbar__nav' }) });
+  },
+
+  async 'catalog-sidecart'(ct, spec) {
+    const button = await dep('button', 'Button');
+    await variants(ct, 'Catalog sidecart', [
+      { p: { Device: 'Desktop' }, b: async (c) => {
+        box(c, { gap: 3, pad: 4, radius: 'md', fill: 'surface', stroke: 'border', w: 320 });
+        const h = add(c, F('Header', { dir: 'H', justify: 'SPACE_BETWEEN', align: 'CENTER' }), 'FILL');
+        add(h, await text('Il tuo carrello', 'Heading/H2', 'text'));
+        add(h, await text('3 prodotti', 'Caption', 'text-muted'));
+        for (let i = 0; i < 2; i++) {
+          const item = add(c, F('Articolo', { dir: 'H', gap: 2, pad: [2, 0], align: 'CENTER' }), 'FILL');
+          sideStroke(item, 'border', 'Bottom');
+          add(item, await text(i === 0 ? 'Latte intero' : 'Arance Tarocco', 'Body/Strong', 'text'), 'FILL');
+          add(item, await text(i === 0 ? '1,20 €' : '2,20 €', 'Body/Strong', 'text'));
+        }
+        const tot = add(c, F('Totale', { dir: 'H', justify: 'SPACE_BETWEEN', align: 'CENTER' }), 'FILL');
+        add(tot, await text('Totale', 'Body/Strong', 'text'));
+        add(tot, await text('3,40 €', 'Display/H1', 'text'));
+        const cta = add(c, F('CTA', { dir: 'H', justify: 'CENTER', align: 'CENTER', radius: 'pill', fill: 'disabled-bg', minH: 'tap-size' }), 'FILL');
+        add(cta, await text('Prenota la consegna', 'Body/Strong', 'disabled-text'));
+      } },
+      { p: { Device: 'Mobile' }, b: async (c) => {
+        box(c, { dir: 'H', justify: 'SPACE_BETWEEN', align: 'CENTER', pad: [3, 4], fill: 'surface', stroke: 'border', w: 390 });
+        sideStroke(c, 'border', 'Top');
+        const info = add(c, F('Info', { gap: 1 }));
+        add(info, await text('3 prodotti', 'Caption', 'text-muted'));
+        add(info, await text('3,40 €', 'Heading/H2', 'text'));
+        const btn = add(c, F('Apri carrello', { dir: 'H', justify: 'CENTER', align: 'CENTER', radius: 'pill', fill: 'primary', pad: [2, 4], minH: 'tap-size' }));
+        add(btn, await text('Vedi carrello', 'Body/Strong', 'primary-text'));
+      } }
+    ], { desc: spec.comment });
+  },
+
+  async 'sold-out-dialog'(ct, spec) {
+    const button = await dep('button', 'Button');
+    const tag = await dep('status-tag', 'Status tag');
+    await variants(ct, 'Sold out dialog', [
+      { p: { Device: 'Desktop' }, b: async (c) => {
+        box(c, { gap: 4, pad: 5, radius: 'md', fill: 'surface', stroke: 'border', w: 520 });
+        await fx(c, 'Elevation/Modal');
+        const top = add(c, F('Top', { dir: 'H', gap: 2, align: 'CENTER' }), 'FILL');
+        add(top, await text('⚠️ Prodotti esauriti nel carrello', 'Heading/H2', 'text'), 'FILL');
+        const notice = add(c, F('Avviso', { pad: 3, radius: 'sm', fill: 'soldout-bg' }), 'FILL');
+        add(notice, await text('Alcuni articoli non sono più disponibili e verranno esclusi dall’ordine.', 'Body/Default', 'soldout-text'), 'FILL');
+        const item = add(c, F('Riga esaurita', { dir: 'H', justify: 'SPACE_BETWEEN', align: 'CENTER', pad: 2 }), 'FILL');
+        add(item, await text('Mozzarella · Prato Verde 125 g', 'Body/Strong', 'text'));
+        add(item, inst(tag, { Device: 'Desktop', Status: 'Esaurito' }));
+        const btns = add(c, F('Azioni', { dir: 'H', justify: 'MAX', gap: 3 }), 'FILL');
+        add(btns, inst(button, { Device: 'Desktop', Type: 'Secondary', Label: 'Torna al carrello' }));
+        add(btns, inst(button, { Device: 'Desktop', Type: 'Primary', Label: 'Continua comunque' }));
+      } },
+      { p: { Device: 'Mobile' }, b: async (c) => {
+        box(c, { gap: 3, pad: 4, radius: 'md', fill: 'surface', stroke: 'border', w: 390 });
+        sideStroke(c, 'border', 'Top');
+        add(c, await text('⚠️ Prodotti esauriti', 'Heading/H2', 'text'), 'FILL');
+        const item = add(c, F('Riga esaurita', { dir: 'H', justify: 'SPACE_BETWEEN', align: 'CENTER', pad: 2 }), 'FILL');
+        add(item, await text('Mozzarella 125 g', 'Body/Strong', 'text'));
+        add(item, inst(tag, { Device: 'Mobile', Status: 'Esaurito' }));
+        const actions = add(c, F('Azioni mobile', { gap: 2 }), 'FILL');
+        add(actions, inst(button, { Device: 'Mobile', Type: 'Primary', Label: 'Continua comunque' }));
+        add(actions, inst(button, { Device: 'Mobile', Type: 'Secondary', Label: 'Torna al carrello' }));
+      } }
+    ], { desc: spec.comment });
+  },
+
+  async 'substitute-picker'(ct, spec) {
+    const button = await dep('button', 'Button');
+    await variants(ct, 'Substitute picker', [
+      { p: { Device: 'Desktop' }, b: async (c) => {
+        box(c, { gap: 4, pad: 5, radius: 'md', fill: 'surface', stroke: 'border', w: 540 });
+        await fx(c, 'Elevation/Modal');
+        add(c, await text('Scegli un sostituto', 'Heading/H2', 'text'), 'FILL');
+        const grid = add(c, F('Alternative grid', { dir: 'H', gap: 3 }), 'FILL');
+        for (let i = 0; i < 2; i++) {
+          const card = add(grid, F('Alt card ' + i, { gap: 2, pad: 3, radius: 'sm', fill: 'surface-alt', stroke: 'border', w: 220 }));
+          add(card, await text(i === 0 ? 'Latte Parzialmente Scremato' : 'Latte Bio Alta Qualità', 'Body/Strong', 'text'));
+          add(card, await text(i === 0 ? '1,35 €' : '1,60 €', 'Body/Bold', 'text'));
+          add(card, inst(button, { Device: 'Desktop', Type: 'Primary', Label: 'Seleziona' }));
+        }
+      } },
+      { p: { Device: 'Mobile' }, b: async (c) => {
+        box(c, { gap: 3, pad: 4, radius: 'md', fill: 'surface', stroke: 'border', w: 390 });
+        add(c, await text('Scegli un sostituto', 'Heading/H2', 'text'), 'FILL');
+        for (let i = 0; i < 2; i++) {
+          const row = add(c, F('Alt row ' + i, { dir: 'H', justify: 'SPACE_BETWEEN', align: 'CENTER', pad: 2, radius: 'sm', fill: 'surface-alt' }), 'FILL');
+          add(row, await text(i === 0 ? 'Latte Scremato' : 'Latte Bio', 'Body/Strong', 'text'));
+          add(row, inst(button, { Device: 'Mobile', Type: 'Primary', Label: 'Scegli' }));
+        }
+      } }
+    ], { desc: spec.comment });
+  },
+
+  async 'cart-drawer'(ct, spec) {
+    const button = await dep('button', 'Button');
+    await variants(ct, 'Cart drawer', [
+      { p: { Device: 'Desktop' }, b: async (c) => {
+        box(c, { gap: 3, pad: 4, fill: 'surface', stroke: 'border', w: 420, h: 640 });
+        sideStroke(c, 'border', 'Left');
+        const h = add(c, F('Drawer Header', { dir: 'H', justify: 'SPACE_BETWEEN', align: 'CENTER' }), 'FILL');
+        add(h, await text('Carrello', 'Heading/H2', 'text'));
+        add(h, await text('✕', 'Icon/Medium', 'text'));
+        const body = add(c, F('Drawer Body', { gap: 2 }), 'FILL');
+        body.layoutSizingVertical = 'FILL';
+        add(body, await text('Articoli nel carrello…', 'Body/Default', 'text-muted'));
+        const f = add(c, F('Drawer Footer', { gap: 2, pad: [3, 0, 0, 0] }), 'FILL');
+        sideStroke(f, 'border', 'Top');
+        add(f, inst(button, { Device: 'Desktop', Type: 'Primary', Label: 'Vai al checkout' }));
+      } },
+      { p: { Device: 'Mobile' }, b: async (c) => {
+        box(c, { gap: 3, pad: 4, fill: 'surface', stroke: 'border', w: 390, h: 600 });
+        const h = add(c, F('Drawer Header Mobile', { dir: 'H', justify: 'SPACE_BETWEEN', align: 'CENTER' }), 'FILL');
+        add(h, await text('Il tuo carrello', 'Heading/H2', 'text'));
+        add(h, await text('✕', 'Icon/Medium', 'text'));
+        const f = add(c, F('Drawer Footer Mobile', { gap: 2 }), 'FILL');
+        add(f, inst(button, { Device: 'Mobile', Type: 'Primary', Label: 'Ordina ora' }));
+      } }
+    ], { desc: spec.comment });
+  },
+
+  async checkout(ct, spec) {
+    const button = await dep('button', 'Button');
+    await variants(ct, 'Checkout', [
+      { p: { Device: 'Desktop' }, b: async (c) => {
+        box(c, { dir: 'H', gap: 5, pad: 5, fill: 'surface', stroke: 'border', w: 960 });
+        const left = add(c, F('Fasce e dettagli', { gap: 3 }), 'FILL');
+        add(left, await text('Scegli giorno e ora', 'Heading/H2', 'text'));
+        add(left, await text('Fasce disponibili: Oggi 18-20, Dom 10-12', 'Body/Default', 'text-muted'));
+        const right = add(c, F('Riepilogo spesa', { gap: 3, pad: 4, radius: 'md', fill: 'surface-alt', stroke: 'border', w: 320 }));
+        add(right, await text('Totale ordine: 28,50 €', 'Body/Bold', 'text'));
+        add(right, inst(button, { Device: 'Desktop', Type: 'Primary', Label: 'Paga con carta' }));
+      } },
+      { p: { Device: 'Mobile' }, b: async (c) => {
+        box(c, { gap: 3, pad: 4, fill: 'surface', stroke: 'border', w: 390 });
+        add(c, await text('Prenota consegna', 'Heading/H2', 'text'), 'FILL');
+        add(c, await text('Oggi 18:00 - 20:00 (Fascia verde)', 'Body/Strong', 'ok-text'), 'FILL');
+        add(c, inst(button, { Device: 'Mobile', Type: 'Primary', Label: 'Continua al pagamento' }));
+      } }
+    ], { desc: spec.comment });
   }
 };
 
@@ -852,13 +1088,15 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, ' ');
 const IMAGE_RE = /image|thumb|art|item|avatar|icon|photo|picture/;
 
 function styleFor(block, el, combo) {
-  const em = (combo.elMods || {})[el];
+  const em = (combo && combo.elMods || {})[el];
+  const targetDevice = (combo && combo.device) || 'Desktop';
   const rules = block.rules.filter((r) =>
     r.el === el &&
     (!r.mod || r.mod === combo.mod) &&
     (!r.state || r.state === combo.state) &&
-    (!r.elMod || r.elMod === em));
-  const score = (r) => (r.mod ? 1 : 0) + (r.state ? 1 : 0) + (r.elMod ? 1 : 0);
+    (!r.elMod || r.elMod === em) &&
+    (!r.device || r.device === targetDevice || (targetDevice === 'Mobile' && r.device === 'Desktop')));
+  const score = (r) => (r.device === 'Mobile' ? 10 : 0) + (r.mod ? 1 : 0) + (r.state ? 1 : 0) + (r.elMod ? 1 : 0);
   rules.sort((a, b) => score(a) - score(b));
   const s = {};
   for (const r of rules) {
@@ -878,18 +1116,27 @@ function combosOf(block) {
   const els = uniq(R.map((r) => r.el).filter(Boolean));
   const elMods = {};
   for (const e of els) { const ms = uniq(R.filter((r) => r.el === e).map((r) => r.elMod).filter(Boolean)); if (ms.length) elMods[e] = ms; }
-  const combos = [{}];
-  for (const s of uniq(R.filter((r) => !r.mod).map((r) => r.state).filter(Boolean))) combos.push({ state: s });
+  const baseCombos = [{}];
+  for (const s of uniq(R.filter((r) => !r.mod).map((r) => r.state).filter(Boolean))) baseCombos.push({ state: s });
   for (const m of mods) {
-    combos.push({ mod: m });
-    for (const s of uniq(R.filter((r) => r.mod === m).map((r) => r.state).filter(Boolean))) combos.push({ mod: m, state: s });
+    baseCombos.push({ mod: m });
+    for (const s of uniq(R.filter((r) => r.mod === m).map((r) => r.state).filter(Boolean))) baseCombos.push({ mod: m, state: s });
   }
-  for (const [e, ms] of Object.entries(elMods)) for (const m of ms) combos.push({ elMods: { [e]: m } });
+  for (const [e, ms] of Object.entries(elMods)) for (const m of ms) baseCombos.push({ elMods: { [e]: m } });
+
+  const combos = [];
+  for (const dev of ['Desktop', 'Mobile']) {
+    for (const c of baseCombos) {
+      combos.push(Object.assign({ device: dev }, c));
+    }
+  }
+
   const props = [];
+  props.push(['Device', (c) => c.device || 'Desktop']);
   if (mods.length) props.push(['Variant', (c) => c.mod || 'Default']);
   if (allStates.length) props.push(['State', (c) => c.state || 'Default']);
   for (const e of Object.keys(elMods)) props.push([cap(e), (c) => (c.elMods && c.elMods[e]) || 'Default']);
-  return { combos: combos.slice(0, 40), props, els };
+  return { combos: combos.slice(0, 50), props, els };
 }
 
 function setLen(node, field, v) {
@@ -980,11 +1227,19 @@ function selectorFor(block, el, combo) {
   return (combo.mod || combo.state || isTag ? root + ' ' : '') + elSel;
 }
 async function renderBlock(c, block, combo, els) {
+  const isMobile = combo && combo.device === 'Mobile';
   const rs = styleFor(block, null, combo);
   setMeta(c, selectorFor(block, null, combo), '', c);
   const H = await applyFrame(c, rs, 'V');
   // fluid: vertical components get a width and stretch their children; horizontal ones hug
-  if (!rs.w && !H) { c.resize(lenPx(rs.maxW) ? Math.min(320, lenPx(rs.maxW)) : 320, c.height); c.layoutSizingHorizontal = 'FIXED'; c.minWidth = c.minWidth || 160; }
+  if (!rs.w && !H) {
+    const defaultW = isMobile ? 390 : 640;
+    c.resize(lenPx(rs.maxW) ? Math.min(defaultW, lenPx(rs.maxW)) : defaultW, c.height);
+    c.layoutSizingHorizontal = 'FIXED';
+    c.minWidth = isMobile ? 280 : 320;
+  } else if (isMobile && H && (!rs.w || rs.w === '100%')) {
+    c.resize(390, c.height);
+  }
   if (!els.length) {
     const t = add(c, await genText(cap(block.name), inherit(rs, {}), 'Testo'));
     if (!H) { t.layoutSizingHorizontal = 'FILL'; t.textAutoResize = 'HEIGHT'; }
@@ -1004,14 +1259,14 @@ async function renderBlock(c, block, combo, els) {
       setMeta(f, selectorFor(block, e, combo), name, c);
       if (!lenPx(es.w) && (!H || es.grow || es.fillW)) f.layoutSizingHorizontal = 'FILL';
       if (IMAGE_RE.test(e)) {
-        add(f, emoji('🧺', (es.fs && es.fs.px) || 32));
+        add(f, emoji('🧺', (es.fs && es.fs.px) || (isMobile ? 28 : 32)));
       } else {
         const t = add(f, await genText(name, ts, name));
         if (!fH) { t.layoutSizingHorizontal = 'FILL'; t.textAutoResize = 'HEIGHT'; }
         textNames.push(name);
       }
     } else if (IMAGE_RE.test(e)) {
-      add(c, emoji('🧺', (es.fs && es.fs.px) || 32));
+      add(c, emoji('🧺', (es.fs && es.fs.px) || (isMobile ? 28 : 32)));
     } else {
       const t = add(c, await genText(name, ts, name));
       if (!H || es.grow) { t.layoutSizingHorizontal = 'FILL'; t.textAutoResize = 'HEIGHT'; }
@@ -1044,8 +1299,8 @@ async function genericEntry(ct, spec) {
     }
     const { combos, props, els } = combosOf(b);
     let textNames = [];
-    if (combos.length === 1) {
-      built[b.name] = await single(ct, cap(b.name), async (c) => { textNames = await renderBlock(c, b, {}, els); }, { desc: spec.comment });
+    if (combos.length === 1 && props.length === 0) {
+      built[b.name] = await single(ct, cap(b.name), async (c) => { textNames = await renderBlock(c, b, combos[0] || {}, els); }, { desc: spec.comment });
     } else {
       built[b.name] = await variants(ct, cap(b.name), combos.map((combo) => ({
         p: Object.fromEntries(props.map(([n, f]) => [n, f(combo)])),
