@@ -1,8 +1,9 @@
 'use strict';
 // <sc-catalog-screen> — STR-03 / STR-04 / COM-03 / COM-04 / COM-05: grouped search and criteria.
 {
-  const { h, t, icon, uiIcon, searchHref, departmentHref, rerender, AppElement } = App.dom;
-  const { state, boughtIds } = App.store;
+  const { h, t, icon, uiIcon, money, searchHref, departmentHref, rerender, AppElement } = App.dom;
+  const { state, boughtIds, cartLines, cartCount } = App.store;
+  const { cartTotal } = App.cart;
   const { groupResults, applyCriteria, inDepartment } = App.search;
   const { say } = App.announcer;
 
@@ -63,9 +64,9 @@
       const groupTitle = (key) => (key === 'all' ? sub?.name ?? dept?.name ?? t('catalog.browseAll') : t(`catalog.groups.${key}`));
       const order = q ? GROUPS : ['all'];
 
-      this.setRegion('screen');
+      this.setRegion('screen screen--catalog');
 
-      return [
+      const mainContent = h('div', { class: 'catalog-main' },
         h('h1', { id: 'screen-title', tabindex: '-1' }, t('catalog.title')),
         h('sc-search-bar', {
           query: q,
@@ -104,8 +105,82 @@
               class: 'btn group__more', type: 'button', id: `more-${key}`,
               onclick: () => { const next = filtered[key][shown]; shown += PAGE; rerender(`add-${next.id}`); },
             }, t('catalog.showMore', { n: Math.min(PAGE, filtered[key].length - shown) }))
-          )),
+          ))
+      );
+
+      return [
+        h('div', { class: 'catalog-layout' },
+          mainContent,
+          h('aside', { class: 'catalog-sidebar', 'aria-label': 'Carrello della spesa' },
+            this.renderSideCart()))
       ];
+    }
+
+    renderSideCart() {
+      const lines = cartLines();
+      const count = cartCount();
+      const total = cartTotal(lines);
+      const isEmpty = lines.length === 0;
+
+      const basketIcon = () => h('svg', {
+        class: 'sidecart__basket-icon',
+        viewBox: '0 0 48 48',
+        width: '56',
+        height: '56',
+        fill: 'none',
+        stroke: 'currentColor',
+        'stroke-width': '2.5',
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+        'aria-hidden': 'true',
+      },
+        h('path', { d: 'M18 14V8a6 6 0 0 1 12 0v6' }),
+        h('path', { d: 'M6 14h36l-4 24H10L6 14z' }),
+        h('line', { x1: '6', y1: '22', x2: '42', y2: '22' }),
+        h('line', { x1: '8', y1: '30', x2: '40', y2: '30' }),
+        h('line', { x1: '16', y1: '14', x2: '18', y2: '38' }),
+        h('line', { x1: '24', y1: '14', x2: '24', y2: '38' }),
+        h('line', { x1: '32', y1: '14', x2: '30', y2: '38' }));
+
+      if (isEmpty) {
+        return h('div', { class: 'sidecart sidecart--empty' },
+          h('div', { class: 'sidecart__empty-state' },
+            basketIcon(),
+            h('p', { class: 'sidecart__empty-text' }, 'Il carrello è vuoto'),
+            h('p', { class: 'sidecart__empty-hint' }, 'Ricorda che puoi anche procedere con la scrittura della tua lista della spesa a mano libera.')),
+          h('div', { class: 'sidecart__empty-actions' },
+            h('a', {
+              class: 'btn btn--primary sidecart__empty-btn',
+              href: '#/lista',
+              id: 'sidecart-create-list',
+            }, 'Crea la tua lista'),
+            h('a', {
+              class: 'btn sidecart__empty-btn sidecart__empty-btn--secondary',
+              href: '#/cassa',
+              id: 'sidecart-book-delivery',
+            }, 'Prenota la consegna')));
+      }
+
+      return h('div', { class: 'sidecart' },
+        h('div', { class: 'sidecart__header' },
+          h('h2', { class: 'sidecart__title' }, t('cart.title')),
+          h('span', { class: 'sidecart__count' }, t('cart.count', { count }))),
+        h('div', { class: 'sidecart__body' },
+          lines.some((l) => l.soldOut) && h('sc-notice', { kind: 'warning', text: t('cart.soldOutWarning') }),
+          h('ul', { class: 'rows sidecart__rows' },
+            lines.map((line) => h('li', {}, h('sc-cart-row', { line }))))),
+        h('div', { class: 'sidecart__footer' },
+          lines.some((l) => l.product.loose) && h('p', { class: 'sidecart__loose-note' }, t('cart.looseNote')),
+          h('div', { class: 'sidecart__total-row' },
+            h('span', { class: 'sidecart__total-label' }, t('cart.total')),
+            h('strong', { class: 'sidecart__total-amount' }, money(total))),
+          h('button', {
+            class: 'btn btn--primary sidecart__checkout-btn',
+            type: 'button',
+            id: 'sidecart-confirm',
+            disabled: !lines.some((l) => !l.soldOut),
+            onclick: () => { location.hash = '#/cassa'; },
+          }, 'Vai al pagamento')));
     }
   });
 }

@@ -12,7 +12,7 @@
     }
 
     renderLogin() {
-      return h('a', { class: 'btn btn--primary account__toggle', id: 'account-toggle', href: '#/accedi' }, icon(uiIcon('persona')), t('auth.login.tab'));
+      return h('a', { class: 'btn account__toggle', id: 'account-toggle', href: '#/accedi' }, icon(uiIcon('persona')), t('auth.login.tab'));
     }
 
     renderMenu() {

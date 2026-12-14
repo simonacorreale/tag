@@ -67,8 +67,24 @@
         }, icon('✕')));
 
       if (lines.length === 0) {
-        return [head, h('div', { class: 'cart-drawer__scroll' },
-          h('sc-empty-state', { text: t('cart.empty'), actionLabel: t('cart.emptyAction'), actionHref: '#/lista' }))];
+        return [
+          head,
+          h('div', { class: 'cart-drawer__scroll' },
+            h('div', { class: 'cart-drawer__empty' },
+              h('p', { class: 'cart-drawer__empty-title' }, t('cart.empty')),
+              h('p', { class: 'cart-drawer__empty-hint' }, 'Ricorda che puoi anche procedere con la scrittura della tua lista della spesa a mano libera.'),
+              h('div', { class: 'cart-drawer__empty-actions' },
+                h('a', {
+                  class: 'btn btn--primary',
+                  href: '#/lista',
+                  onclick: () => this.close(),
+                }, 'Crea la tua lista'),
+                h('a', {
+                  class: 'btn',
+                  href: '#/cassa',
+                  onclick: () => this.close(),
+                }, 'Prenota la consegna')))),
+        ];
       }
 
       return [

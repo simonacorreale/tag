@@ -27,6 +27,41 @@ html:has(.cart-drawer[open]) { overflow: hidden; }
 }
 .cart-drawer .lead { font-size: var(--font-size-sm); }
 
+/* Empty state in drawer */
+.cart-drawer__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-6) var(--space-3);
+  gap: var(--space-3);
+}
+.cart-drawer__empty-title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+}
+.cart-drawer__empty-hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  line-height: 1.45;
+  max-width: 22rem;
+  margin: 0;
+}
+.cart-drawer__empty-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 18rem;
+  margin-top: var(--space-4);
+}
+.cart-drawer__empty-actions .btn {
+  width: 100%;
+  justify-content: center;
+}
+
 /* the total bar sits at the bottom of the drawer instead of the page */
 .cart-drawer .totalbar { position: static; padding: var(--space-4) var(--space-5); border-radius: 0; }
 .cart-drawer .totalbar__action, .cart-drawer .totalbar .btn--primary { width: 100%; justify-items: stretch; }

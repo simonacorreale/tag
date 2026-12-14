@@ -61,7 +61,7 @@
               h('label', { class: 'visually-hidden', for: 'header-search' }, t('header.searchLabel')),
               h('span', { class: 'topbar__search-icon', 'aria-hidden': 'true' }, picture(uiIcon('cerca'))),
               h('input', { id: 'header-search', name: 'q', type: 'search', placeholder: t('header.searchPlaceholder'), autocomplete: 'off' })),
-            h('button', { class: 'btn btn--primary topbar__search-submit', type: 'submit' },
+            h('button', { class: 'btn topbar__search-submit', type: 'submit' },
               h('span', { class: 'topbar__search-submit-icon', 'aria-hidden': 'true' }, picture(uiIcon('cerca'))),
               h('span', { class: 'topbar__search-submit-text' }, t('header.searchButton')))),
           h('div', { class: 'topbar__actions' },

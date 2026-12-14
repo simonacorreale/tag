@@ -11,6 +11,7 @@
     accedi: { tag: 'sc-login-screen', nav: 'login' },
     cassa: { tag: 'sc-checkout-screen', nav: 'checkout' },
     riepilogo: { tag: 'sc-summary-screen', nav: 'checkout' },
+    faq: { tag: 'sc-faq-screen', nav: 'faq' },
   };
 
   const view = document.getElementById('view');

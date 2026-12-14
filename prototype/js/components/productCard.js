@@ -83,7 +83,7 @@
           stepper,
           h('div', { class: 'card__actions' },
             h('button', {
-              class: shop ? 'btn' : 'btn btn--primary', type: 'button', id: `add-${key}`,
+              class: 'btn btn--primary', type: 'button', id: `add-${key}`,
               disabled: soldOut,
               'aria-describedby': soldOut ? reasonId : null,
               onclick: add,

@@ -13,7 +13,8 @@
     "catalog": "Catalogo",
     "cart": "Carrello",
     "checkout": "Cassa",
-    "login": "Accedi"
+    "login": "Accedi",
+    "faq": "Domande frequenti"
   },
   "auth": {
     "modesLabel": "Accedi o crea un account",
@@ -106,9 +107,10 @@
     "departmentsTitle": "Reparti",
     "helpTitle": "Consegna e aiuto",
     "help": [
-      "Consegna a domicilio, tutti i giorni dalle 8:00 alle 21:00",
-      "Frutta e verdura sfuse: pesi e prezzi stimati, paghi il peso reale",
-      "Assistenza: assistenza@esempio.it"
+      "Consegna a domicilio a Napoli, tutti i giorni dalle 8:00 alle 21:00",
+      "Frutta e verdura sfuse: pesi e prezzi stimati, paghi il peso reale alla bilancia",
+      "Assistenza Clienti: supporto@azzicco.it",
+      "WhatsApp & Telefono: +39 081 1936 8240 (Lun–Dom 8:00–21:00)"
     ],
     "copyright": "© {year} Azzicco – Neapolitan Street Grocery",
     "prototype": "Prototipo dimostrativo: nessun ordine è reale.",
@@ -159,6 +161,40 @@
     "boughtTitle": "Già comprati",
     "viewAll": "Vedi tutti i prodotti",
     "viewAllLabel": "Vedi tutti i prodotti: {name}"
+  },
+  "faq": {
+    "title": "Domande frequenti",
+    "intro": "Tutto quello che c’è da sapere sulla spesa a casa con Azzicco a Napoli.",
+    "items": [
+      {
+        "q": "Come funziona la spesa con la lista?",
+        "a": "Scrivi la tua lista come faresti su un foglietto di carta (es. «pane cafone, latte fresco, mele annurche»). Azzicco riconosce le voci e seleziona in automatico i prodotti che acquisti di solito o le migliori opzioni fresche di quartiere. Puoi confermare o cambiare ogni scelta con un clic."
+      },
+      {
+        "q": "Come viene calcolato il prezzo dei prodotti sfusi (frutta e verdura)?",
+        "a": "Per frutta, verdura e prodotti da banco al taglio, il carrello indica un peso e un prezzo stimati in base alla pezzatura media. Al momento della spesa reale in bottega, i prodotti vengono pesati alla bilancia: lo scontrino finale riflette solo il peso effettivo."
+      },
+      {
+        "q": "In quali zone di Napoli consegnate e quali sono gli orari?",
+        "a": "Consegniamo nei principali quartieri di Napoli (Chiaia, Vomero, Posillipo, Centro Storico, Arenella, Fuorigrotta e altri), 7 giorni su 7 dalle 8:00 alle 21:00. Puoi prenotare la fascia oraria che preferisci o scegliere la consegna rapida express."
+      },
+      {
+        "q": "Cosa sono le «Fasce verdi» per la consegna?",
+        "a": "Le fasce verdi indicano gli orari in cui i nostri furgoni o rider sono già nel tuo quartiere per altre consegne. Scegliendo una fascia verde risparmi sul costo di consegna e riduci il traffico e le emissioni in città."
+      },
+      {
+        "q": "Cosa succede se un prodotto ordinato è esaurito?",
+        "a": "Se un prodotto non è reperibile al momento della preparazione, ti suggeriamo un'alternativa simile di pari o superiore qualità. Puoi decidere tu se accettare la sostituzione o escludere il prodotto senza alcun addebito."
+      },
+      {
+        "q": "Quali metodi di pagamento accettate?",
+        "a": "Puoi pagare online con carta di credito, debito o prepagata (Visa, Mastercard, American Express), oppure alla consegna direttamente al rider, sia in contanti che con carta o bancomat tramite POS portatile."
+      },
+      {
+        "q": "C’è un minimo d’ordine per la consegna?",
+        "a": "Nessun minimo d'ordine. Puoi fare sia la spesa completa per tutta la settimana, sia ordinare pochi ingredienti freschi dell'ultimo minuto per il pranzo o la cena."
+      }
+    ]
   },
   "list": {
     "title": "La tua lista",
