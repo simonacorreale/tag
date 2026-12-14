@@ -84,6 +84,15 @@
             type: 'button',
             id: 'sold-out-confirm',
             onclick: () => {
+              if (App.store?.removeSoldOut) {
+                App.store.removeSoldOut();
+              } else {
+                const getLines = App.store?.cartLines || cartLines;
+                const lines = typeof getLines === 'function' ? getLines() : [];
+                for (const l of lines) {
+                  if (l.soldOut) App.store?.removeFromCart(l.product.id);
+                }
+              }
               const cb = confirmCallback;
               confirmCallback = null;
               this.close(null);

@@ -114,12 +114,26 @@
             onclick: () => document.querySelector('sc-address-picker').open(),
           }, t('checkout.changeAddress'))),
 
-        h('button', {
-          class: 'slot slot--express', type: 'button', id: 'slot-express',
-          'aria-pressed': String(Boolean(booking?.express)), disabled: !express,
+        h('label', {
+          class: `slot slot--express${booking?.express ? ' slot--selected' : ''}`,
+          id: 'slot-express',
+          for: 'radio-express',
+          'aria-pressed': String(Boolean(booking?.express)),
           'aria-describedby': express ? null : 'express-reason',
-          onclick: () => book({ key: 'express', express: true, offset: 0, fee: cfg.express.fee }),
         },
+          h('input', {
+            type: 'radio',
+            name: 'delivery-option',
+            id: 'radio-express',
+            class: 'slot__radio',
+            checked: Boolean(booking?.express),
+            disabled: !express,
+            onchange: () => {
+              if (express) {
+                book({ key: 'express', express: true, offset: 0, fee: cfg.express.fee });
+              }
+            },
+          }),
           h('span', { class: 'slot__icon', 'aria-hidden': 'true' }, picture(uiIcon('rapida'))),
           h('span', { class: 'slot__text' },
             h('span', { class: 'slot__time' }, t('checkout.expressTitle')),
@@ -172,15 +186,8 @@
             class: 'btn btn--primary', type: 'button', id: 'to-payment', disabled: !booking,
             'aria-describedby': booking ? null : 'to-payment-reason',
             onclick: () => {
-              const proceed = () => {
-                resetPayment();
-                location.hash = '#/cassa?passo=pagamento';
-              };
-              if (App.cart?.confirmSoldOutIfNeeded) {
-                App.cart.confirmSoldOutIfNeeded(proceed, 'to-payment');
-              } else {
-                proceed();
-              }
+              resetPayment();
+              location.hash = '#/cassa?passo=pagamento';
             },
           }, t('checkout.continue')),
           !booking && h('p', { class: 'card__reason', id: 'to-payment-reason' }, t('checkout.continueDisabled'))),
@@ -266,16 +273,6 @@
 
     submitPayment(e) {
       e.preventDefault();
-      if (App.cart?.confirmSoldOutIfNeeded && !this.soldOutConfirmed) {
-        const lines = cartLines ? cartLines() : [];
-        if (lines.some((l) => l.soldOut)) {
-          App.cart.confirmSoldOutIfNeeded(() => {
-            this.soldOutConfirmed = true;
-            this.submitPayment(e);
-          }, 'pay');
-          return;
-        }
-      }
       const cfg = state.data.delivery;
       notice = null;
       if (!state.booking.express && Date.now() > state.booking.heldUntil) {

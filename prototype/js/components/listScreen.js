@@ -7,9 +7,9 @@
   const { announce } = App.announcer;
 
   let draft = '';
+  let lastGeneratedDraft = '';
   let results = null;
   let error = false;
-  let editing = false;
   let addedProductIds = []; // keeps track of { id, qty } added by the list session
 
   customElements.define('sc-list-screen', class extends AppElement {
@@ -33,9 +33,10 @@
         const rows = transformList(draft, history);
         error = rows.length === 0;
         if (error) {
-          editing = false;
           return rerender('list-input');
         }
+
+        lastGeneratedDraft = draft;
 
         results = rows.map((r) => {
           // sold-out history products can't be added: the item stays "da scegliere"
@@ -43,12 +44,13 @@
           if (added) addedProductIds.push({ id: r.productId, qty: r.qty });
           return added ? { ...r, product: getProduct(r.productId) } : { item: r.item, product: null };
         });
-        editing = false;
         const addedCount = results.filter((r) => r.product).length;
         const toChooseCount = results.length - addedCount;
         rerender('list-results-title'); // addToCart re-rendered before results existed
         announce(t('list.done', { added: addedCount, toChoose: toChooseCount }));
       };
+
+      const hasChanged = Boolean(results) && draft.trim() !== lastGeneratedDraft.trim() && draft.trim().length > 0;
 
       const textarea = h('textarea', {
         id: 'list-input', name: 'list', rows: 8,
@@ -60,6 +62,14 @@
           if (error && draft.trim()) {
             error = false;
             this.update();
+            return;
+          }
+          if (results) {
+            const btn = document.getElementById('list-regenerate');
+            const changed = draft.trim() !== lastGeneratedDraft.trim() && draft.trim().length > 0;
+            if (btn) {
+              btn.disabled = !changed;
+            }
           }
         },
       });
@@ -93,9 +103,11 @@
               if (idx !== -1) {
                 lines.splice(idx, 1);
                 draft = lines.join('\n');
+                lastGeneratedDraft = draft;
               }
               if (results.length === 0) {
                 results = null;
+                lastGeneratedDraft = '';
                 addedProductIds = [];
               }
               this.update();
@@ -133,8 +145,8 @@
               h('li', { class: 'list-guide__item' },
                 h('span', { class: 'list-guide__step' }, '4'),
                 h('div', {},
-                  h('strong', {}, 'Modifica o Rigenera: '),
-                  'puoi in ogni momento modificare le voci scritte e rigenerare la lista.')
+                  h('strong', {}, 'Rigenera la lista: '),
+                  'modifica le voci scritte nel campo e clicca su «Rigenera» per aggiornare il carrello.')
               )
             )
           );
@@ -144,24 +156,18 @@
         h('p', { class: 'hint', id: 'list-hint' }, t('list.fieldHint')),
         textarea,
         error && h('p', { class: 'field-error', id: 'list-error', role: 'alert' }, t('list.empty')),
-        editing && h('p', { class: 'list-form__edit-hint' }, 'Modifica le voci qui sopra e clicca su «Rigenera» per aggiornare il carrello.'),
         results
-          ? h('div', { class: 'list-form__actions' },
-              h('button', { class: 'btn btn--primary', type: 'submit', id: 'list-regenerate' }, t('list.regenerate')),
-              h('button', {
-                class: 'btn btn--outline', type: 'button', id: 'list-edit',
-                onclick: () => {
-                  editing = true;
-                  this.update();
-                  const el = document.getElementById('list-input');
-                  if (el) {
-                    el.focus();
-                    el.setSelectionRange(el.value.length, el.value.length);
-                  }
-                },
-              }, t('list.edit'))
-            )
-          : h('button', { class: 'btn btn--primary btn--block', type: 'submit', id: 'list-submit' }, t('list.submit'))
+          ? h('button', {
+              class: 'btn btn--primary',
+              type: 'submit',
+              id: 'list-regenerate',
+              disabled: !hasChanged,
+            }, t('list.regenerate'))
+          : h('button', {
+              class: 'btn btn--primary',
+              type: 'submit',
+              id: 'list-submit',
+            }, t('list.submit'))
       );
 
       return [
@@ -176,9 +182,9 @@
 
   function resetList() {
     draft = '';
+    lastGeneratedDraft = '';
     results = null;
     error = false;
-    editing = false;
     addedProductIds = [];
   }
 

@@ -123,6 +123,16 @@ window.App = window.App || {};
       };
     },
 
+    /** Removes all sold-out products from the cart. */
+    removeSoldOut() {
+      for (const [id] of state.cart) {
+        if (isSoldOut(getProduct(id))) {
+          state.cart.delete(id);
+        }
+      }
+      notify();
+    },
+
     markSoldOut(id) {
       state.sessionSoldOut.add(id);
       notify();

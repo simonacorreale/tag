@@ -51,7 +51,33 @@
 .slot__tag { font-size: var(--font-size-sm); }
 .slot__tag--green { color: var(--color-ok-text); font-weight: 600; }
 .slot__tag--few { color: var(--color-todo-text); font-weight: 600; }
-.slot--express { padding-block: var(--space-4); }
+.slot--express {
+  padding-block: var(--space-4);
+  cursor: pointer;
+  user-select: none;
+}
+.slot--express:has(.slot__radio:checked) {
+  background: var(--color-ok-bg);
+  border: 2px solid var(--color-ok-text);
+}
+.slot--express:has(.slot__radio:disabled) {
+  cursor: not-allowed;
+  color: var(--color-disabled-text);
+  background: var(--color-disabled-bg);
+  border-style: dashed;
+}
+.slot--express .slot__time::before {
+  content: none !important;
+}
+.slot__radio {
+  width: 1.25rem;
+  height: 1.25rem;
+  min-height: 0;
+  margin: 0;
+  flex: none;
+  cursor: pointer;
+  accent-color: var(--color-primary);
+}
 .slot__icon { display: inline-grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: var(--radius-pill); background: var(--color-todo-bg); font-size: var(--font-size-lg); }
 
 .checkout__held {

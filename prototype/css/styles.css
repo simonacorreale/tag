@@ -150,26 +150,9 @@ sc-faq-screen {
   background: var(--color-surface);
 }
 
-.list-form__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+.list-form > .btn {
+  width: 100%;
   margin-top: var(--space-2);
-}
-
-.list-form__actions .btn {
-  flex: 1 1 8.5rem;
-  justify-content: center;
-}
-
-.list-form__edit-hint {
-  font-size: var(--font-size-sm);
-  color: var(--color-primary);
-  font-weight: 500;
-  margin: 0;
-  padding: var(--space-2);
-  background: var(--color-surface-alt);
-  border-radius: var(--radius-sm);
 }
 
 .list-main {
