@@ -75,14 +75,14 @@
               h('p', { class: 'cart-drawer__empty-hint' }, 'Ricorda che puoi anche procedere con la scrittura della tua lista della spesa a mano libera.'),
               h('div', { class: 'cart-drawer__empty-actions' },
                 h('a', {
-                  class: 'btn btn--primary',
+                  class: 'btn',
                   href: '#/lista',
                   onclick: () => this.close(),
                 }, 'Crea la tua lista'),
-                h('a', {
-                  class: 'btn',
-                  href: '#/cassa',
-                  onclick: () => this.close(),
+                h('button', {
+                  class: 'btn btn--primary',
+                  type: 'button',
+                  disabled: true,
                 }, 'Prenota la consegna')))),
         ];
       }

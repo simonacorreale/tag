@@ -108,12 +108,33 @@
           ))
       );
 
+      const count = cartCount();
+      const total = money(cartTotal(cartLines()));
+
       return [
         h('div', { class: 'catalog-layout' },
           mainContent,
           h('aside', { class: 'catalog-sidebar', 'aria-label': 'Carrello della spesa' },
-            this.renderSideCart()))
+            this.renderSideCart())),
+        this.renderMobileFab(count, total)
       ];
+    }
+
+    renderMobileFab(count, total) {
+      return h('button', {
+        class: 'catalog-fab',
+        type: 'button',
+        id: 'catalog-fab-cart',
+        'aria-label': `Carrello della spesa: ${count} prodotti, totale ${total}`,
+        'aria-haspopup': 'dialog',
+        onclick: (e) => {
+          document.querySelector('sc-cart-drawer')?.open(e.currentTarget.id);
+        },
+      },
+        h('span', { class: 'catalog-fab__icon-wrap', 'aria-hidden': 'true' },
+          icon(uiIcon('carrello'))),
+        h('span', { class: 'catalog-fab__label' }, 'Carrello'),
+        h('span', { class: 'catalog-fab__badge' }, String(count)));
     }
 
     renderSideCart() {
@@ -150,13 +171,14 @@
             h('p', { class: 'sidecart__empty-hint' }, 'Ricorda che puoi anche procedere con la scrittura della tua lista della spesa a mano libera.')),
           h('div', { class: 'sidecart__empty-actions' },
             h('a', {
-              class: 'btn btn--primary sidecart__empty-btn',
+              class: 'btn sidecart__empty-btn sidecart__empty-btn--secondary',
               href: '#/lista',
               id: 'sidecart-create-list',
             }, 'Crea la tua lista'),
-            h('a', {
-              class: 'btn sidecart__empty-btn sidecart__empty-btn--secondary',
-              href: '#/cassa',
+            h('button', {
+              class: 'btn btn--primary sidecart__empty-btn sidecart__checkout-btn--disabled',
+              type: 'button',
+              disabled: true,
               id: 'sidecart-book-delivery',
             }, 'Prenota la consegna')));
       }
@@ -180,7 +202,7 @@
             id: 'sidecart-confirm',
             disabled: !lines.some((l) => !l.soldOut),
             onclick: () => { location.hash = '#/cassa'; },
-          }, 'Vai al pagamento')));
+          }, 'Prenota la consegna')));
     }
   });
 }

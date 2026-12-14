@@ -127,8 +127,8 @@
 .sidecart__checkout-btn:disabled {
   background: #f1efe9 !important;
   color: #a8a59d !important;
-  border: none !important;
-  border-radius: var(--radius-sm);
+  border: 1px dashed #d1cebe !important;
+  border-radius: var(--radius-pill) !important;
   cursor: not-allowed !important;
   font-weight: 600;
   font-size: var(--font-size-md);
@@ -138,6 +138,81 @@
   align-items: center;
   justify-content: center;
   margin-top: auto;
+}
+
+/* Floating Action Button (FAB) for mobile view */
+.catalog-fab {
+  display: none;
+}
+
+@media (max-width: 63.99rem) {
+  .catalog-fab {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    position: fixed;
+    right: max(var(--space-4), env(safe-area-inset-right, 1rem));
+    bottom: max(var(--space-4), env(safe-area-inset-bottom, 1rem));
+    z-index: 80;
+    padding: var(--space-2) var(--space-4);
+    min-height: 3.25rem;
+    background: var(--color-primary);
+    color: var(--color-primary-text);
+    border: 2px solid #ffffff;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 4px 18px rgba(31, 42, 31, 0.35), 0 2px 6px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    font-size: var(--font-size-md);
+    transition: transform var(--duration-fast, 150ms) ease, box-shadow var(--duration-fast, 150ms) ease, background-color var(--duration-fast, 150ms) ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .catalog-fab:hover {
+    background: var(--color-primary-hover);
+    box-shadow: 0 6px 22px rgba(31, 42, 31, 0.45);
+  }
+
+  .catalog-fab:active {
+    transform: scale(0.96);
+  }
+
+  .catalog-fab:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  .catalog-fab__icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .catalog-fab__icon-wrap .art {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .catalog-fab__label {
+    letter-spacing: -0.01em;
+  }
+
+  .catalog-fab__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.4rem;
+    height: 1.4rem;
+    padding: 0 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-primary);
+    background: #ffffff;
+    border-radius: var(--radius-pill);
+    box-sizing: border-box;
+  }
 }
 
 /* Active sidecart */
