@@ -21,8 +21,7 @@
       return [
         h('div', { class: 'footer__main' },
           h('div', { class: 'footer__brand' },
-            h('a', { class: 'brand', href: '#/' }, h('img', { class: 'brand__logo', src: t('app.logo'), alt: t('app.logoAlt') })),
-            h('p', { class: 'footer__tagline' }, t('footer.tagline'))),
+            h('a', { class: 'brand', href: '#/' }, h('img', { class: 'brand__logo', src: t('app.logo'), alt: t('app.logoAlt') }))),
           column('footer-shop', t('footer.shopTitle'), [
             link('#/', t('nav.home'), 'home'),
             link('#/lista', t('nav.list'), 'list'),
