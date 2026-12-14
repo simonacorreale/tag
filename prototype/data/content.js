@@ -209,6 +209,7 @@
     "toChoose": "da scegliere",
     "chooseLink": "Cerca",
     "empty": "Scrivi almeno una voce per generare la lista.",
+    "addToCart": "Aggiungi al carrello",
     "done": "Lista generata: {added} aggiunti al carrello, {toChoose} da scegliere."
   },
   "catalog": {

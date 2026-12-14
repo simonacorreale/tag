@@ -92,6 +92,8 @@
         if (heldEl) heldEl.textContent = formatMMSS(remaining);
         const payEl = document.getElementById('checkout-timer-pay');
         if (payEl) payEl.textContent = formatMMSS(remaining);
+        const asideEl = document.getElementById('checkout-timer-aside');
+        if (asideEl) asideEl.textContent = formatMMSS(remaining);
       }, 1000);
     }
 
@@ -215,16 +217,6 @@
           }, isExpired ? '00:00' : formatMMSS(remainingSec)),
           ' minuti mentre completi il pagamento.',
           isExpired && h('strong', { style: 'color: #c92a2a; margin-left: 0.5rem;' }, '— Richiesta scaduta')
-        ),
-
-        // Test button: simulate timer expiry (temporary, to be removed before final push)
-        h('div', { class: 'checkout__simulate-wrapper' },
-          h('button', {
-            type: 'button',
-            class: `checkout__simulate-btn${isExpired ? ' checkout__simulate-btn--reset' : ''}`,
-            id: 'simulate-timer-btn',
-            onclick: () => this.toggleExpireSimulation(),
-          }, isExpired ? '⏱️ Ripristina timer (20 min)' : '⏱️ Simula timer scaduto')
         ),
 
         h('p', { class: 'checkout__address' },
@@ -352,16 +344,6 @@
           ' · ',
           h('a', { href: '#/cassa', id: 'change-slot' }, t('checkout.change'))),
 
-        // Test button: simulate timer expiry (temporary, to be removed before final push)
-        h('div', { class: 'checkout__simulate-wrapper' },
-          h('button', {
-            type: 'button',
-            class: `checkout__simulate-btn${isExpired ? ' checkout__simulate-btn--reset' : ''}`,
-            id: 'simulate-timer-btn-pay',
-            onclick: () => this.toggleExpireSimulation(),
-          }, isExpired ? '⏱️ Ripristina timer (20 min)' : '⏱️ Simula timer scaduto')
-        ),
-
         h('form', { class: 'checkout__form', novalidate: true, onsubmit: (e) => this.submitPayment(e), 'aria-busy': busy ? 'true' : null },
           this.renderMethods(),
           method === 'card' && this.renderCardFields(),
@@ -473,6 +455,8 @@
       const subtotal = cartTotal(lines);
       const fee = state.booking?.fee;
       const thumbs = available.slice(0, 5);
+      const remainingSec = getRemainingSeconds();
+      const isExpired = remainingSec <= 0 || state.bookingExpired;
       return h('aside', { class: 'checkout__aside', 'aria-labelledby': 'aside-title' },
         h('div', { class: 'checkout__aside-head' },
           h('h2', { id: 'aside-title' }, t('checkout.asideTitle')),
@@ -484,6 +468,15 @@
           thumbs.map((l) => h('span', { class: 'row__thumb', 'aria-hidden': 'true' }, l.product.image)),
           available.length > thumbs.length && h('span', { class: 'checkout__more', 'aria-hidden': 'true' }, `+${available.length - thumbs.length}`),
           h('span', { class: 'checkout__count' }, t('checkout.asideItems', { count: available.length }))),
+        h('div', { class: `checkout__aside-timer${isExpired ? ' checkout__aside-timer--expired' : ''}` },
+          h('div', { class: 'checkout__aside-timer-left' },
+            h('span', { class: 'checkout__aside-timer-icon', 'aria-hidden': 'true' }, isExpired ? '⚠️' : '⏱️'),
+            h('span', { class: 'checkout__aside-timer-label' }, isExpired ? 'Richiesta scaduta' : 'Tempo rimasto:')),
+          h('strong', {
+            class: 'checkout__aside-timer-val',
+            id: 'checkout-timer-aside',
+            'aria-label': `Tempo rimanente: ${isExpired ? '00:00' : formatMMSS(remainingSec)}`
+          }, isExpired ? '00:00' : formatMMSS(remainingSec))),
         h('dl', { class: 'checkout__sums' },
           h('div', {}, h('dt', {}, t('checkout.subtotal')), h('dd', {}, money(subtotal))),
           h('div', {}, h('dt', {}, t('checkout.deliveryFee')), h('dd', {}, fee == null ? h('span', { class: 'checkout__tbd' }, t('checkout.deliveryFeeTbd')) : money(fee))),

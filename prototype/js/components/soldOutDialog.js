@@ -19,7 +19,7 @@
       confirmCallback = onConfirm;
       this.update();
       this.dialog.showModal();
-      focus('sold-out-cancel');
+      focus('sold-out-close');
     }
 
     close(focusId = openerId) {
@@ -68,17 +68,13 @@
             h('ul', { class: 'sold-out-modal__list' },
               soldOutItems.map((l) =>
                 h('li', { class: 'sold-out-modal__item' },
-                  h('span', { class: 'sold-out-modal__item-name' },
-                    `${l.product.name}${l.product.brand ? ' · ' + l.product.brand : ''}${l.product.format ? ' (' + l.product.format + ')' : ''}`),
+                  h('div', { class: 'sold-out-modal__item-main' },
+                    h('span', { class: 'sold-out-modal__item-name' }, l.product.name),
+                    (l.product.brand || l.product.format) && h('span', { class: 'sold-out-modal__item-detail' },
+                      [l.product.brand, l.product.format].filter(Boolean).join(' · '))),
                   h('span', { class: 'status-tag status-tag--soldout' }, 'Esaurito')))))),
 
         h('div', { class: 'address-modal__foot sold-out-modal__foot' },
-          h('button', {
-            class: 'btn sold-out-modal__btn sold-out-modal__btn--cancel',
-            type: 'button',
-            id: 'sold-out-cancel',
-            onclick: () => this.close(),
-          }, t('cart.soldOutConfirm.cancel')),
           h('button', {
             class: 'btn btn--primary sold-out-modal__btn sold-out-modal__btn--confirm',
             type: 'button',
@@ -98,7 +94,13 @@
               this.close(null);
               if (typeof cb === 'function') cb();
             },
-          }, t('cart.soldOutConfirm.confirm'))),
+          }, t('cart.soldOutConfirm.confirm')),
+          h('button', {
+            class: 'btn sold-out-modal__btn sold-out-modal__btn--cancel',
+            type: 'button',
+            id: 'sold-out-cancel',
+            onclick: () => this.close(),
+          }, t('cart.soldOutConfirm.cancel'))),
       ];
     }
   });

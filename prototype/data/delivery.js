@@ -1,7 +1,7 @@
 // Dati del prototipo: modifica solo i valori. La riga seguente registra il file in APP_DATA.
 (window.APP_DATA = window.APP_DATA || {}).delivery = {
   "minOrder": 15,
-  "daysAhead": 6,
+  "daysAhead": 7,
   "leadMinutes": 90,
   "holdMinutes": 20,
   "express": { "minutes": 60, "fee": 4.9, "from": "08:00", "to": "20:30" },

@@ -121,6 +121,7 @@
                 r.productId = product.id;
                 r.product = product;
                 r.qty = 1;
+                addToCart(product.id, 1);
                 addedProductIds.push({ id: product.id, qty: 1 });
               }
               this.update();
@@ -131,7 +132,32 @@
               h('span', { class: 'list-results__summary' },
                 `${addedCount} ${addedCount === 1 ? 'prodotto aggiunto' : 'prodotti aggiunti'} · ${toChooseCount} da scegliere`)
             ),
-            h('ul', { class: 'rows' }, results.map((r) => h('li', {}, h('sc-list-row', { result: r }))))
+            h('ul', { class: 'rows' }, results.map((r) => h('li', {}, h('sc-list-row', { result: r })))),
+            h('div', { class: 'list-results__actions' },
+              h('button', {
+                class: 'btn btn--primary list-results__add-cart-btn',
+                type: 'button',
+                id: 'list-add-to-cart',
+                disabled: addedCount === 0,
+                onclick: () => {
+                  if (results) {
+                    results.forEach((r) => {
+                      if (r.productId && r.product) {
+                        if (!state.cart.has(r.productId)) {
+                          addToCart(r.productId, r.qty || 1);
+                          addedProductIds.push({ id: r.productId, qty: r.qty || 1 });
+                        }
+                      }
+                    });
+                  }
+                  const drawer = document.querySelector('sc-cart-drawer');
+                  if (drawer) {
+                    drawer.open('list-add-to-cart');
+                  }
+                  announce('Prodotti aggiunti al carrello.');
+                },
+              }, t('list.addToCart'))
+            )
           )
         : h('section', { class: 'list-guide', 'aria-labelledby': 'guide-title' },
             h('h2', { class: 'list-guide__title', id: 'guide-title' }, 'Come funziona la tua lista'),

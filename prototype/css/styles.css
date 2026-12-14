@@ -236,6 +236,22 @@ sc-faq-screen {
   font-weight: 500;
 }
 
+.list-results__actions {
+  display: flex;
+  margin-top: var(--space-2);
+}
+
+.list-results__add-cart-btn {
+  width: 100%;
+  max-width: 320px;
+}
+
+@media (max-width: 48rem) {
+  .list-results__add-cart-btn {
+    max-width: 100%;
+  }
+}
+
 @media (min-width: 48rem) {
   .list-layout {
     grid-template-columns: 1fr 360px;

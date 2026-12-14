@@ -1,25 +1,31 @@
 /* <sc-sold-out-dialog> — Confirmation modal when proceeding to checkout/payment with sold-out items */
 .sold-out-modal {
   width: min(32rem, calc(100vw - 2 * var(--space-4)));
+  max-width: 32rem;
+  border-radius: var(--radius-lg);
 }
 
 .sold-out-modal__head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: var(--space-3);
   padding: var(--space-5) var(--space-6) var(--space-3);
   border-bottom: 1px solid var(--color-border);
 }
 
 .sold-out-modal__title-group {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-2);
+  flex: 1;
+  min-width: 0;
 }
 
 .sold-out-modal__badge-icon {
-  font-size: var(--font-size-xl);
-  line-height: 1;
+  font-size: 1.35rem;
+  line-height: 1.25;
+  flex-shrink: 0;
 }
 
 .sold-out-modal__head h2 {
@@ -27,10 +33,11 @@
   font-weight: 700;
   margin: 0;
   color: var(--color-primary);
+  line-height: 1.25;
 }
 
 .sold-out-modal__scroll {
-  padding: var(--space-5) var(--space-6);
+  padding: var(--space-4) var(--space-6) var(--space-5);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -38,7 +45,7 @@
 
 .sold-out-modal__msg {
   font-size: var(--font-size-md);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--color-text);
   line-height: 1.45;
   margin: 0;
@@ -46,13 +53,13 @@
 
 .sold-out-modal__note {
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
-  line-height: 1.4;
+  color: var(--color-text);
+  line-height: 1.45;
   margin: 0;
-  padding: var(--space-3);
+  padding: var(--space-3) var(--space-4);
   background: var(--color-surface-alt);
-  border-radius: var(--radius-sm);
-  border-left: 3px solid var(--color-highlight);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--color-highlight);
 }
 
 .sold-out-modal__items {
@@ -80,22 +87,43 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  background: var(--color-disabled-bg);
+  padding: var(--space-3) var(--space-3);
+  background: var(--color-surface-alt);
   border: 1px dashed var(--color-border-strong);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   font-size: var(--font-size-sm);
 }
 
+.sold-out-modal__item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
 .sold-out-modal__item-name {
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-text);
+  line-height: 1.3;
+}
+
+.sold-out-modal__item-detail {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  line-height: 1.25;
+}
+
+.sold-out-modal__item .status-tag {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .sold-out-modal__foot {
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  flex-direction: row-reverse;
   gap: var(--space-3);
   padding: var(--space-4) var(--space-6);
   border-top: 1px solid var(--color-border);
@@ -103,7 +131,7 @@
 }
 
 .sold-out-modal__btn {
-  min-height: var(--tap-size);
+  min-height: var(--tap-size, 2.75rem);
   padding: 0 var(--space-5);
   font-weight: 600;
   font-size: var(--font-size-md);
@@ -113,6 +141,7 @@
   justify-content: center;
   text-decoration: none;
   cursor: pointer;
+  transition: background-color var(--duration-fast, 150ms) ease, border-color var(--duration-fast, 150ms) ease;
 }
 
 .sold-out-modal__btn--cancel {
@@ -137,12 +166,50 @@
   border-color: var(--color-primary-hover);
 }
 
-@media (max-width: 37.5rem) {
-  .sold-out-modal__foot {
-    flex-direction: column-reverse;
-    gap: var(--space-2);
+/* Responsive: Bottom sheet on mobile / small screens */
+@media (max-width: 48rem) {
+  .sold-out-modal {
+    width: 100vw !important;
+    max-width: 100% !important;
+    max-height: 90dvh !important;
+    margin: auto 0 0 0 !important;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0 !important;
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25);
   }
+
+  .sold-out-modal__head {
+    padding: var(--space-4) var(--space-4) var(--space-3);
+  }
+
+  .sold-out-modal__scroll {
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .sold-out-modal__foot {
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4) max(var(--space-4), env(safe-area-inset-bottom, 1rem));
+  }
+
   .sold-out-modal__btn {
     width: 100%;
+    min-height: var(--cta-height, 3.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 48rem) {
+  .sold-out-modal[open] {
+    animation: sold-out-sheet-in 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes sold-out-sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }

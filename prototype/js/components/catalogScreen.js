@@ -205,16 +205,9 @@
             lines.map((line) => h('li', {}, h('sc-cart-row', { line }))))),
         h('div', { class: 'sidecart__footer' },
           lines.some((l) => l.product.loose) && h('p', { class: 'sidecart__loose-note' }, t('cart.looseNote')),
-          h('div', { class: `cart-min-order ${minReached ? 'cart-min-order--reached' : 'cart-min-order--warning'}` },
-            h('div', { class: 'cart-min-order__header' },
-              h('span', { class: 'cart-min-order__badge' }, minReached ? '✓ Minimo raggiunto' : `ⓘ Minimo d'ordine: ${money(minOrder)}`),
-              h('span', { class: 'cart-min-order__progress-text' }, `${money(total)} / ${money(minOrder)}`)),
-            h('div', { class: 'cart-min-order__track', 'aria-hidden': 'true' },
-              h('div', { class: 'cart-min-order__fill', style: `width: ${percent}%` })),
-            !minReached && h('p', { class: 'cart-min-order__msg' },
-              `Aggiungi ancora `,
-              h('strong', {}, money(missing)),
-              ` per poter ordinare.`)),
+          !minReached && h('p', { class: 'notice notice--warning cart-min-order-error', role: 'alert' },
+            icon('⚠ '),
+            t('cart.minOrderReason', { minOrder: money(minOrder), missing: money(missing) })),
           h('div', { class: 'sidecart__total-row' },
             h('span', { class: 'sidecart__total-label' }, t('cart.total')),
             h('strong', { class: 'sidecart__total-amount' }, money(total))),
@@ -245,10 +238,8 @@
                 }
               },
             }, 'Prenota la consegna'),
-            !canCheckout && h('p', { class: 'card__reason sidecart__reason', id: 'sidecart-confirm-reason' },
-              !hasAvailable
-                ? t('cart.confirmDisabled')
-                : `Mancano ${money(missing)} per raggiungere il minimo d'ordine di ${money(minOrder)}.`))));
+            (!canCheckout && !hasAvailable) && h('p', { class: 'card__reason sidecart__reason', id: 'sidecart-confirm-reason' },
+              t('cart.confirmDisabled')))));
     }
   });
 }

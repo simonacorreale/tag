@@ -38,3 +38,58 @@
 .card--shop .card__actions .btn { width: 100%; }
 .card__availability { display: flex; align-items: center; gap: var(--space-2); font-size: 0.75rem; color: var(--color-text-muted); }
 .card__availability::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: var(--radius-pill); background: var(--color-ok-text); }
+
+/* Responsive: riadattamento in altezza e compattezza quando le tile sono piccole */
+@media (max-width: 48rem) {
+  .card__body {
+    padding: var(--space-2) var(--space-3) var(--space-3);
+    gap: 2px;
+  }
+  .card__image {
+    aspect-ratio: 4 / 3;
+    max-height: 8.5rem;
+    font-size: 3.25rem;
+  }
+  .card--shop .card__image {
+    aspect-ratio: 4 / 3;
+    max-height: 8.5rem;
+    font-size: 3.25rem;
+  }
+  .card--shop .card__name {
+    font-size: var(--font-size-md);
+    line-height: 1.25;
+  }
+  .card__actions {
+    padding-top: var(--space-2);
+    gap: 4px;
+  }
+  .card__actions .btn,
+  .card--shop .card__actions .btn {
+    min-height: 2.25rem;
+    font-size: var(--font-size-sm);
+    padding: 0 var(--space-3);
+  }
+  .card__reason {
+    font-size: 0.75rem;
+    line-height: 1.25;
+    margin-top: 2px;
+  }
+  .card__availability,
+  .card__incart {
+    font-size: 0.75rem;
+  }
+  .card .stepper {
+    gap: 4px;
+  }
+  .card .stepper__controls .btn {
+    min-height: 2rem;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+  }
+  .card .stepper__estimate {
+    font-size: 0.75rem;
+    padding: 2px var(--space-2);
+  }
+}
+
