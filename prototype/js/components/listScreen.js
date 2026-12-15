@@ -82,11 +82,6 @@
         h('p', { class: 'lead' }, t('list.intro')),
       ];
 
-      // the list uses the household history, so it needs the account
-      if (!state.user) {
-        return [header, h('sc-empty-state', { text: t('auth.gateText'), actionLabel: t('auth.gateAction'), actionHref: '#/accedi' })];
-      }
-
       const addedCount = results ? results.filter((r) => r.product).length : 0;
       const toChooseCount = results ? results.length - addedCount : 0;
 
@@ -134,29 +129,63 @@
             ),
             h('ul', { class: 'rows' }, results.map((r) => h('li', {}, h('sc-list-row', { result: r })))),
             h('div', { class: 'list-results__actions' },
-              h('button', {
-                class: 'btn btn--primary list-results__add-cart-btn',
-                type: 'button',
-                id: 'list-add-to-cart',
-                disabled: addedCount === 0,
-                onclick: () => {
-                  if (results) {
-                    results.forEach((r) => {
-                      if (r.productId && r.product) {
-                        if (!state.cart.has(r.productId)) {
-                          addToCart(r.productId, r.qty || 1);
-                          addedProductIds.push({ id: r.productId, qty: r.qty || 1 });
+              !state.user && h('sc-notice', {
+                kind: 'info',
+                text: 'Lista compilata! Accedi o registrati per salvare la tua spesa nel profilo e confermare la consegna.',
+              }),
+              h('div', { class: 'list-results__btn-group' },
+                h('button', {
+                  class: 'btn btn--primary list-results__add-cart-btn',
+                  type: 'button',
+                  id: 'list-add-to-cart',
+                  'data-testid': 'list-add-to-cart-btn',
+                  disabled: addedCount === 0,
+                  onclick: () => {
+                    if (results) {
+                      results.forEach((r) => {
+                        if (r.productId && r.product) {
+                          if (!state.cart.has(r.productId)) {
+                            addToCart(r.productId, r.qty || 1);
+                            addedProductIds.push({ id: r.productId, qty: r.qty || 1 });
+                          }
                         }
-                      }
-                    });
-                  }
-                  const drawer = document.querySelector('sc-cart-drawer');
-                  if (drawer) {
-                    drawer.open('list-add-to-cart');
-                  }
-                  announce('Prodotti aggiunti al carrello.');
-                },
-              }, t('list.addToCart'))
+                      });
+                    }
+                    if (!state.user) {
+                      location.hash = '#/accedi?modo=registrazione&next=%23%2Flista';
+                      return;
+                    }
+                    const drawer = document.querySelector('sc-cart-drawer');
+                    if (drawer) {
+                      drawer.open('list-add-to-cart');
+                    }
+                    announce('Prodotti aggiunti al carrello.');
+                  },
+                }, !state.user ? 'Aggiungi al carrello e accedi' : t('list.addToCart')),
+                !state.user && h('button', {
+                  class: 'btn btn--soft list-results__guest-btn',
+                  type: 'button',
+                  id: 'list-view-cart',
+                  disabled: addedCount === 0,
+                  onclick: () => {
+                    if (results) {
+                      results.forEach((r) => {
+                        if (r.productId && r.product) {
+                          if (!state.cart.has(r.productId)) {
+                            addToCart(r.productId, r.qty || 1);
+                            addedProductIds.push({ id: r.productId, qty: r.qty || 1 });
+                          }
+                        }
+                      });
+                    }
+                    const drawer = document.querySelector('sc-cart-drawer');
+                    if (drawer) {
+                      drawer.open('list-view-cart');
+                    }
+                    announce('Prodotti aggiunti al carrello.');
+                  },
+                }, 'Vedi carrello')
+              )
             )
           )
         : h('section', { class: 'list-guide', 'aria-labelledby': 'guide-title' },

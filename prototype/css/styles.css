@@ -238,12 +238,25 @@ sc-faq-screen {
 
 .list-results__actions {
   display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
   margin-top: var(--space-2);
 }
 
+.list-results__btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
 .list-results__add-cart-btn {
-  width: 100%;
-  max-width: 320px;
+  width: auto;
+  min-width: 260px;
+}
+
+.list-results__guest-btn {
+  width: auto;
 }
 
 @media (max-width: 48rem) {
